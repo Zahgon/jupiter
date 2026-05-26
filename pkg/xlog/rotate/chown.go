@@ -21,6 +21,4 @@ import (
 	"os"
 )
 
-func chown(_ string, _ os.FileInfo) error {
-	return nil
-}
+func chown(_ string, _ os.FileInfo) error { _ = "STUB: not implemented"; return nil }

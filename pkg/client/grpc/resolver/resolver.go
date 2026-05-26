@@ -15,23 +15,13 @@
 package resolver
 
 import (
-	"context"
-	"strings"
-
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/registry/etcdv3"
-	"github.com/douyu/jupiter/pkg/util/xgo"
-	"github.com/douyu/jupiter/pkg/xlog"
-	"google.golang.org/grpc/attributes"
 	"google.golang.org/grpc/resolver"
 )
 
 // NewEtcdBuilder returns a new etcdv3 resolver builder.
 func NewEtcdBuilder(name string, registryConfig string) resolver.Builder {
-	return &baseBuilder{
-		name:           name,
-		registryConfig: registryConfig,
-	}
+	_ = "STUB: not implemented"
+	return *new(resolver.Builder)
 }
 
 type baseBuilder struct {
@@ -42,63 +32,27 @@ type baseBuilder struct {
 
 // Build ...
 func (b *baseBuilder) Build(target resolver.Target, cc resolver.ClientConn, opts resolver.BuildOptions) (resolver.Resolver, error) {
-	reg := etcdv3.RawConfig(b.registryConfig).MustSingleton()
-
-	serviceName := target.Endpoint()
-	if !strings.HasSuffix(serviceName, "/") {
-		serviceName += "/"
-	}
-
-	endpoints, err := reg.WatchServices(context.Background(), serviceName)
-	if err != nil {
-		xlog.Jupiter().Error("watch services failed", xlog.FieldErr(err))
-		return nil, err
-	}
-
-	var stop = make(chan struct{})
-	xgo.Go(func() {
-		for {
-			select {
-			case endpoint := <-endpoints:
-				xlog.Jupiter().Debug("watch services finished", xlog.FieldValueAny(endpoint))
-
-				var state = resolver.State{
-					Addresses: make([]resolver.Address, 0),
-					Attributes: attributes.
-						New(constant.KeyRouteConfig, endpoint.RouteConfigs).             // 路由配置
-						WithValue(constant.KeyProviderConfig, endpoint.ProviderConfigs). // 服务提供方元信息
-						WithValue(constant.KeyConsumerConfig, endpoint.ConsumerConfigs), // 服务消费方配置信息,
-				}
-				for _, node := range endpoint.Nodes {
-					var address resolver.Address
-					address.Addr = node.Address
-					address.ServerName = serviceName
-					address.Attributes = attributes.New(constant.KeyServiceInfo, node)
-					state.Addresses = append(state.Addresses, address)
-				}
-				_ = cc.UpdateState(state)
-			case <-stop:
-				return
-			}
-		}
-	})
-
-	return &baseResolver{
-		stop: stop,
-	}, nil
+	_ = "STUB: not implemented"
+	return *new(resolver.Resolver), nil
 }
+
+// 路由配置
+// 服务提供方元信息
+// 服务消费方配置信息,
 
 // Scheme ...
-func (b baseBuilder) Scheme() string {
-	return b.name
-}
+func (b baseBuilder) Scheme() string { _ = "STUB: not implemented"; return "" }
 
 type baseResolver struct {
 	stop chan struct{}
 }
 
 // ResolveNow ...
-func (b *baseResolver) ResolveNow(options resolver.ResolveNowOptions) {}
+func (b *baseResolver) ResolveNow(options resolver.ResolveNowOptions) {
+	_ = "STUB: not implemented"
 
-// Close ...
-func (b *baseResolver) Close() { b.stop <- struct{}{} }
+	// Close ...
+	return
+}
+
+func (b *baseResolver) Close() { _ = "STUB: not implemented"; return }

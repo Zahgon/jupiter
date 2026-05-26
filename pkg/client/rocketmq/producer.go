@@ -19,11 +19,6 @@ import (
 
 	"github.com/apache/rocketmq-client-go/v2"
 	"github.com/apache/rocketmq-client-go/v2/primitive"
-	"github.com/apache/rocketmq-client-go/v2/producer"
-	"github.com/douyu/jupiter/pkg/core/hooks"
-	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/samber/lo"
 )
 
 type Producer struct {
@@ -35,139 +30,49 @@ type Producer struct {
 	interceptors []primitive.Interceptor
 }
 
-func StdNewProducer(name string) *Producer {
-	return StdProducerConfig(name).Build()
-}
+func StdNewProducer(name string) *Producer { _ = "STUB: not implemented"; return nil }
 
-func (conf *ProducerConfig) Build() *Producer {
-	name := conf.Name
+func (conf *ProducerConfig) Build() *Producer { _ = "STUB: not implemented"; return nil }
 
-	if xdebug.IsDevelopmentMode() {
-		xdebug.PrettyJsonPrint("rocketmq's config: "+name, conf)
-	}
+// 服务启动前先start
 
-	cc := &Producer{
-		name:           name,
-		ProducerConfig: *conf,
-		interceptors:   []primitive.Interceptor{},
-	}
+func (pc *Producer) Start() error { _ = "STUB: not implemented"; return nil }
 
-	cc.interceptors = append(cc.interceptors,
-		producerDefaultInterceptor(cc),
-		producerMDInterceptor(cc),
-		producerSentinelInterceptor(cc),
-	)
+// 兼容配置
 
-	// 服务启动前先start
-	hooks.Register(hooks.Stage_BeforeRun, func() {
-		_ = cc.Start()
-	})
-
-	return cc
-}
-
-func (pc *Producer) Start() error {
-	if pc.started {
-		return nil
-	}
-
-	// 兼容配置
-	client, err := rocketmq.NewProducer(
-		producer.WithGroupName(pc.Group),
-		producer.WithNameServer(pc.Addr),
-		producer.WithRetry(pc.Retry),
-		producer.WithInterceptor(pc.interceptors...),
-		producer.WithInstanceName(pc.InstanceName),
-		producer.WithCredentials(primitive.Credentials{
-			AccessKey: pc.AccessKey,
-			SecretKey: pc.SecretKey,
-		}),
-	)
-	if err != nil {
-		xlog.Jupiter().Panic("create producer",
-			xlog.FieldName(pc.name),
-			xlog.FieldExtMessage(pc.ProducerConfig),
-			xlog.Any("error", err),
-		)
-	}
-
-	if err := client.Start(); err != nil {
-		xlog.Jupiter().Panic("start producer",
-			xlog.FieldName(pc.name),
-			xlog.FieldExtMessage(pc.ProducerConfig),
-			xlog.Any("error", err),
-		)
-	}
-
-	pc.started = true
-	pc.Producer = client
-	// 进程退出时，producer不Close，避免消息发失败
-	// defers.Register(pc.Close)
-	return nil
-}
+// 进程退出时，producer不Close，避免消息发失败
+// defers.Register(pc.Close)
 
 // MustStart panics when error found.
-func (pc *Producer) MustStart() {
-	lo.Must0(pc.Start())
-}
+func (pc *Producer) MustStart() { _ = "STUB: not implemented"; return }
 
 func (pc *Producer) WithInterceptor(fs ...primitive.Interceptor) *Producer {
-	pc.interceptors = append(pc.interceptors, fs...)
-	return pc
-}
-
-func (pc *Producer) Close() error {
-	err := pc.Shutdown()
-	if err != nil {
-		xlog.Jupiter().Warn("consumer close fail", xlog.Any("error", err.Error()))
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
+
+func (pc *Producer) Close() error { _ = "STUB: not implemented"; return nil }
 
 // SendWithContext 发送消息
 func (pc *Producer) SendWithContext(ctx context.Context, msg []byte) error {
-	m := primitive.NewMessage(pc.Topic, msg)
-	_, err := pc.SendSync(ctx, m)
-	if err != nil {
-		xlog.Jupiter().Error("send message error", xlog.Any("msg", msg))
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // SendWithMsg 发送消息,可以自定义选择tag
 func (pc *Producer) SendWithMsg(ctx context.Context, msg *primitive.Message) error {
-	msg.Topic = pc.Topic
-	_, err := pc.SendSync(ctx, msg)
-	if err != nil {
-		xlog.Jupiter().Error("send message error", xlog.Any("msg", msg))
-		return err
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // SendWithResult rocket mq 发送消息,可以自定义选择 tag 及返回结果
 func (pc *Producer) SendWithResult(ctx context.Context, msg []byte, tag string) (*primitive.SendResult, error) {
-	m := primitive.NewMessage(pc.Topic, msg)
-	if tag != "" {
-		m.WithTag(tag)
-	}
-
-	res, err := pc.SendSync(ctx, m)
-	if err != nil {
-		xlog.Jupiter().Error("send message error", xlog.Any("msg", string(msg)))
-		return res, err
-	}
-	return res, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // SendMsg... 自定义消息格式
 func (pc *Producer) SendMsg(ctx context.Context, msg *primitive.Message) (*primitive.SendResult, error) {
-	res, err := pc.SendSync(ctx, msg)
-	if err != nil {
-		xlog.Jupiter().Error("send message error", xlog.Any("msg", msg))
-		return res, err
-	}
-	return res, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }

@@ -16,17 +16,9 @@ package xfasthttp
 
 import (
 	"context"
-	"crypto/tls"
-	"io/ioutil"
 	"net"
-	"net/http"
-	"time"
 
-	"github.com/douyu/jupiter/pkg/core/constant"
 	"github.com/douyu/jupiter/pkg/server"
-	"github.com/douyu/jupiter/pkg/util/xnet"
-	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/pkg/errors"
 	"github.com/valyala/fasthttp"
 )
 
@@ -37,96 +29,28 @@ type Server struct {
 	listener net.Listener
 }
 
-func newServer(config *Config) (*Server, error) {
-	var (
-		listener  net.Listener
-		tlsConfig tls.Config
-		err       error
-	)
+func newServer(config *Config) (*Server, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	if config.EnableTLS {
-		cert, err := ioutil.ReadFile(config.CertFile)
-		if err != nil {
-			return nil, errors.Wrap(err, "read cert failed")
-		}
-
-		key, err := ioutil.ReadFile(config.PrivateFile)
-		if err != nil {
-			return nil, errors.Wrap(err, "read private failed")
-		}
-
-		tlsConfig.Certificates = make([]tls.Certificate, 1)
-
-		if tlsConfig.Certificates[0], err = tls.X509KeyPair(cert, key); err != nil {
-			return nil, errors.Wrap(err, "X509KeyPair failed")
-		}
-
-	}
-
-	listener, err = net.Listen("tcp", config.Address())
-
-	if err != nil {
-		// config.logger.Panic("new fasthttp server err", xlog.FieldErrKind(ecode.ErrKindListenErr), xlog.FieldErr(err))
-		return nil, errors.Wrapf(err, "create fasthttp server failed")
-	}
-	config.Port = listener.Addr().(*net.TCPAddr).Port
-
-	return &Server{
-		Server: &fasthttp.Server{
-			Concurrency:       config.Concurrency,
-			ReadBufferSize:    config.ReadBufferSize,
-			WriteBufferSize:   config.WriteBufferSize,
-			ReduceMemoryUsage: config.ReduceMemoryUsage,
-			TLSConfig:         &tlsConfig,
-		},
-		config:   config,
-		listener: listener,
-	}, nil
-}
+// config.logger.Panic("new fasthttp server err", xlog.FieldErrKind(ecode.ErrKindListenErr), xlog.FieldErr(err))
 
 func (s *Server) Healthz() bool {
-	return true
+	_ = "STUB: not implemented"
+
+	// Server implements server.Server interface.
+	return false
 }
 
-// Server implements server.Server interface.
-func (s *Server) Serve() error {
-	var err error
-
-	s.Handler = recoveryMiddleware(s.config)(s.Handler)
-	s.Handler = slowLogMiddleware(s.config, time.Duration(s.config.SlowQueryThresholdInMilli)*time.Millisecond)(s.Handler)
-
-	if s.config.EnableTLS {
-		err = s.Server.ServeTLS(s.listener, s.config.CertFile, s.config.PrivateFile)
-	} else {
-		err = s.Server.Serve(s.listener)
-	}
-
-	if err != http.ErrServerClosed {
-		return err
-	}
-	s.config.logger.Info("close echo", xlog.FieldAddr(s.config.Address()))
-	return nil
-}
+func (s *Server) Serve() error { _ = "STUB: not implemented"; return nil }
 
 // Stop implements server.Server interface
 // it will terminate echo server immediately
-func (s *Server) Stop() error {
-	return s.Server.Shutdown()
-}
+func (s *Server) Stop() error { _ = "STUB: not implemented"; return nil }
 
 // GracefulStop implements server.Server interface
 // it will stop echo server gracefully
-func (s *Server) GracefulStop(ctx context.Context) error {
-	return s.Server.Shutdown()
-}
+func (s *Server) GracefulStop(ctx context.Context) error { _ = "STUB: not implemented"; return nil }
 
 // Info returns server info, used by governor and consumer balancer
-func (s *Server) Info() *server.ServiceInfo {
-	info := server.ApplyOptions(
-		server.WithScheme("http"),
-		server.WithAddress(xnet.Address(s.listener)),
-		server.WithKind(constant.ServiceProvider),
-	)
-	// info.Name = info.Name + "." + ModName
-	return &info
-}
+func (s *Server) Info() *server.ServiceInfo { _ = "STUB: not implemented"; return nil }
+
+// info.Name = info.Name + "." + ModName

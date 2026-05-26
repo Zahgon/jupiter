@@ -15,81 +15,30 @@
 package xgoframe
 
 import (
-	"fmt"
-	"net/http"
-	"runtime"
 	"time"
 
-	"github.com/douyu/jupiter/pkg/core/metric"
 	"github.com/douyu/jupiter/pkg/xlog"
 	"github.com/gogf/gf/net/ghttp"
-	"go.uber.org/zap"
 )
 
 // recoveryMiddleware handles panic recovery
 func recoveryMiddleware(logger *xlog.Logger) ghttp.HandlerFunc {
-	return func(r *ghttp.Request) {
-		defer func() {
-			if rec := recover(); rec != nil {
-				var err error
-				switch rec := rec.(type) {
-				case error:
-					err = rec
-				default:
-					err = fmt.Errorf("%v", rec)
-				}
-
-				stack := make([]byte, 4096)
-				length := runtime.Stack(stack, false)
-
-				logger.Error("recovery",
-					zap.ByteString("stack", stack[:length]),
-					zap.String("method", r.Method),
-					zap.Int("code", r.Response.Status),
-					zap.String("host", r.Host),
-					zap.String("path", r.URL.Path),
-					zap.String("ip", r.GetClientIp()),
-					zap.Any("err", err),
-				)
-			}
-		}()
-		r.Middleware.Next()
-	}
+	_ = "STUB: not implemented"
+	return *new(ghttp.HandlerFunc)
 }
 
 // slowLogMiddleware logs slow requests
 func slowLogMiddleware(logger *xlog.Logger, slowThreshold time.Duration) ghttp.HandlerFunc {
-	return func(r *ghttp.Request) {
-		beg := time.Now()
-		r.Middleware.Next()
-		cost := time.Since(beg)
-
-		if slowThreshold > 0 && cost >= slowThreshold {
-			logger.Error("slow",
-				zap.String("method", r.Method),
-				zap.Int("code", r.Response.Status),
-				zap.String("host", r.Host),
-				zap.String("path", r.URL.Path),
-				zap.String("ip", r.GetClientIp()),
-				xlog.FieldCost(cost),
-			)
-		}
-	}
+	_ = "STUB: not implemented"
+	return *new(ghttp.HandlerFunc)
 }
 
 func metricServerInterceptor() ghttp.HandlerFunc {
-	return func(r *ghttp.Request) {
-		r.Response.CORSDefault()
-		beg := time.Now()
-		r.Middleware.Next()
-
-		metric.ServerHandleHistogram.Observe(time.Since(beg).Seconds(), metric.TypeHTTP, r.Method+"."+r.URL.Path, r.Header.Get("AID"))
-		metric.ServerHandleCounter.Inc(metric.TypeHTTP, r.Method+"."+r.URL.Path, r.Header.Get("AID"), http.StatusText(r.Response.Status))
-	}
+	_ = "STUB: not implemented"
+	return *new(ghttp.HandlerFunc)
 }
+
 func traceServerInterceptor() ghttp.HandlerFunc {
-	return func(r *ghttp.Request) {
-		r.Request = r.WithContext(r.Context())
-		r.Middleware.Next()
-	}
+	_ = "STUB: not implemented"
+	return *new(ghttp.HandlerFunc)
 }

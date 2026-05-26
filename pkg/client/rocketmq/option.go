@@ -15,16 +15,7 @@
 package rocketmq
 
 import (
-	"crypto/md5"
-	"fmt"
-	"os"
-	"strings"
 	"time"
-
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/douyu/jupiter/pkg/xlog"
 )
 
 // Config config...
@@ -96,152 +87,42 @@ type ProducerConfig struct {
 }
 
 // DefaultConfig ...
-func DefaultConfig() *Config {
-	return &Config{
-		Addresses: make([]string, 0),
-		Producer: &ProducerConfig{
-			Retry:       5,
-			DialTimeout: time.Second * 3,
-			RwTimeout:   0,
-			EnableTrace: true,
-		},
-		PushConsumer: &PushConsumerConfig{
-			ConsumerDefaultConfig: ConsumerDefaultConfig{
-				Enable:       true,
-				DialTimeout:  time.Second * 3,
-				Reconsume:    16,
-				EnableTrace:  true,
-				MessageModel: "Clustering",
-			},
-			RwTimeout:            time.Second * 10,
-			WaitMaxDuration:      60 * time.Second,
-			ConsumeGoroutineNums: 20,
-		},
-		PullConsumer: &PullConsumerConfig{
-			ConsumerDefaultConfig: ConsumerDefaultConfig{
-				Enable:       true,
-				DialTimeout:  time.Second * 3,
-				Reconsume:    16,
-				EnableTrace:  true,
-				MessageModel: "Clustering",
-			},
-			RefreshPersistOffsetDuration: time.Second * 5,
-			PollTimeout:                  time.Second * 5,
-		},
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
 
 // StdPushConsumerConfig ...
-func StdPushConsumerConfig(name string) *PushConsumerConfig {
-	return RawPushConsumerConfig(constant.ConfigKey("rocketmq." + name))
-}
+func StdPushConsumerConfig(name string) *PushConsumerConfig { _ = "STUB: not implemented"; return nil }
 
 // StdPullConsumerConfig ...
-func StdPullConsumerConfig(name string) *PullConsumerConfig {
-	return RawPullConsumerConfig(constant.ConfigKey("rocketmq." + name))
-}
+func StdPullConsumerConfig(name string) *PullConsumerConfig { _ = "STUB: not implemented"; return nil }
 
 // StdProducerConfig ...
-func StdProducerConfig(name string) *ProducerConfig {
-	return RawProducerConfig(constant.ConfigKey("rocketmq." + name))
-}
+func StdProducerConfig(name string) *ProducerConfig { _ = "STUB: not implemented"; return nil }
 
 // RawPushConsumerConfig 返push consume回配置
 // nolint:dupl
-func RawPushConsumerConfig(name string) *PushConsumerConfig {
-	var defaultConfig = DefaultConfig()
-	var pushConsumerConfig = defaultConfig.PushConsumer
-	if err := conf.UnmarshalKey(name, &defaultConfig, conf.TagName("toml")); err != nil ||
-		(len(pushConsumerConfig.Addr) == 0 && len(defaultConfig.Addresses) == 0) ||
-		len(pushConsumerConfig.Topic) == 0 {
-		xlog.Jupiter().Panic("pushConsumerConfig fail", xlog.FieldErr(err), xlog.String("key", name), xlog.Any("config", pushConsumerConfig))
-	}
-	// 兼容rocket_client_mq变更，addr需要携带shceme
-	if len(pushConsumerConfig.Addr) == 0 {
-		pushConsumerConfig.Addr = defaultConfig.Addresses
-	}
+func RawPushConsumerConfig(name string) *PushConsumerConfig { _ = "STUB: not implemented"; return nil }
 
-	pushConsumerConfig.Name = name
-	pushConsumerConfig.Addr = compatible(pushConsumerConfig.Addr)
+// 兼容rocket_client_mq变更，addr需要携带shceme
 
-	// 这里根据mq集群地址的md5，生成默认InstanceName
-	// 实现自动支持多集群，解决官方库默认不支持多集群消费的问题
-	if pushConsumerConfig.InstanceName == "" {
-		pushConsumerConfig.InstanceName = fmt.Sprintf("%x@%d", md5.Sum([]byte(strings.Join(pushConsumerConfig.Addr, ","))), os.Getpid())
-	}
-
-	if xdebug.IsDevelopmentMode() {
-		xdebug.PrettyJsonPrint(name, pushConsumerConfig)
-	}
-	return pushConsumerConfig
-}
+// 这里根据mq集群地址的md5，生成默认InstanceName
+// 实现自动支持多集群，解决官方库默认不支持多集群消费的问题
 
 // RawPullConsumerConfig 返回pull consume配置
 // nolint:dupl
-func RawPullConsumerConfig(name string) *PullConsumerConfig {
-	var defaultConfig = DefaultConfig()
-	var pullConsumerConfig = defaultConfig.PullConsumer
-	if err := conf.UnmarshalKey(name, &defaultConfig, conf.TagName("toml")); err != nil ||
-		(len(pullConsumerConfig.Addr) == 0 && len(defaultConfig.Addresses) == 0) ||
-		len(pullConsumerConfig.Topic) == 0 {
-		xlog.Jupiter().Panic("PullConsumerConfig fail", xlog.FieldErr(err), xlog.String("key", name), xlog.Any("config", pullConsumerConfig))
-	}
+func RawPullConsumerConfig(name string) *PullConsumerConfig { _ = "STUB: not implemented"; return nil }
 
-	// 兼容rocket_client_mq变更，addr需要携带shceme
-	if len(pullConsumerConfig.Addr) == 0 {
-		pullConsumerConfig.Addr = defaultConfig.Addresses
-	}
+// 兼容rocket_client_mq变更，addr需要携带shceme
 
-	pullConsumerConfig.Name = name
-	pullConsumerConfig.Addr = compatible(pullConsumerConfig.Addr)
-
-	// 这里根据mq集群地址的md5，生成默认InstanceName
-	// 实现自动支持多集群，解决官方库默认不支持多集群消费的问题
-	if pullConsumerConfig.InstanceName == "" {
-		pullConsumerConfig.InstanceName = fmt.Sprintf("%x@%d", md5.Sum([]byte(strings.Join(pullConsumerConfig.Addr, ","))), os.Getpid())
-	}
-
-	if xdebug.IsDevelopmentMode() {
-		xdebug.PrettyJsonPrint(name, pullConsumerConfig)
-	}
-	return pullConsumerConfig
-}
+// 这里根据mq集群地址的md5，生成默认InstanceName
+// 实现自动支持多集群，解决官方库默认不支持多集群消费的问题
 
 // RawProducerConfig 返回produce配置
 // nolint:dupl
-func RawProducerConfig(name string) *ProducerConfig {
-	var defaultConfig = DefaultConfig()
-	var producerConfig = defaultConfig.Producer
-	if err := conf.UnmarshalKey(name, &defaultConfig, conf.TagName("toml")); err != nil ||
-		(len(producerConfig.Addr) == 0 && len(defaultConfig.Addresses) == 0) ||
-		len(producerConfig.Topic) == 0 {
-		xlog.Jupiter().Panic("RawProducerConfig fail", xlog.FieldErr(err), xlog.String("key", name), xlog.Any("config", producerConfig))
-	}
+func RawProducerConfig(name string) *ProducerConfig { _ = "STUB: not implemented"; return nil }
 
-	// 兼容rocket_client_mq变更，addr需要携带shceme
-	if len(producerConfig.Addr) == 0 {
-		producerConfig.Addr = defaultConfig.Addresses
-	}
-	producerConfig.Name = name
-	producerConfig.Addr = compatible(producerConfig.Addr)
+// 兼容rocket_client_mq变更，addr需要携带shceme
 
-	// 这里根据mq集群地址的md5，生成默认InstanceName
-	// 实现自动支持多集群，解决官方库默认不支持多集群消费的问题
-	if producerConfig.InstanceName == "" {
-		producerConfig.InstanceName = fmt.Sprintf("%x@%d", md5.Sum([]byte(strings.Join(producerConfig.Addr, ","))), os.Getpid())
-	}
+// 这里根据mq集群地址的md5，生成默认InstanceName
+// 实现自动支持多集群，解决官方库默认不支持多集群消费的问题
 
-	if xdebug.IsDevelopmentMode() {
-		xdebug.PrettyJsonPrint(name, producerConfig)
-	}
-	return producerConfig
-}
-
-func compatible(addr []string) []string {
-	for ind, a := range addr {
-		if !strings.HasPrefix(a, "http") {
-			addr[ind] = "http://" + a
-		}
-	}
-	return addr
-}
+func compatible(addr []string) []string { _ = "STUB: not implemented"; return nil }

@@ -18,12 +18,8 @@
 package xfile
 
 import (
-	"fmt"
 	"io"
-	"runtime"
 )
 
 // Lock ...
-func Lock(name string) (io.Closer, error) {
-	return nil, fmt.Errorf("file locking is not implemented on %s/%s", runtime.GOOS, runtime.GOARCH)
-}
+func Lock(name string) (io.Closer, error) { _ = "STUB: not implemented"; return *new(io.Closer), nil }

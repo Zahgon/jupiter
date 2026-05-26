@@ -3,10 +3,6 @@ package executor
 import (
 	"context"
 	"sync"
-
-	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/douyu/jupiter/pkg/util/xgo"
-	"github.com/douyu/jupiter/pkg/xlog"
 )
 
 // 全局执行器存储
@@ -44,67 +40,13 @@ type RunReq struct {
 }
 
 // 注册执行器到jupiter
-func Register(address string, e Executor) {
-	if _, ok := _instances.Load(address); ok {
-		panic("duplicate executor address " + address)
-	}
-	xdebug.PrettyKVWithPrefix("[jupiter]", "add executor for", address)
-	_instances.Store(address, e)
-}
+func Register(address string, e Executor) { _ = "STUB: not implemented"; return }
 
 // Run ...
-func Run() error {
-	var executors = make([]func(), 0)
-	_instances.Range(func(key, val interface{}) bool {
-		address := key.(string)
-		if executor, ok := val.(Executor); ok {
-			executors = append(executors, func() {
-				xlog.Jupiter().Info("xxl-job executor run begin for ", xlog.FieldName(address))
-				defer xlog.Jupiter().Info("xxl-job executor run exit for ", xlog.FieldName(address))
-				_ = executor.Run()
-			})
-		}
-		return true
-	})
-
-	xgo.Parallel(executors...)()
-	return nil
-}
+func Run() error { _ = "STUB: not implemented"; return nil }
 
 // Stop ...
-func Stop() error {
-	var executors = make([]func(), 0)
-	_instances.Range(func(key, val interface{}) bool {
-		address := key.(string)
-		if stopper, ok := val.(interface{ Stop() }); ok {
-			executors = append(executors, func() {
-				xlog.Jupiter().Info("xxl-job executor stop for ", xlog.FieldName(address))
-				defer xlog.Jupiter().Info("xxl-job executor exit for ", xlog.FieldName(address))
-				stopper.Stop()
-			})
-		}
-		return true
-	})
-
-	xgo.Parallel(executors...)()
-	return nil
-}
+func Stop() error { _ = "STUB: not implemented"; return nil }
 
 // GracefulStop ...
-func GracefulStop() error {
-	var executors = make([]func(), 0)
-	_instances.Range(func(key, val interface{}) bool {
-		address := key.(string)
-		if stopper, ok := val.(interface{ GracefulStop() }); ok {
-			executors = append(executors, func() {
-				xlog.Jupiter().Info("xxl-job executor stop begin for ", xlog.FieldName(address))
-				defer xlog.Jupiter().Info("xxl-job executor stop exit for", xlog.FieldName(address))
-				stopper.GracefulStop()
-			})
-		}
-		return true
-	})
-
-	xgo.Parallel(executors...)()
-	return nil
-}
+func GracefulStop() error { _ = "STUB: not implemented"; return nil }

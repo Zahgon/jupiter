@@ -1,13 +1,8 @@
 package xxl
 
 import (
-	"fmt"
-	"strings"
 	"time"
 
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/executor/xxl/constants"
-	"github.com/douyu/jupiter/pkg/xlog"
 	"github.com/go-basic/ipv4"
 )
 
@@ -33,112 +28,54 @@ var (
 	DefaultExecuteIp     = ipv4.LocalIP()
 )
 
-func DefaultOptions() *Options {
-	opt := &Options{
-		ExecutorIp:    DefaultExecuteIp,
-		ExecutorPort:  DefaultExecutorPort,
-		RegistryKey:   DefaultRegistryKey,
-		RegistryGroup: DefaultRegistryGroup,
-		AccessToken:   DefaultAccessToken,
-		ServerAddr:    "",
-		Switch:        DefaultSwitch,
-	}
-	return opt
-}
+func DefaultOptions() *Options { _ = "STUB: not implemented"; return nil }
 
 func DefaultConfig() *Options {
+	_ = "STUB: not implemented"
 	// 加载框架默认Options
-	options := DefaultOptions()
-	// 加载用户自定义Options
-	if err := conf.UnmarshalKey("xxl.job.admin", options, conf.TagName("toml")); err != nil {
-		xlog.Jupiter().Panic("unmarshal config", xlog.FieldName("xxl.job.admin"), xlog.FieldErr(err))
-	}
-	if strings.TrimSpace(options.LogDir) == "" {
-		options.LogDir = constants.BasePath + options.RegistryKey + "/jobhandler/"
-	}
-	return options
+	return nil
 }
 
+// 加载用户自定义Options
+
 func (options *Options) Build() *JobExecutor {
+	_ = "STUB: not implemented"
 	// 校验配置项，如果校验失败将会panic
-	CheckOptions(options)
-	// 创建执行器
-	executor := &JobExecutor{
-		opts: *options,
-		regList: &taskList{
-			data: make(map[string]*TaskWithPending),
-		},
-		runList: &taskList{
-			data: make(map[string]*TaskWithPending),
-		},
-		address: fmt.Sprintf("%s:%s", options.ExecutorIp, options.ExecutorPort),
-	}
-	return executor
+	return nil
 }
+
+// 创建执行器
 
 type Option func(o *Options)
 
 func CheckOptions(opts *Options) {
+	_ = "STUB: not implemented"
 	// 校验调度中心地址
-	if opts.ServerAddr == "" {
-		panic("invalid admin server")
-	}
-	// TODO:others check
+	return
 }
+
+// TODO:others check
 
 // 设置调度中心地址
-func ServerAddr(addr string) Option {
-	return func(o *Options) {
-		o.ServerAddr = addr
-	}
-}
+func ServerAddr(addr string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // 请求令牌
-func AccessToken(token string) Option {
-	return func(o *Options) {
-		o.AccessToken = token
-	}
-}
+func AccessToken(token string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // 设置执行器IP
-func ExecutorHost(ip string) Option {
-	return func(o *Options) {
-		o.ExecutorIp = ip
-	}
-}
+func ExecutorHost(ip string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // 设置执行器端口
-func ExecutorPort(port string) Option {
-	return func(o *Options) {
-		o.ExecutorPort = port
-	}
-}
+func ExecutorPort(port string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // 设置执行器标识
-func RegistryKey(registryKey string) Option {
-	return func(o *Options) {
-		o.RegistryKey = registryKey
-		o.LogDir = constants.BasePath + o.RegistryKey + "/jobhandler/"
-	}
-}
+func RegistryKey(registryKey string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // 设置执行器组
-func RegistryGroup(registryGroup string) Option {
-	return func(o *Options) {
-		o.RegistryGroup = registryGroup
-	}
-}
+func RegistryGroup(registryGroup string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // 设置默认开关
-func Switch(s bool) Option {
-	return func(o *Options) {
-		o.Switch = s
-	}
-}
+func Switch(s bool) Option { _ = "STUB: not implemented"; return *new(Option) }
 
 // 本地调试
-func Debug() Option {
-	return func(o *Options) {
-		o.Debug = true
-	}
-}
+func Debug() Option { _ = "STUB: not implemented"; return *new(Option) }

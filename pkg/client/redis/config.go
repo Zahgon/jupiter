@@ -1,17 +1,9 @@
 package redis
 
 import (
-	"strings"
 	"time"
 
-	"github.com/spf13/cast"
 	"go.uber.org/zap"
-
-	cfg "github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/ecode"
-	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/douyu/jupiter/pkg/xlog"
 )
 
 // Config ...
@@ -77,68 +69,16 @@ type Config struct {
 }
 
 // DefaultConfig default config ...
-func DefaultConfig() *Config {
-	return &Config{
-		name:                    "default",
-		DB:                      0,
-		PoolSize:                200,
-		MinIdleConns:            20,
-		DialTimeout:             cast.ToDuration("3s"),
-		ReadTimeout:             cast.ToDuration("1s"),
-		WriteTimeout:            cast.ToDuration("1s"),
-		IdleTimeout:             cast.ToDuration("60s"),
-		ReadOnMaster:            true,
-		Debug:                   false,
-		EnableMetricInterceptor: true,
-		EnableTraceInterceptor:  true,
-		EnableSentinel:          true,
-		SlowLogThreshold:        cast.ToDuration("250ms"),
-		logger:                  xlog.Jupiter().Named(ecode.ModClientRedis),
-		OnDialError:             "panic",
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
 
 // StdConfig 哨兵模式，支持主从结构redis集群
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("redis", name, "stub"))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
-	if err := cfg.UnmarshalKey(key, &config, cfg.TagName("toml")); err != nil {
-		config.logger.Panic("unmarshal config:"+key, xlog.FieldErr(err), xlog.FieldName(key), xlog.FieldExtMessage(config))
-	}
-
-	if config.Master.Addr != "" && config.ReadOnMaster {
-		config.Slaves.Addr = append(config.Slaves.Addr, config.Master.Addr)
-	}
-	if config.Master.Addr == "" && len(config.Slaves.Addr) == 0 {
-		config.logger.Panic("no master or slaves addr set:"+key, xlog.FieldName(key), xlog.FieldExtMessage(config))
-	}
-	config.name = key
-	if xdebug.IsDevelopmentMode() {
-		xdebug.PrettyJsonPrint(key, config)
-	}
-
-	return config
-
-}
 func getUsernameAndPassword(addr string) (realAddr string, username, password string) {
-	addr = strings.TrimPrefix(addr, "redis://")
-	addr = strings.TrimPrefix(addr, "rediss://")
-	arr := strings.Split(addr, "@")
-	if len(arr) < 2 {
-		return addr, "", ""
-	}
-	realAddr = arr[1]
-
-	// username:password
-	auth := arr[0]
-	subArr := strings.Split(auth, ":")
-	if len(subArr) >= 2 {
-		username = subArr[0]
-		password = strings.Join(subArr[1:], ":")
-	}
-	return realAddr, username, password
+	_ = "STUB: not implemented"
+	return "", "", ""
 }
+
+// username:password

@@ -26,20 +26,11 @@ const (
 	DisableDefaultGovernor Disable = 3
 )
 
-func (a *Application) WithOptions(options ...Option) {
-	for _, option := range options {
-		option(a)
-	}
-}
+func (a *Application) WithOptions(options ...Option) { _ = "STUB: not implemented"; return }
 
 func WithConfigParser(unmarshaller conf.Unmarshaller) Option {
-	return func(a *Application) {
-		a.configParser = unmarshaller
-	}
+	_ = "STUB: not implemented"
+	return *new(Option)
 }
 
-func WithDisable(d Disable) Option {
-	return func(a *Application) {
-		a.disableMap[d] = true
-	}
-}
+func WithDisable(d Disable) Option { _ = "STUB: not implemented"; return *new(Option) }

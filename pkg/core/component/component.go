@@ -28,15 +28,15 @@ var _ Component = ComponentFunc(nil)
 
 type ComponentFunc func(<-chan struct{}) error
 
-func (f ComponentFunc) Start(stop <-chan struct{}) error {
-	return f(stop)
-}
+func (f ComponentFunc) Start(stop <-chan struct{}) error { _ = "STUB: not implemented"; return nil }
 
 func (f ComponentFunc) ShouldBeLeader() bool {
+	_ = "STUB: not implemented"
+
+	// Component manager, aggregate multiple components to one
 	return false
 }
 
-// Component manager, aggregate multiple components to one
 type Manager interface {
 	Component
 	AddComponent(...Component) error

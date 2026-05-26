@@ -7,11 +7,11 @@
 package fieldmaskv1
 
 import (
+	sync "sync"
+
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	descriptorpb "google.golang.org/protobuf/types/descriptorpb"
-	reflect "reflect"
-	sync "sync"
 )
 
 const (
@@ -33,51 +33,23 @@ type FieldMask struct {
 	Out bool `protobuf:"varint,2,opt,name=out,proto3" json:"out"`
 }
 
-func (x *FieldMask) Reset() {
-	*x = FieldMask{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_fieldmask_v1_option_proto_msgTypes[0]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *FieldMask) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *FieldMask) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *FieldMask) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*FieldMask) ProtoMessage() {}
+func (*FieldMask) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *FieldMask) ProtoReflect() protoreflect.Message {
-	mi := &file_fieldmask_v1_option_proto_msgTypes[0]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use FieldMask.ProtoReflect.Descriptor instead.
-func (*FieldMask) Descriptor() ([]byte, []int) {
-	return file_fieldmask_v1_option_proto_rawDescGZIP(), []int{0}
-}
+func (*FieldMask) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *FieldMask) GetIn() bool {
-	if x != nil {
-		return x.In
-	}
-	return false
-}
+func (x *FieldMask) GetIn() bool { _ = "STUB: not implemented"; return false }
 
-func (x *FieldMask) GetOut() bool {
-	if x != nil {
-		return x.Out
-	}
-	return false
-}
+func (x *FieldMask) GetOut() bool { _ = "STUB: not implemented"; return false }
 
 var file_fieldmask_v1_option_proto_extTypes = []protoimpl.ExtensionInfo{
 	{
@@ -128,12 +100,7 @@ var (
 	file_fieldmask_v1_option_proto_rawDescData = file_fieldmask_v1_option_proto_rawDesc
 )
 
-func file_fieldmask_v1_option_proto_rawDescGZIP() []byte {
-	file_fieldmask_v1_option_proto_rawDescOnce.Do(func() {
-		file_fieldmask_v1_option_proto_rawDescData = protoimpl.X.CompressGZIP(file_fieldmask_v1_option_proto_rawDescData)
-	})
-	return file_fieldmask_v1_option_proto_rawDescData
-}
+func file_fieldmask_v1_option_proto_rawDescGZIP() []byte { _ = "STUB: not implemented"; return nil }
 
 var file_fieldmask_v1_option_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
 var file_fieldmask_v1_option_proto_goTypes = []interface{}{
@@ -150,42 +117,5 @@ var file_fieldmask_v1_option_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_fieldmask_v1_option_proto_init() }
-func file_fieldmask_v1_option_proto_init() {
-	if File_fieldmask_v1_option_proto != nil {
-		return
-	}
-	if !protoimpl.UnsafeEnabled {
-		file_fieldmask_v1_option_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*FieldMask); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-	}
-	type x struct{}
-	out := protoimpl.TypeBuilder{
-		File: protoimpl.DescBuilder{
-			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: file_fieldmask_v1_option_proto_rawDesc,
-			NumEnums:      0,
-			NumMessages:   1,
-			NumExtensions: 1,
-			NumServices:   0,
-		},
-		GoTypes:           file_fieldmask_v1_option_proto_goTypes,
-		DependencyIndexes: file_fieldmask_v1_option_proto_depIdxs,
-		MessageInfos:      file_fieldmask_v1_option_proto_msgTypes,
-		ExtensionInfos:    file_fieldmask_v1_option_proto_extTypes,
-	}.Build()
-	File_fieldmask_v1_option_proto = out.File
-	file_fieldmask_v1_option_proto_rawDesc = nil
-	file_fieldmask_v1_option_proto_goTypes = nil
-	file_fieldmask_v1_option_proto_depIdxs = nil
-}
+func init()                                { file_fieldmask_v1_option_proto_init() }
+func file_fieldmask_v1_option_proto_init() { _ = "STUB: not implemented"; return }

@@ -15,7 +15,6 @@
 package metric
 
 import (
-	"github.com/douyu/jupiter/pkg/core/constant"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -34,32 +33,16 @@ type histogramVec struct {
 }
 
 // Build ...
-func (opts HistogramVecOpts) Build() *histogramVec {
-	vec := prometheus.NewHistogramVec(
-		prometheus.HistogramOpts{
-			Namespace: opts.Namespace,
-			Subsystem: opts.Subsystem,
-			Name:      opts.Name,
-			Help:      opts.Help,
-			Buckets:   opts.Buckets,
-		}, opts.Labels)
-	prometheus.MustRegister(vec)
-	return &histogramVec{
-		HistogramVec: vec,
-	}
-}
+func (opts HistogramVecOpts) Build() *histogramVec { _ = "STUB: not implemented"; return nil }
 
 // Observe ...
 func (histogram *histogramVec) Observe(v float64, labels ...string) {
-	histogram.WithLabelValues(labels...).Observe(v)
+	_ = "STUB: not implemented"
+	return
 }
 
 // NewHistogramVec ...
 func NewHistogramVec(name string, labels []string) *histogramVec {
-	return HistogramVecOpts{
-		Namespace: constant.DefaultNamespace,
-		Name:      name,
-		Help:      name,
-		Labels:    labels,
-	}.Build()
+	_ = "STUB: not implemented"
+	return nil
 }

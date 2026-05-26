@@ -1,14 +1,5 @@
 package pkg
 
-import (
-	"crypto/md5"
-	"fmt"
-	"os"
-
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-)
-
 var (
 	appLogDir   string
 	appMode     string
@@ -20,77 +11,33 @@ var (
 	appPodName  string
 )
 
-func InitEnv() {
-	appLogDir = os.Getenv(constant.EnvAppLogDir)
-	appMode = os.Getenv(constant.EnvAppMode)
-	appRegion = os.Getenv(constant.EnvAppRegion)
-	appZone = os.Getenv(constant.EnvAppZone)
-	appHost = os.Getenv(constant.EnvAppHost)
-	appInstance = os.Getenv(constant.EnvAppInstance)
-	if appInstance == "" {
-		appInstance = fmt.Sprintf("%x", md5.Sum([]byte(fmt.Sprintf("%s:%s", HostName(), AppID()))))
-	}
-	appPodIP = os.Getenv(constant.EnvPOD_IP)
-	appPodName = os.Getenv(constant.EnvPOD_NAME)
-}
+func InitEnv() { _ = "STUB: not implemented"; return }
 
-func AppLogDir() string {
-	return appLogDir
-}
+func AppLogDir() string { _ = "STUB: not implemented"; return "" }
 
 func SetAppLogDir(logDir string) {
-	appLogDir = logDir
+	_ = "STUB: not implemented"
+
+	// AppMode returns the current application mode.
+	return
 }
 
-// AppMode returns the current application mode.
-func AppMode() string {
-	confMode := conf.GetString(constant.ConfigKey("mode"))
-	if appMode == "" {
-		if confMode == "" {
-			return "unknown-mode"
-		}
+func AppMode() string { _ = "STUB: not implemented"; return "" }
 
-		return confMode
-	}
+func SetAppMode(mode string) { _ = "STUB: not implemented"; return }
 
-	return appMode
-}
+func AppRegion() string { _ = "STUB: not implemented"; return "" }
 
-func SetAppMode(mode string) {
-	appMode = mode
-}
+func SetAppRegion(region string) { _ = "STUB: not implemented"; return }
 
-func AppRegion() string {
-	return appRegion
-}
+func AppZone() string { _ = "STUB: not implemented"; return "" }
 
-func SetAppRegion(region string) {
-	appRegion = region
-}
+func SetAppZone(zone string) { _ = "STUB: not implemented"; return }
 
-func AppZone() string {
-	if appZone == "" {
-		return "unknown"
-	}
-	return appZone
-}
+func AppHost() string { _ = "STUB: not implemented"; return "" }
 
-func SetAppZone(zone string) {
-	appZone = zone
-}
+func SetAppHost(host string) { _ = "STUB: not implemented"; return }
 
-func AppHost() string {
-	return appHost
-}
+func AppInstance() string { _ = "STUB: not implemented"; return "" }
 
-func SetAppHost(host string) {
-	appHost = host
-}
-
-func AppInstance() string {
-	return appInstance
-}
-
-func SetAppInstance(instance string) {
-	appInstance = instance
-}
+func SetAppInstance(instance string) { _ = "STUB: not implemented"; return }

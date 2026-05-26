@@ -14,77 +14,22 @@
 
 package xstring
 
-import (
-	"encoding/binary"
-	"encoding/hex"
-	"fmt"
-	"net"
-	"strconv"
-)
-
 // Addr2Hex converts address string to hex string, only support ipv4.
-func Addr2Hex(str string) (string, error) {
-	ipStr, portStr, err := net.SplitHostPort(str)
-	if err != nil {
-		return "", err
-	}
-
-	ip := net.ParseIP(ipStr).To4()
-	port, err := strconv.ParseUint(portStr, 10, 16)
-	if err != nil {
-		return "", nil
-	}
-
-	buf := make([]byte, 2)
-	binary.BigEndian.PutUint16(buf, uint16(port))
-	ip = append(ip, buf...)
-
-	return hex.EncodeToString(ip), nil
-}
+func Addr2Hex(str string) (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // Hex2Addr converts hex string to address.
-func Hex2Addr(str string) (string, error) {
-	buf, err := hex.DecodeString(str)
-	if err != nil {
-		return "", err
-	}
-	if len(buf) < 4 {
-		return "", fmt.Errorf("bad hex string length")
-	}
-	return fmt.Sprintf("%s:%d", net.IP(buf[:4]).String(), binary.BigEndian.Uint16(buf[4:])), nil
-}
+func Hex2Addr(str string) (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // Strings ...
 type Strings []string
 
 // KickEmpty kick empty elements from ss
-func KickEmpty(ss []string) Strings {
-	var ret = make([]string, 0)
-	for _, str := range ss {
-		if str != "" {
-			ret = append(ret, str)
-		}
-	}
-	return Strings(ret)
-}
+func KickEmpty(ss []string) Strings { _ = "STUB: not implemented"; return *new(Strings) }
 
 func Kick(ss []string, remove func(item string) bool) Strings {
-	for i := 0; i < len(ss); i++ {
-		if remove(ss[i]) {
-			ss = append(ss[:i], ss[i+1:]...)
-			i--
-		}
-	}
-	return ss
+	_ = "STUB: not implemented"
+	return *new(Strings)
 }
 
 // AnyBlank return true if ss has empty element
-func AnyBlank(ss []string) bool {
-	for _, str := range ss {
-		if str == "" {
-			return true
-		}
-	}
-
-	return false
-}
+func AnyBlank(ss []string) bool { _ = "STUB: not implemented"; return false }

@@ -1,12 +1,7 @@
 package mongox
 
 import (
-	"context"
-	"time"
-
-	"github.com/douyu/jupiter/pkg/xlog"
 	"go.mongodb.org/mongo-driver/mongo"
-	"go.mongodb.org/mongo-driver/mongo/options"
 )
 
 /*
@@ -17,30 +12,10 @@ example: DB := DB("StdConfig", orm.RawConfig(constant.ConfigKey("mongodb.StdConf
 */
 
 func newSession(config *Config) *mongo.Client {
+	_ = "STUB: not implemented"
 
 	// check config param
-	isConfigErr(config)
-
-	mps := uint64(config.PoolLimit)
-
-	clientOpts := options.Client()
-	clientOpts.MaxPoolSize = &mps
-	clientOpts.SocketTimeout = &config.SocketTimeout
-	client, err := mongo.Connect(context.Background(), clientOpts.ApplyURI(config.DSN))
-	if err != nil {
-		config.logger.Panic("dial mongo", xlog.FieldAddr(config.DSN), xlog.Any("error", err))
-	}
-
-	_instances.Store(config.Name, client)
-	return client
+	return nil
 }
 
-func isConfigErr(config *Config) {
-	if config.SocketTimeout == time.Duration(0) {
-		config.logger.Panic("invalid config", xlog.FieldExtMessage("socketTimeout"))
-	}
-
-	if config.PoolLimit == 0 {
-		config.logger.Panic("invalid config", xlog.FieldExtMessage("poolLimit"))
-	}
-}
+func isConfigErr(config *Config) { _ = "STUB: not implemented"; return }

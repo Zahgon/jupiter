@@ -5,10 +5,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/douyu/jupiter/pkg/core/constant"
 	"github.com/douyu/jupiter/pkg/server"
-	"github.com/douyu/jupiter/pkg/util/xnet"
-	"github.com/douyu/jupiter/pkg/xlog"
 )
 
 // Server ...
@@ -18,56 +15,26 @@ type Server struct {
 	*Config
 }
 
-func newServer(config *Config) *Server {
-	var listener, err = net.Listen("tcp4", config.Address())
-	if err != nil {
-		xlog.Jupiter().Panic("governor start error", xlog.FieldErr(err))
-	}
-
-	return &Server{
-		Server: &http.Server{
-			Addr:    config.Address(),
-			Handler: DefaultServeMux,
-		},
-		listener: listener,
-		Config:   config,
-	}
-}
+func newServer(config *Config) *Server { _ = "STUB: not implemented"; return nil }
 
 // Serve ..
-func (s *Server) Serve() error {
-	err := s.Server.Serve(s.listener)
-	if err == http.ErrServerClosed {
-		return nil
-	}
-	return err
-
-}
+func (s *Server) Serve() error { _ = "STUB: not implemented"; return nil }
 
 // Stop ..
-func (s *Server) Stop() error {
-	return s.Server.Close()
-}
+func (s *Server) Stop() error { _ = "STUB: not implemented"; return nil }
 
 // GracefulStop ..
-func (s *Server) GracefulStop(ctx context.Context) error {
-	return s.Server.Shutdown(ctx)
-}
+func (s *Server) GracefulStop(ctx context.Context) error { _ = "STUB: not implemented"; return nil }
 
 // Healthz
 // TODO(roamerlv):
 func (s *Server) Healthz() bool {
-	return true
+	_ = "STUB: not implemented"
+
+	// Info ..
+	return false
 }
 
-// Info ..
-func (s *Server) Info() *server.ServiceInfo {
+func (s *Server) Info() *server.ServiceInfo { _ = "STUB: not implemented"; return nil }
 
-	info := server.ApplyOptions(
-		server.WithScheme("govern"),
-		server.WithAddress(xnet.Address(s.listener)),
-		server.WithKind(constant.ServiceGovernor),
-	)
-	// info.Name = info.Name + "." + ModName
-	return &info
-}
+// info.Name = info.Name + "." + ModName

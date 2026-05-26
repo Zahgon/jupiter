@@ -16,7 +16,6 @@ package xcycle
 
 import (
 	"sync"
-	"sync/atomic"
 )
 
 // Cycle ..
@@ -31,16 +30,7 @@ type Cycle struct {
 }
 
 // NewCycle new a cycle life
-func NewCycle() *Cycle {
-	return &Cycle{
-		mu:      &sync.Mutex{},
-		wg:      &sync.WaitGroup{},
-		done:    make(chan struct{}),
-		quit:    make(chan error),
-		closing: 0,
-		waiting: 0,
-	}
-}
+func NewCycle() *Cycle { _ = "STUB: not implemented"; return nil }
 
 /*
 // Go ..
@@ -69,47 +59,20 @@ func (c *Cycle) RunWait() <-chan error {
 
 // Run a new goroutine
 func (c *Cycle) Run(fn func() error) {
-	c.mu.Lock()
-	//todo add check options panic before waiting
-	defer c.mu.Unlock()
-	c.wg.Add(1)
-	go func(c *Cycle) {
-		defer c.wg.Done()
-		if err := fn(); err != nil {
-			c.quit <- err
-		}
-	}(c)
+	_ = "STUB: not implemented"
+
+	// todo add check options panic before waiting
+	return
 }
 
 // Done block and return a chan error
-func (c *Cycle) Done() <-chan struct{} {
-	if atomic.CompareAndSwapUint32(&c.waiting, 0, 1) {
-		go func(c *Cycle) {
-			c.mu.Lock()
-			defer c.mu.Unlock()
-			c.wg.Wait()
-			close(c.done)
-		}(c)
-	}
-	return c.done
-}
+func (c *Cycle) Done() <-chan struct{} { _ = "STUB: not implemented"; return nil }
 
 // DoneAndClose ..
-func (c *Cycle) DoneAndClose() {
-	<-c.Done()
-	c.Close()
-}
+func (c *Cycle) DoneAndClose() { _ = "STUB: not implemented"; return }
 
 // Close ..
-func (c *Cycle) Close() {
-	c.mu.Lock()
-	defer c.mu.Unlock()
-	if atomic.CompareAndSwapUint32(&c.closing, 0, 1) {
-		close(c.quit)
-	}
-}
+func (c *Cycle) Close() { _ = "STUB: not implemented"; return }
 
 // Wait blocked for a life cycle
-func (c *Cycle) Wait() <-chan error {
-	return c.quit
-}
+func (c *Cycle) Wait() <-chan error { _ = "STUB: not implemented"; return nil }

@@ -15,16 +15,8 @@
 package xdebug
 
 import (
-	"flag"
-	"fmt"
 	"os"
-	"path/filepath"
-	"strings"
 	"sync"
-
-	"github.com/douyu/jupiter/pkg/util/xstring"
-	"github.com/fatih/color"
-	"github.com/tidwall/pretty"
 )
 
 var (
@@ -36,67 +28,32 @@ var (
 var onceTest = sync.Once{}
 
 // IsTestingMode ...
-func IsTestingMode() bool {
-	onceTest.Do(func() {
-		isTestingMode = flag.Lookup("test.v") != nil
-	})
-
-	return isTestingMode
-}
+func IsTestingMode() bool { _ = "STUB: not implemented"; return false }
 
 // IsDevelopmentMode 判断是否是生产模式
-func IsDevelopmentMode() bool {
-	return isDevelopmentMode || isTestingMode
-}
+func IsDevelopmentMode() bool { _ = "STUB: not implemented"; return false }
 
 // IfPanic ...
-func IfPanic(err error) {
-	if err != nil {
-		panic(err)
-	}
-}
+func IfPanic(err error) { _ = "STUB: not implemented"; return }
 
 // PrettyJsonPrint ...
-func PrettyJsonPrint(message string, obj interface{}) {
-	if !IsDevelopmentMode() {
-		return
-	}
-	fmt.Printf("%s => %s\n",
-		color.RedString(message),
-		pretty.Color(
-			pretty.Pretty([]byte(xstring.PrettyJson(obj))),
-			pretty.TerminalStyle,
-		),
-	)
-}
+func PrettyJsonPrint(message string, obj interface{}) { _ = "STUB: not implemented"; return }
 
 // PrettyJsonByte ...
-func PrettyJsonByte(obj interface{}) string {
-	return string(pretty.Color(pretty.Pretty([]byte(xstring.Json(obj))), pretty.TerminalStyle))
-}
+func PrettyJsonByte(obj interface{}) string { _ = "STUB: not implemented"; return "" }
 
 // PrettyKV ...
-func PrettyKV(key string, val string) {
-	fmt.Printf("%-50s => %s\n", color.RedString(key), color.GreenString(val))
-}
+func PrettyKV(key string, val string) { _ = "STUB: not implemented"; return }
 
 // PrettyKV ...
-func PrettyKVWithPrefix(prefix string, key string, val string) {
-	fmt.Printf(prefix+" %-30s => %s\n", color.RedString(key), color.BlueString(val))
-}
+func PrettyKVWithPrefix(prefix string, key string, val string) { _ = "STUB: not implemented"; return }
 
 // PrettyMap ...
-func PrettyMap(data map[string]interface{}) {
-	for key, val := range data {
-		fmt.Printf("%-20s : %s\n", color.RedString(key), fmt.Sprintf("%+v", val))
-	}
-}
+func PrettyMap(data map[string]interface{}) { _ = "STUB: not implemented"; return }
 
 // GetCurrentDirectory ...
-func GetCurrentDirectory() string {
-	dir, err := filepath.Abs(filepath.Dir(os.Args[0])) // 返回绝对路径  filepath.Dir(os.Args[0])去除最后一个元素的路径
-	if err != nil {
-		panic(err)
-	}
-	return strings.Replace(dir, "\\", "/", -1) // 将\替换成/
-}
+func GetCurrentDirectory() string { _ = "STUB: not implemented"; return "" }
+
+// 返回绝对路径  filepath.Dir(os.Args[0])去除最后一个元素的路径
+
+// 将\替换成/

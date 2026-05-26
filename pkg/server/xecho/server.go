@@ -16,20 +16,10 @@ package xecho
 
 import (
 	"context"
-	"crypto/tls"
-	"fmt"
-	"io/ioutil"
 	"net"
-	"net/http"
-	"os"
 
-	"github.com/douyu/jupiter/pkg/core/constant"
 	"github.com/douyu/jupiter/pkg/server"
-	"github.com/douyu/jupiter/pkg/util/xnet"
-	"github.com/douyu/jupiter/pkg/xlog"
 	"github.com/labstack/echo/v4"
-	"github.com/pkg/errors"
-	"go.uber.org/zap"
 )
 
 // Server ...
@@ -40,98 +30,30 @@ type Server struct {
 	// registerer registry.Registry
 }
 
-func newServer(config *Config) (*Server, error) {
-	var (
-		listener net.Listener
-		err      error
-	)
+func newServer(config *Config) (*Server, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	if config.EnableTLS {
-		var cert, key []byte
-		cert, err = ioutil.ReadFile(config.CertFile)
-		if err != nil {
-			return nil, errors.Wrap(err, "read cert failed")
-		}
-
-		key, err = ioutil.ReadFile(config.PrivateFile)
-		if err != nil {
-			return nil, errors.Wrap(err, "read private failed")
-		}
-
-		tlsConfig := new(tls.Config)
-		tlsConfig.Certificates = make([]tls.Certificate, 1)
-
-		if tlsConfig.Certificates[0], err = tls.X509KeyPair(cert, key); err != nil {
-			return nil, errors.Wrap(err, "X509KeyPair failed")
-		}
-		listener, err = tls.Listen("tcp", config.Address(), tlsConfig)
-	} else {
-		listener, err = net.Listen("tcp", config.Address())
-	}
-	if err != nil {
-		// config.logger.Panic("new xecho server err", xlog.FieldErrKind(ecode.ErrKindListenErr), xlog.FieldErr(err))
-		return nil, errors.Wrapf(err, "create xecho server failed")
-	}
-	config.Port = listener.Addr().(*net.TCPAddr).Port
-	return &Server{
-		Echo:     echo.New(),
-		config:   config,
-		listener: listener,
-	}, nil
-}
+// config.logger.Panic("new xecho server err", xlog.FieldErrKind(ecode.ErrKindListenErr), xlog.FieldErr(err))
 
 func (s *Server) Healthz() bool {
-	return true
+	_ = "STUB: not implemented"
+
+	// Serve implements server.Server interface.
+	return false
 }
 
-// Serve implements server.Server interface.
-func (s *Server) Serve() error {
-	s.Echo.Logger.SetOutput(os.Stdout)
-	s.Echo.Debug = s.config.Debug
-	s.Echo.HideBanner = true
-	s.Echo.StdLogger = zap.NewStdLog(xlog.Jupiter())
-	// display echo api list
-	for _, route := range s.Echo.Routes() {
-		fmt.Printf("[ECHO] \x1b[34m%8s\x1b[0m %s\n", route.Method, route.Path)
-	}
+func (s *Server) Serve() error { _ = "STUB: not implemented"; return nil }
 
-	var err error
-
-	if s.config.EnableTLS {
-		s.Echo.TLSListener = s.listener
-		err = s.Echo.StartTLS("", s.config.CertFile, s.config.PrivateFile)
-	} else {
-		s.Echo.Listener = s.listener
-		err = s.Echo.Start("")
-	}
-
-	if err != http.ErrServerClosed {
-		return err
-	}
-	s.config.logger.Info("close echo", xlog.FieldAddr(s.config.Address()))
-	return nil
-}
+// display echo api list
 
 // Stop implements server.Server interface
 // it will terminate echo server immediately
-func (s *Server) Stop() error {
-	return s.Echo.Close()
-}
+func (s *Server) Stop() error { _ = "STUB: not implemented"; return nil }
 
 // GracefulStop implements server.Server interface
 // it will stop echo server gracefully
-func (s *Server) GracefulStop(ctx context.Context) error {
-	return s.Echo.Shutdown(ctx)
-}
+func (s *Server) GracefulStop(ctx context.Context) error { _ = "STUB: not implemented"; return nil }
 
 // Info returns server info, used by governor and consumer balancer
-func (s *Server) Info() *server.ServiceInfo {
+func (s *Server) Info() *server.ServiceInfo { _ = "STUB: not implemented"; return nil }
 
-	info := server.ApplyOptions(
-		server.WithScheme("http"),
-		server.WithAddress(xnet.Address(s.listener)),
-		server.WithKind(constant.ServiceProvider),
-	)
-	// info.Name = info.Name + "." + ModName
-	return &info
-}
+// info.Name = info.Name + "." + ModName

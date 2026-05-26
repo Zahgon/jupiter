@@ -18,11 +18,6 @@ import (
 	"time"
 
 	"github.com/aliyun/aliyun-tablestore-go-sdk/tablestore"
-	cfg "github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/singleton"
-	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/douyu/jupiter/pkg/xlog"
 )
 
 // Config ...
@@ -61,51 +56,20 @@ type (
 )
 
 // StdConfig 返回标准配置
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("tablestore." + name))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // RawConfig jupiter.tablestore.demo
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
-	config.Name = key
-	if err := cfg.UnmarshalKey(key, &config, cfg.TagName("toml")); err != nil {
-		xlog.Jupiter().Panic("tablestore unmarshal config", xlog.FieldErr(err), xlog.FieldName(key))
-	}
-
-	if xdebug.IsDevelopmentMode() {
-		xdebug.PrettyJsonPrint(key, config)
-	}
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // DefaultConfig 返回默认配置
-func DefaultConfig() *Config {
-	return &Config{
-		Debug:              false,
-		EnableMetric:       true,
-		EnableAccessLog:    false,
-		EndPoint:           "",
-		Instance:           "",
-		AccessKeyId:        "",
-		AccessKeySecret:    "",
-		SecurityToken:      "",
-		RetryTimes:         1,
-		SlowThreshold:      time.Second * 1,
-		MaxRetryTime:       time.Second * 5,
-		ConnectionTimeout:  time.Second * 15,
-		RequestTimeout:     time.Second * 30,
-		MaxIdleConnections: 2000,
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
+
 func (config *Config) MustSingleton() *tablestore.TableStoreClient {
-	if val, ok := singleton.Load(constant.ModuleStoreTableStore, config.Name); ok && val != nil {
-		return val.(*tablestore.TableStoreClient)
-	}
-	ts := newTs(config)
-	singleton.Store(constant.ModuleStoreTableStore, config.EndPoint, ts)
-	return ts
+	_ = "STUB: not implemented"
+	return nil
 }
+
 func (config *Config) MustBuild() *tablestore.TableStoreClient {
-	return newTs(config)
+	_ = "STUB: not implemented"
+	return nil
 }

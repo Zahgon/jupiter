@@ -15,9 +15,6 @@
 package gorm
 
 import (
-	"strings"
-
-	"gorm.io/driver/mysql"
 	"gorm.io/gorm"
 )
 
@@ -31,53 +28,17 @@ var (
 	ErrRecordNotFound = gorm.ErrRecordNotFound
 )
 
-func open(options *Config) (*gorm.DB, error) {
-	inner, err := gorm.Open(mysql.Open(options.DSN), &options.gormConfig)
-	if err != nil {
-		return nil, err
-	}
+func open(options *Config) (*gorm.DB, error) { _ = "STUB: not implemented"; return nil, nil }
 
-	// inner.(options.Debug)
-	// 设置默认连接配置
-	db, err := inner.DB()
-	if err != nil {
-		return nil, err
-	}
+// inner.(options.Debug)
+// 设置默认连接配置
 
-	db.SetMaxIdleConns(options.MaxIdleConns)
-	db.SetMaxOpenConns(options.MaxOpenConns)
-
-	if options.ConnMaxLifetime != 0 {
-		db.SetConnMaxLifetime(options.ConnMaxLifetime)
-	}
-
-	// 开启 debug
-	if options.Debug {
-		inner = inner.Debug()
-	}
-
-	registerInterceptor(inner, options,
-		metricInterceptor(),
-		traceInterceptor(),
-		sentinelInterceptor(),
-	)
-
-	return inner, err
-}
+// 开启 debug
 
 // 收敛status，避免prometheus日志太多
-func getStatement(err string) string {
-	if !strings.HasPrefix(err, "Errord") {
-		return "Unknown"
-	}
-	slice := strings.Split(err, ":")
-	if len(slice) < 2 {
-		return "Unknown"
-	}
+func getStatement(err string) string { _ = "STUB: not implemented"; return "" }
 
-	// 收敛错误
-	return slice[0]
-}
+// 收敛错误
 
 type processor interface {
 	Get(name string) func(*gorm.DB)
@@ -85,31 +46,6 @@ type processor interface {
 }
 
 func registerInterceptor(db *gorm.DB, options *Config, interceptors ...Interceptor) {
-	dsn, err := parseDSN(options.DSN)
-	if err != nil {
-		panic(err)
-	}
-
-	var processors = []struct {
-		Name      string
-		Processor processor
-	}{
-		{"gorm:create", db.Callback().Create()},
-		{"gorm:query", db.Callback().Query()},
-		{"gorm:delete", db.Callback().Delete()},
-		{"gorm:update", db.Callback().Update()},
-		{"gorm:row", db.Callback().Row()},
-		{"gorm:raw", db.Callback().Raw()},
-	}
-
-	for _, interceptor := range interceptors {
-		for _, processor := range processors {
-			handler := processor.Processor.Get(processor.Name)
-			handler = interceptor(dsn, processor.Name, options, handler)
-
-			if err := processor.Processor.Replace(processor.Name, handler); err != nil {
-				panic(err)
-			}
-		}
-	}
+	_ = "STUB: not implemented"
+	return
 }

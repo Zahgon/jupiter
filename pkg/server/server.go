@@ -16,9 +16,7 @@ package server
 
 import (
 	"context"
-	"fmt"
 
-	"github.com/douyu/jupiter/pkg"
 	"github.com/douyu/jupiter/pkg/core/constant"
 )
 
@@ -53,30 +51,17 @@ type ServiceInfo struct {
 }
 
 // RegistryName returns the registry name of the service
-func (s *ServiceInfo) RegistryName() string {
-	return fmt.Sprintf("%s:%s:%s:%s/%s", s.Scheme, s.Name, "v1", pkg.AppMode(), s.Address)
-}
+func (s *ServiceInfo) RegistryName() string { _ = "STUB: not implemented"; return "" }
 
-func (s *ServiceInfo) ServicePrefix() string {
-	return fmt.Sprintf("%s:%s:%s:%s/", s.Scheme, s.Name, "v1", pkg.AppMode())
-}
+func (s *ServiceInfo) ServicePrefix() string { _ = "STUB: not implemented"; return "" }
 
 // Label ...
-func (si ServiceInfo) Label() string {
-	return fmt.Sprintf("%s://%s", si.Scheme, si.Address)
-}
+func (si ServiceInfo) Label() string { _ = "STUB: not implemented"; return "" }
 
 // Equal allows the values to be compared by Attributes.Equal, this change is in order
 // to fit the change in grpc-go:
 // attributes: add Equal method; resolver: add AddressMap and State.BalancerAttributes (#4855)
-func (si ServiceInfo) Equal(o interface{}) bool {
-	oa, ok := o.(ServiceInfo)
-	return ok &&
-		oa.Name == si.Name &&
-		oa.Address == si.Address &&
-		oa.Kind == si.Kind &&
-		oa.Group == si.Group
-}
+func (si ServiceInfo) Equal(o interface{}) bool { _ = "STUB: not implemented"; return false }
 
 // Server ...
 type Server interface {
@@ -102,57 +87,16 @@ type WeightGroup struct {
 }
 
 func ApplyOptions(options ...Option) ServiceInfo {
-	info := defaultServiceInfo()
-	for _, option := range options {
-		option(&info)
-	}
-	return info
+	_ = "STUB: not implemented"
+	return *new(ServiceInfo)
 }
 
-func WithMetaData(key, value string) Option {
-	return func(c *ServiceInfo) {
-		c.Metadata[key] = value
-	}
-}
+func WithMetaData(key, value string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-func WithScheme(scheme string) Option {
-	return func(c *ServiceInfo) {
-		c.Scheme = scheme
-	}
-}
+func WithScheme(scheme string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-func WithAddress(address string) Option {
-	return func(c *ServiceInfo) {
-		c.Address = address
-	}
-}
+func WithAddress(address string) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-func WithKind(kind constant.ServiceKind) Option {
-	return func(c *ServiceInfo) {
-		c.Kind = kind
-	}
-}
+func WithKind(kind constant.ServiceKind) Option { _ = "STUB: not implemented"; return *new(Option) }
 
-func defaultServiceInfo() ServiceInfo {
-	si := ServiceInfo{
-		Name:       pkg.Name(),
-		AppID:      pkg.AppID(),
-		Weight:     100,
-		Enable:     true,
-		Healthy:    true,
-		Metadata:   make(map[string]string),
-		Region:     pkg.AppRegion(),
-		Zone:       pkg.AppZone(),
-		Mode:       pkg.AppMode(),
-		Hostname:   pkg.AppHost(),
-		Version:    "v1",
-		Kind:       0,
-		Deployment: "",
-		Group:      "",
-	}
-	si.Metadata["startTime"] = pkg.StartTime()
-	si.Metadata["buildTime"] = pkg.BuildTime()
-	si.Metadata["appVersion"] = pkg.AppVersion()
-	si.Metadata["jupiterVersion"] = pkg.JupiterVersion()
-	return si
-}
+func defaultServiceInfo() ServiceInfo { _ = "STUB: not implemented"; return *new(ServiceInfo) }

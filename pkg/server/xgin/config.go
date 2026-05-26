@@ -15,16 +15,7 @@
 package xgin
 
 import (
-	"fmt"
-	"time"
-
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/ecode"
-	"github.com/douyu/jupiter/pkg/flag"
 	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/gin-gonic/gin"
-	"github.com/pkg/errors"
 )
 
 // ModName ..
@@ -47,66 +38,30 @@ type Config struct {
 }
 
 // DefaultConfig ...
-func DefaultConfig() *Config {
-	return &Config{
-		Host:                      flag.String("host"),
-		Port:                      9091,
-		Mode:                      gin.ReleaseMode,
-		SlowQueryThresholdInMilli: 500, // 500ms
-		logger:                    xlog.Jupiter().With(xlog.FieldMod(ModName)),
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
+
+// 500ms
 
 // StdConfig Jupiter Standard HTTP Server config
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("server." + name))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // RawConfig ...
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
-	if err := conf.UnmarshalKey(key, &config); err != nil &&
-		errors.Cause(err) != conf.ErrInvalidKey {
-		config.logger.Panic("http server parse config panic", xlog.FieldErrKind(ecode.ErrKindUnmarshalConfigErr), xlog.FieldErr(err), xlog.FieldKey(key), xlog.FieldValueAny(config))
-	}
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // WithLogger ...
 func (config *Config) WithLogger(logger *xlog.Logger) *Config {
-	config.logger = logger
-	return config
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // WithHost ...
-func (config *Config) WithHost(host string) *Config {
-	config.Host = host
-	return config
-}
+func (config *Config) WithHost(host string) *Config { _ = "STUB: not implemented"; return nil }
 
 // WithPort ...
-func (config *Config) WithPort(port int) *Config {
-	config.Port = port
-	return config
-}
+func (config *Config) WithPort(port int) *Config { _ = "STUB: not implemented"; return nil }
 
 // Build create server instance, then initialize it with necessary interceptor
-func (config *Config) MustBuild() *Server {
-	server := newServer(config)
-	server.Use(recoveryMiddleware(config.logger))
-	server.Use(slowLogMiddleware(config.logger, time.Duration(config.SlowQueryThresholdInMilli)*time.Millisecond))
-
-	if !config.DisableMetric {
-		server.Use(metricServerInterceptor())
-	}
-
-	if !config.DisableTrace {
-		server.Use(traceServerInterceptor())
-	}
-	return server
-}
+func (config *Config) MustBuild() *Server { _ = "STUB: not implemented"; return nil }
 
 // Address ...
-func (config *Config) Address() string {
-	return fmt.Sprintf("%s:%d", config.Host, config.Port)
-}
+func (config *Config) Address() string { _ = "STUB: not implemented"; return "" }

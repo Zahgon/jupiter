@@ -24,29 +24,20 @@ type noopLeaderElector struct {
 var _ elect.LeaderElector = &noopLeaderElector{}
 
 func NewAlwaysLeaderElector() elect.LeaderElector {
-	return &noopLeaderElector{
-		alwaysLeader: true,
-	}
+	_ = "STUB: not implemented"
+	return *new(elect.LeaderElector)
 }
 
 func NewNeverLeaderElector() elect.LeaderElector {
-	return &noopLeaderElector{
-		alwaysLeader: false,
-	}
+	_ = "STUB: not implemented"
+	return *new(elect.LeaderElector)
 }
 
 func (n *noopLeaderElector) AddCallbacks(callbacks ...elect.LeaderElectCallback) {
-	n.callbacks = append(n.callbacks, callbacks...)
+	_ = "STUB: not implemented"
+	return
 }
 
-func (n *noopLeaderElector) IsLeader() bool {
-	return n.alwaysLeader
-}
+func (n *noopLeaderElector) IsLeader() bool { _ = "STUB: not implemented"; return false }
 
-func (n *noopLeaderElector) Start(stop <-chan struct{}) {
-	if n.alwaysLeader {
-		for _, callback := range n.callbacks {
-			callback(elect.CallbackPhasePostStarted)
-		}
-	}
-}
+func (n *noopLeaderElector) Start(stop <-chan struct{}) { _ = "STUB: not implemented"; return }

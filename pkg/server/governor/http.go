@@ -52,7 +52,7 @@ func init() {
 
 // HandleFunc ...
 func HandleFunc(pattern string, handler http.HandlerFunc) {
+	_ = "STUB: not implemented"
 	// todo: 增加安全管控
-	DefaultServeMux.HandleFunc(pattern, handler)
-	routes = append(routes, pattern)
+	return
 }

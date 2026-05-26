@@ -14,17 +14,6 @@
 
 package file
 
-import (
-	"io/ioutil"
-	"log"
-	"path/filepath"
-
-	"github.com/douyu/jupiter/pkg/util/xfile"
-	"github.com/douyu/jupiter/pkg/util/xgo"
-	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/fsnotify/fsnotify"
-)
-
 // fileDataSource file provider.
 type fileDataSource struct {
 	path        string
@@ -34,76 +23,29 @@ type fileDataSource struct {
 }
 
 // NewDataSource returns new fileDataSource.
-func NewDataSource(path string, watch bool) *fileDataSource {
-	absolutePath, err := filepath.Abs(path)
-	if err != nil {
-		xlog.Jupiter().Panic("new datasource", xlog.Any("err", err))
-	}
-
-	dir := xfile.CheckAndGetParentDir(absolutePath)
-	ds := &fileDataSource{path: absolutePath, dir: dir, enableWatch: watch}
-	if watch {
-		ds.changed = make(chan struct{}, 1)
-		xgo.Go(ds.watch)
-	}
-	return ds
-}
+func NewDataSource(path string, watch bool) *fileDataSource { _ = "STUB: not implemented"; return nil }
 
 // ReadConfig ...
 func (fp *fileDataSource) ReadConfig() (content []byte, err error) {
-	return ioutil.ReadFile(fp.path)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // Close ...
-func (fp *fileDataSource) Close() error {
-	close(fp.changed)
-	return nil
-}
+func (fp *fileDataSource) Close() error { _ = "STUB: not implemented"; return nil }
 
 // IsConfigChanged ...
 func (fp *fileDataSource) IsConfigChanged() <-chan struct{} {
-	return fp.changed
+	_ = "STUB: not implemented"
+
+	// Watch file and automate update.
+	return nil
 }
 
-// Watch file and automate update.
-func (fp *fileDataSource) watch() {
-	w, err := fsnotify.NewWatcher()
-	if err != nil {
-		xlog.Jupiter().Fatal("new file watcher", xlog.FieldMod("file datasource"), xlog.Any("err", err))
-	}
+func (fp *fileDataSource) watch() { _ = "STUB: not implemented"; return }
 
-	defer w.Close()
-	done := make(chan bool)
-	go func() {
-		for {
-			select {
-			case event := <-w.Events:
-				xlog.Jupiter().Debug("read watch event",
-					xlog.FieldMod("file datasource"),
-					xlog.String("event", filepath.Clean(event.Name)),
-					xlog.String("path", filepath.Clean(fp.path)),
-				)
-				// we only care about the config file with the following cases:
-				// 1 - if the config file was modified or created
-				// 2 - if the real path to the config file changed
-				const writeOrCreateMask = fsnotify.Write | fsnotify.Create
-				if event.Op&writeOrCreateMask != 0 && filepath.Clean(event.Name) == filepath.Clean(fp.path) {
-					log.Println("modified file: ", event.Name)
-					select {
-					case fp.changed <- struct{}{}:
-					default:
-					}
-				}
-			case err := <-w.Errors:
-				// log.Println("error: ", err)
-				xlog.Jupiter().Error("read watch error", xlog.FieldMod("file datasource"), xlog.Any("err", err))
-			}
-		}
-	}()
+// we only care about the config file with the following cases:
+// 1 - if the config file was modified or created
+// 2 - if the real path to the config file changed
 
-	err = w.Add(fp.dir)
-	if err != nil {
-		log.Fatal(err)
-	}
-	<-done
-}
+// log.Println("error: ", err)

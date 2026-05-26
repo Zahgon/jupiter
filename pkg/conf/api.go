@@ -16,8 +16,6 @@ package conf
 
 import (
 	"io"
-
-	"github.com/davecgh/go-spew/spew"
 )
 
 // Unmarshaller ...
@@ -26,57 +24,41 @@ type Unmarshaller = func([]byte, interface{}) error
 var defaultConfiguration = New()
 
 // OnChange 注册change回调函数
-func OnChange(fn func(*Configuration)) {
-	defaultConfiguration.OnChange(fn)
-}
+func OnChange(fn func(*Configuration)) { _ = "STUB: not implemented"; return }
 
-func OnLoaded(fn func(*Configuration)) {
-	defaultConfiguration.OnLoaded(fn)
-}
+func OnLoaded(fn func(*Configuration)) { _ = "STUB: not implemented"; return }
 
 // LoadFromDataSource load configuration from data source
 // if data source supports dynamic config, a monitor goroutinue
 // would be
 func LoadFromDataSource(ds DataSource, unmarshaller Unmarshaller) error {
-	return defaultConfiguration.LoadFromDataSource(ds, unmarshaller)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Load loads configuration from provided provider with default defaultConfiguration.
 func LoadFromReader(r io.Reader, unmarshaller Unmarshaller) error {
-	return defaultConfiguration.LoadFromReader(r, unmarshaller)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Apply ...
-func Apply(conf map[string]interface{}) error {
-	return defaultConfiguration.apply(conf)
-}
+func Apply(conf map[string]interface{}) error { _ = "STUB: not implemented"; return nil }
 
 // Reset resets all to default settings.
-func Reset() {
-	defaultConfiguration = New()
-}
+func Reset() { _ = "STUB: not implemented"; return }
 
 // Traverse ...
-func Traverse(sep string) map[string]interface{} {
-	return defaultConfiguration.traverse(sep)
-}
+func Traverse(sep string) map[string]interface{} { _ = "STUB: not implemented"; return nil }
 
 // Debug ...
-func Debug(sep string) {
-	spew.Dump("Debug", Traverse(sep))
-}
+func Debug(sep string) { _ = "STUB: not implemented"; return }
 
 // Get returns an interface. For a specific value use one of the Get____ methods.
-func Get(key string) interface{} {
-	return defaultConfiguration.Get(key)
-}
+func Get(key string) interface{} { _ = "STUB: not implemented"; return nil }
 
 // Exists returns whether key exists
-func Exists(key string) bool {
-	return defaultConfiguration.Get(key) != nil
-}
+func Exists(key string) bool { _ = "STUB: not implemented"; return false }
 
 // Set set config value for key
-func Set(key string, val interface{}) {
-	_ = defaultConfiguration.Set(key, val)
-}
+func Set(key string, val interface{}) { _ = "STUB: not implemented"; return }

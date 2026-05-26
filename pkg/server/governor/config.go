@@ -1,11 +1,6 @@
 package governor
 
 import (
-	"fmt"
-
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/flag"
 	"github.com/douyu/jupiter/pkg/xlog"
 )
 
@@ -27,44 +22,17 @@ type Config struct {
 // StdConfig represents Standard gRPC Server config
 // which will parse config by conf package,
 // panic if no config key found in conf
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("server." + name))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // RawConfig ...
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
-	if conf.Get(key) == nil {
-		return config
-	}
-	if err := conf.UnmarshalKey(key, &config); err != nil {
-		config.logger.Panic("govern server parse config panic",
-			xlog.FieldErr(err), xlog.FieldKey(key),
-			xlog.FieldValueAny(config),
-		)
-	}
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // DefaultConfig represents default config
 // User should construct config base on DefaultConfig
-func DefaultConfig() *Config {
-
-	return &Config{
-		Enable:  true,
-		Host:    flag.String("host"),
-		Network: "tcp4",
-		Port:    9093,
-		logger:  xlog.Jupiter().With(xlog.FieldMod(ModName)),
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
 
 // Build ...
-func (config *Config) Build() *Server {
-	return newServer(config)
-}
+func (config *Config) Build() *Server { _ = "STUB: not implemented"; return nil }
 
 // Address ...
-func (config Config) Address() string {
-	return fmt.Sprintf("%s:%d", config.Host, config.Port)
-}
+func (config Config) Address() string { _ = "STUB: not implemented"; return "" }

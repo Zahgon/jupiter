@@ -28,53 +28,35 @@ type (
 )
 
 func NewContext(ctx context.Context, l *Logger, traceID string) context.Context {
-	if l == jupiterLogger {
-		return newContextWithJupiterLogger(ctx, l, traceID)
-	}
-	return newContextWithDefaultLogger(ctx, l, traceID)
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }
 
 func newContextWithDefaultLogger(ctx context.Context, l *Logger, traceID string) context.Context {
-	return context.WithValue(ctx, defaultLoggerKey{}, l.With(String(traceIDField, traceID)))
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }
 
 func newContextWithJupiterLogger(ctx context.Context, l *Logger, traceID string) context.Context {
-	return context.WithValue(ctx, jupiterLoggerKey{}, l.With(String(traceIDField, traceID)))
+	_ = "STUB: not implemented"
+	return *new(context.Context)
 }
 
 // Deprecated: use xlog.L instead
-func FromContext(ctx context.Context) *Logger {
-	if ctx == nil {
-		return defaultLogger
-	}
+func FromContext(ctx context.Context) *Logger { _ = "STUB: not implemented"; return nil }
 
-	l, ok := ctx.Value(defaultLoggerKey{}).(*Logger)
-	if !ok {
-		return defaultLogger // default logger
-	}
-	return l
-}
+// default logger
 
 func getDefaultLoggerFromContext(ctx context.Context) *Logger {
-	if ctx == nil {
-		return defaultLogger
-	}
-
-	l, ok := ctx.Value(defaultLoggerKey{}).(*Logger)
-	if !ok {
-		return defaultLogger // default logger
-	}
-	return l
+	_ = "STUB: not implemented"
+	return nil
 }
+
+// default logger
 
 func getJupiterLoggerFromContext(ctx context.Context) *Logger {
-	if ctx == nil {
-		return jupiterLogger
-	}
-
-	l, ok := ctx.Value(jupiterLoggerKey{}).(*Logger)
-	if !ok {
-		return jupiterLogger // jupiter logger
-	}
-	return l
+	_ = "STUB: not implemented"
+	return nil
 }
+
+// jupiter logger

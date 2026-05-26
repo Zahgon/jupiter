@@ -66,13 +66,10 @@ func init() {
 }
 
 // build 基于标准配置构建sentinel.
-func build() error {
-	stdConfig = StdConfig()
-
-	return stdConfig.Build()
-}
+func build() error { _ = "STUB: not implemented"; return nil }
 
 // Entry 执行熔断策略.
 func Entry(resource string, opts ...EntryOption) (*SentinelEntry, *BlockError) {
-	return stdConfig.Entry(resource, opts...)
+	_ = "STUB: not implemented"
+	return nil, nil
 }

@@ -16,27 +16,24 @@ var _ = fieldmaskpb.New
 var _ = xfieldmask.New
 
 func (x *SayHelloRequest) fieldMaskWithMode(mode xfieldmask.MaskMode) *SayHelloRequest_FieldMask {
-	fm := &SayHelloRequest_FieldMask{
-		maskMode: mode,
-		maskIn:   xfieldmask.New(_fm_SayHelloRequestMaskIn),
-		maskOut:  xfieldmask.New(_fm_SayHelloRequestMaskOut),
-	}
-
-	return fm
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // FieldMask_Filter generates *SayHelloRequest FieldMask with filter mode, so that
 // only the fields in the SayHelloRequest.UpdateMask will be
 // appended into the SayHelloRequest.
 func (x *SayHelloRequest) FieldMaskFilter() *SayHelloRequest_FieldMask {
-	return x.fieldMaskWithMode(xfieldmask.MaskMode_Filter)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // FieldMask_Prune generates *SayHelloRequest FieldMask with prune mode, so that
 // only the fields NOT in the SayHelloRequest.UpdateMask will be
 // appended into the SayHelloRequest.
 func (x *SayHelloRequest) FieldMaskPrune() *SayHelloRequest_FieldMask {
-	return x.fieldMaskWithMode(xfieldmask.MaskMode_Prune)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // SayHelloRequest_FieldMask provide helper functions to deal with FieldMask.
@@ -51,259 +48,107 @@ var _fm_SayHelloRequest = new(SayHelloRequest)
 var _fm_SayHelloRequestMaskIn = make([]string, 0)
 
 // MaskInName append Name into SayHelloRequest.UpdateMask.
-func (x *SayHelloRequest) MaskInName() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloRequest, "name")
-	if err == nil {
-		_fm_SayHelloRequestMaskIn = append(_fm_SayHelloRequestMaskIn, "name")
-	}
-
-	return x
-}
+func (x *SayHelloRequest) MaskInName() *SayHelloRequest { _ = "STUB: not implemented"; return nil }
 
 // MaskedInName indicates the field Name exists in the SayHelloRequest.UpdateMask or not.
-func (x *SayHelloRequest_FieldMask) MaskedInName() bool {
-	if x.maskIn == nil {
-		return true
-	}
-
-	return x.maskIn.Masked("name")
-}
+func (x *SayHelloRequest_FieldMask) MaskedInName() bool { _ = "STUB: not implemented"; return false }
 
 // MaskInType append Type into SayHelloRequest.UpdateMask.
-func (x *SayHelloRequest) MaskInType() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloRequest, "type")
-	if err == nil {
-		_fm_SayHelloRequestMaskIn = append(_fm_SayHelloRequestMaskIn, "type")
-	}
-
-	return x
-}
+func (x *SayHelloRequest) MaskInType() *SayHelloRequest { _ = "STUB: not implemented"; return nil }
 
 // MaskedInType indicates the field Type exists in the SayHelloRequest.UpdateMask or not.
-func (x *SayHelloRequest_FieldMask) MaskedInType() bool {
-	if x.maskIn == nil {
-		return true
-	}
-
-	return x.maskIn.Masked("type")
-}
+func (x *SayHelloRequest_FieldMask) MaskedInType() bool { _ = "STUB: not implemented"; return false }
 
 // _fm_SayHelloResponse is built in variable for SayHelloResponse to call FieldMask.Append
 var _fm_SayHelloResponse = new(SayHelloResponse)
 var _fm_SayHelloRequestMaskOut = make([]string, 0)
 
 // MaskOutError append Error into SayHelloRequest.UpdateMask.
-func (x *SayHelloRequest) MaskOutError() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "error")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "error")
-	}
-
-	return x
-}
+func (x *SayHelloRequest) MaskOutError() *SayHelloRequest { _ = "STUB: not implemented"; return nil }
 
 // MaskedOutError indicates the field Error exists in the SayHelloRequest.UpdateMask or not.
-func (x *SayHelloRequest_FieldMask) MaskedOutError() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("error")
-}
+func (x *SayHelloRequest_FieldMask) MaskedOutError() bool { _ = "STUB: not implemented"; return false }
 
 // MaskOutMsg append Msg into SayHelloRequest.UpdateMask.
-func (x *SayHelloRequest) MaskOutMsg() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "msg")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "msg")
-	}
-
-	return x
-}
+func (x *SayHelloRequest) MaskOutMsg() *SayHelloRequest { _ = "STUB: not implemented"; return nil }
 
 // MaskedOutMsg indicates the field Msg exists in the SayHelloRequest.UpdateMask or not.
-func (x *SayHelloRequest_FieldMask) MaskedOutMsg() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("msg")
-}
+func (x *SayHelloRequest_FieldMask) MaskedOutMsg() bool { _ = "STUB: not implemented"; return false }
 
 // MaskOutData append Data into SayHelloRequest.UpdateMask.
-func (x *SayHelloRequest) MaskOutData() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "data")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "data")
-	}
-
-	return x
-}
+func (x *SayHelloRequest) MaskOutData() *SayHelloRequest { _ = "STUB: not implemented"; return nil }
 
 // MaskedOutData indicates the field Data exists in the SayHelloRequest.UpdateMask or not.
-func (x *SayHelloRequest_FieldMask) MaskedOutData() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("data")
-}
+func (x *SayHelloRequest_FieldMask) MaskedOutData() bool { _ = "STUB: not implemented"; return false }
 
 // MaskOutDataName append DataName into SayHelloRequest.UpdateMask.
-func (x *SayHelloRequest) MaskOutDataName() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "data.name")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "data.name")
-	}
-
-	return x
-}
+func (x *SayHelloRequest) MaskOutDataName() *SayHelloRequest { _ = "STUB: not implemented"; return nil }
 
 // MaskedOutDataName indicates the field DataName exists in the SayHelloRequest.UpdateMask or not.
 func (x *SayHelloRequest_FieldMask) MaskedOutDataName() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("data.name")
+	_ = "STUB: not implemented"
+	return false
 }
 
 // MaskOutDataAgeNumber append DataAgeNumber into SayHelloRequest.UpdateMask.
 func (x *SayHelloRequest) MaskOutDataAgeNumber() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "data.age_number")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "data.age_number")
-	}
-
-	return x
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MaskedOutDataAgeNumber indicates the field DataAgeNumber exists in the SayHelloRequest.UpdateMask or not.
 func (x *SayHelloRequest_FieldMask) MaskedOutDataAgeNumber() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("data.age_number")
+	_ = "STUB: not implemented"
+	return false
 }
 
 // MaskOutDataSex append DataSex into SayHelloRequest.UpdateMask.
-func (x *SayHelloRequest) MaskOutDataSex() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "data.sex")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "data.sex")
-	}
-
-	return x
-}
+func (x *SayHelloRequest) MaskOutDataSex() *SayHelloRequest { _ = "STUB: not implemented"; return nil }
 
 // MaskedOutDataSex indicates the field DataSex exists in the SayHelloRequest.UpdateMask or not.
 func (x *SayHelloRequest_FieldMask) MaskedOutDataSex() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("data.sex")
+	_ = "STUB: not implemented"
+	return false
 }
 
 // MaskOutDataMetadata append DataMetadata into SayHelloRequest.UpdateMask.
 func (x *SayHelloRequest) MaskOutDataMetadata() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "data.metadata")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "data.metadata")
-	}
-
-	return x
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MaskedOutDataMetadata indicates the field DataMetadata exists in the SayHelloRequest.UpdateMask or not.
 func (x *SayHelloRequest_FieldMask) MaskedOutDataMetadata() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("data.metadata")
+	_ = "STUB: not implemented"
+	return false
 }
 
 // MaskOutDataMetadataKey append DataMetadataKey into SayHelloRequest.UpdateMask.
 func (x *SayHelloRequest) MaskOutDataMetadataKey() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "data.metadata.key")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "data.metadata.key")
-	}
-
-	return x
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MaskedOutDataMetadataKey indicates the field DataMetadataKey exists in the SayHelloRequest.UpdateMask or not.
 func (x *SayHelloRequest_FieldMask) MaskedOutDataMetadataKey() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("data.metadata.key")
+	_ = "STUB: not implemented"
+	return false
 }
 
 // MaskOutDataMetadataValue append DataMetadataValue into SayHelloRequest.UpdateMask.
 func (x *SayHelloRequest) MaskOutDataMetadataValue() *SayHelloRequest {
-	if x.UpdateMask == nil {
-		x.UpdateMask = new(fieldmaskpb.FieldMask)
-	}
-	err := x.UpdateMask.Append(_fm_SayHelloResponse, "data.metadata.value")
-	if err == nil {
-		_fm_SayHelloRequestMaskOut = append(_fm_SayHelloRequestMaskOut, "data.metadata.value")
-	}
-
-	return x
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // MaskedOutDataMetadataValue indicates the field DataMetadataValue exists in the SayHelloRequest.UpdateMask or not.
 func (x *SayHelloRequest_FieldMask) MaskedOutDataMetadataValue() bool {
-	if x.maskOut == nil {
-		return true
-	}
-
-	return x.maskOut.Masked("data.metadata.value")
+	_ = "STUB: not implemented"
+	return false
 }
 
 // Mask only affects the fields in the SayHelloRequest.
 func (x *SayHelloRequest_FieldMask) Mask(m *SayHelloResponse) *SayHelloResponse {
-	switch x.maskMode {
-	case xfieldmask.MaskMode_Filter:
-		x.maskOut.Filter(m)
-	case xfieldmask.MaskMode_Prune:
-		x.maskOut.Prune(m)
-	}
-
-	return m
+	_ = "STUB: not implemented"
+	return nil
 }

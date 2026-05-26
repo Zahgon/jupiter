@@ -3,12 +3,6 @@ package mongox
 import (
 	"time"
 
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/ecode"
-	"github.com/douyu/jupiter/pkg/core/singleton"
-	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/spf13/cast"
 	"go.mongodb.org/mongo-driver/mongo"
 	"go.uber.org/zap"
 )
@@ -29,40 +23,14 @@ type (
 )
 
 // StdConfig 返回标准配置
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("mongo." + name))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // RawConfig 裸配置
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
-	config.Name = key
-	if err := conf.UnmarshalKey(key, &config, conf.TagName("toml")); err != nil {
-		panic(err)
-	}
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // DefaultConfig 默认配置
-func DefaultConfig() *Config {
-	return &Config{
-		SocketTimeout: cast.ToDuration("5s"),
-		PoolLimit:     100,
-		logger:        xlog.Jupiter().Named(ecode.ModStoreMongo),
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
 
-func (config *Config) Build() *mongo.Client {
-	return newSession(config)
-}
+func (config *Config) Build() *mongo.Client { _ = "STUB: not implemented"; return nil }
 
-func (config *Config) Singleton() *mongo.Client {
-	if val, ok := singleton.Load(constant.ModuleStoreMongoDB, config.Name); ok {
-		return val.(*mongo.Client)
-	}
-
-	val := config.Build()
-	singleton.Store(constant.ModuleStoreMongoDB, config.Name, val)
-
-	return val
-}
+func (config *Config) Singleton() *mongo.Client { _ = "STUB: not implemented"; return nil }

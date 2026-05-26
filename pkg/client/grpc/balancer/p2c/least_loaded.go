@@ -16,10 +16,8 @@ package p2c
 
 import (
 	"github.com/douyu/jupiter/pkg/util/xp2c"
-	"github.com/douyu/jupiter/pkg/util/xp2c/leastloaded"
 	"google.golang.org/grpc/balancer"
 	"google.golang.org/grpc/balancer/base"
-	"google.golang.org/grpc/grpclog"
 	_ "google.golang.org/grpc/health"
 )
 
@@ -29,9 +27,7 @@ const (
 )
 
 // newBuilder creates a new balance builder.
-func newBuilder() balancer.Builder {
-	return base.NewBalancerBuilder(Name, &p2cPickerBuilder{}, base.Config{HealthCheck: true})
-}
+func newBuilder() balancer.Builder { _ = "STUB: not implemented"; return *new(balancer.Builder) }
 
 func init() {
 	balancer.Register(newBuilder())
@@ -40,21 +36,8 @@ func init() {
 type p2cPickerBuilder struct{}
 
 func (*p2cPickerBuilder) Build(info base.PickerBuildInfo) balancer.Picker {
-	grpclog.Infof("p2cPickerBuilder: newPicker called with readySCs: %v", info.ReadySCs)
-	if len(info.ReadySCs) == 0 {
-		return base.NewErrPicker(balancer.ErrNoSubConnAvailable)
-	}
-
-	var p2c = leastloaded.New()
-
-	for sc := range info.ReadySCs {
-		p2c.Add(sc)
-	}
-
-	rp := &p2cPicker{
-		p2c: p2c,
-	}
-	return rp
+	_ = "STUB: not implemented"
+	return *new(balancer.Picker)
 }
 
 type p2cPicker struct {
@@ -63,10 +46,6 @@ type p2cPicker struct {
 
 // Pick ...
 func (p *p2cPicker) Pick(opts balancer.PickInfo) (balancer.PickResult, error) {
-	item, done := p.p2c.Next()
-	if item == nil {
-		return balancer.PickResult{}, balancer.ErrNoSubConnAvailable
-	}
-
-	return balancer.PickResult{SubConn: item.(balancer.SubConn), Done: done}, nil
+	_ = "STUB: not implemented"
+	return *new(balancer.PickResult), nil
 }

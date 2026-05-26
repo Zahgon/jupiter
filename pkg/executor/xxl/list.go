@@ -1,7 +1,6 @@
 package xxl
 
 import (
-	"errors"
 	"sync"
 )
 
@@ -21,92 +20,30 @@ type taskList struct {
 }
 
 // 设置数据
-func (t *taskList) Set(key string, val *Task) {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	t.data[key] = &TaskWithPending{val, make(chan *Task, MaxQueueSize)}
-}
+func (t *taskList) Set(key string, val *Task) { _ = "STUB: not implemented"; return }
 
 // 获取任务
-func (t *taskList) Get(key string) *Task {
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	if t.data[key] != nil {
-		return t.data[key].Task
-	}
-	return nil
-}
+func (t *taskList) Get(key string) *Task { _ = "STUB: not implemented"; return nil }
 
 // 任务排入队列
-func (t *taskList) EnqueuePending(key string) error {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.data[key] != nil {
-		l := len(t.data[key].pending)
-		if l >= MaxQueueSize {
-			return errors.New(OverLimit)
-		}
-		t.data[key].pending <- t.data[key].Task
-		return nil
-	}
-	return errors.New("invalid key")
-}
+func (t *taskList) EnqueuePending(key string) error { _ = "STUB: not implemented"; return nil }
 
 // 获取队列
 func (t *taskList) GetPending(key string) (*Task, chan *Task) {
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	if t.data[key] != nil {
-		return t.data[key].Task, t.data[key].pending
-	}
+	_ = "STUB: not implemented"
 	return nil, nil
 }
 
 // 获取全部队列
-func (t *taskList) GetAllPending() []*TaskWithPending {
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	var r []*TaskWithPending
-	for _, task := range t.data {
-		if len(task.pending) > 0 {
-			r = append(r, task)
-		}
-	}
-	return r
-}
+func (t *taskList) GetAllPending() []*TaskWithPending { _ = "STUB: not implemented"; return nil }
 
 // 杀死没有工作的任务
-func (t *taskList) KillIdleTasks() {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	for key, task := range t.data {
-		if len(task.pending) == 0 && !task.IsRunning() {
-			close(task.pending)
-			delete(t.data, key)
-		}
-	}
-}
+func (t *taskList) KillIdleTasks() { _ = "STUB: not implemented"; return }
 
-func (t *taskList) Len() int {
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	return len(t.data)
-}
+func (t *taskList) Len() int { _ = "STUB: not implemented"; return 0 }
 
 // 设置数据
-func (t *taskList) Del(key string) {
-	t.mu.Lock()
-	defer t.mu.Unlock()
-	if t.data[key] != nil {
-		close(t.data[key].pending)
-	}
-	delete(t.data, key)
-}
+func (t *taskList) Del(key string) { _ = "STUB: not implemented"; return }
 
 // Key是否存在
-func (t *taskList) Exists(key string) bool {
-	t.mu.RLock()
-	defer t.mu.RUnlock()
-	_, ok := t.data[key]
-	return ok
-}
+func (t *taskList) Exists(key string) bool { _ = "STUB: not implemented"; return false }

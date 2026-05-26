@@ -14,33 +14,13 @@
 
 package xgo
 
-import (
-	"go.uber.org/multierr"
-)
-
 // SerialWithError ...
-func SerialWithError(fns ...func() error) func() error {
-	return func() error {
-		var errs error
-		for _, fn := range fns {
-			errs = multierr.Append(errs, try(fn, nil))
-		}
-		return errs
-	}
-}
+func SerialWithError(fns ...func() error) func() error { _ = "STUB: not implemented"; return nil }
 
 // 创建一个迭代器
-func SerialUntilError(fns ...func() error) func() error {
-	return func() error {
-		for _, fn := range fns {
-			if err := try(fn, nil); err != nil {
-				return err
-				// return errors.Wrap(err, xstring.FunctionName(fn))
-			}
-		}
-		return nil
-	}
-}
+func SerialUntilError(fns ...func() error) func() error { _ = "STUB: not implemented"; return nil }
+
+// return errors.Wrap(err, xstring.FunctionName(fn))
 
 // 策略注入
 type WhenError int
@@ -62,24 +42,14 @@ var (
 
 // SerialWhenError ...
 func SerialWhenError(we WhenError) func(fn ...func() error) func() error {
-	return func(fns ...func() error) func() error {
-		return func() error {
-			var errs error
-			for _, fn := range fns {
-				if err := try(fn, nil); err != nil {
-					switch we {
-					case ReturnWhenError: // 直接退出
-						return err
-					case ContinueWhenError: // 继续执行
-						errs = multierr.Append(errs, err)
-					case PanicWhenError: // panic
-						panic(err)
-					case LastErrorWhenError: // 返回最后一个错误
-						errs = err
-					}
-				}
-			}
-			return errs
-		}
-	}
+	_ = "STUB: not implemented"
+	return nil
 }
+
+// 直接退出
+
+// 继续执行
+
+// panic
+
+// 返回最后一个错误

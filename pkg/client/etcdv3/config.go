@@ -17,15 +17,8 @@ package etcdv3
 import (
 	"time"
 
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/ecode"
-	"github.com/douyu/jupiter/pkg/core/singleton"
 	"github.com/douyu/jupiter/pkg/flag"
 	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/samber/lo"
-	"github.com/spf13/cast"
-	"go.uber.org/zap"
 )
 
 // Config ...
@@ -51,73 +44,36 @@ type (
 	}
 )
 
-func (config *Config) BindFlags(fs *flag.FlagSet) {
-	fs.BoolVar(&config.Secure, "insecure-etcd", true, "--insecure-etcd=true")
-}
+func (config *Config) BindFlags(fs *flag.FlagSet) { _ = "STUB: not implemented"; return }
 
 // DefaultConfig 返回默认配置
-func DefaultConfig() *Config {
-	return &Config{
-		Endpoints:      []string{"http://localhost:2379"},
-		BasicAuth:      false,
-		ConnectTimeout: cast.ToDuration("5s"),
-		Secure:         false,
-		EnableTrace:    true,
-		logger:         xlog.Jupiter().With(xlog.FieldMod("client.etcd")),
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
 
 // StdConfig ...
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("etcdv3." + name))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // RawConfig ...
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
-	config.Name = key
-
-	if err := conf.UnmarshalKey(key, config); err != nil {
-		config.logger.Panic("client etcd parse config panic", xlog.FieldErrKind(ecode.ErrKindUnmarshalConfigErr), xlog.FieldErr(err), xlog.FieldKey(key), xlog.FieldValueAny(config))
-	}
-
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // WithLogger ...
 func (config *Config) WithLogger(logger *xlog.Logger) *Config {
-	config.logger = logger
-	return config
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Build ...
 func (config *Config) Build() (*Client, error) {
-	return newClient(config)
+	_ = "STUB: not implemented"
+	return nil,
+
+		// Singleton returns a singleton client conn.
+		nil
 }
 
-// Singleton returns a singleton client conn.
-func (config *Config) Singleton() (*Client, error) {
-	if client, ok := singleton.Load(constant.ModuleRegistryEtcd, config.Name); ok && client != nil {
-		return client.(*Client), nil
-	}
-
-	client, err := config.Build()
-	if err != nil {
-		xlog.Jupiter().Error("build etcd client failed", zap.Error(err))
-		return nil, err
-	}
-
-	singleton.Store(constant.ModuleRegistryEtcd, config.Name, client)
-
-	return client, nil
-}
+func (config *Config) Singleton() (*Client, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // MustBuild panics when error found.
-func (config *Config) MustBuild() *Client {
-	return lo.Must(config.Build())
-}
+func (config *Config) MustBuild() *Client { _ = "STUB: not implemented"; return nil }
 
 // MustSingleton panics when error found.
-func (config *Config) MustSingleton() *Client {
-	return lo.Must(config.Singleton())
-}
+func (config *Config) MustSingleton() *Client { _ = "STUB: not implemented"; return nil }

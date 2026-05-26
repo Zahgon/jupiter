@@ -15,140 +15,103 @@
 package xlog
 
 import (
-	"fmt"
-	"strings"
 	"time"
-
-	"go.uber.org/zap"
 )
 
 // 应用唯一标识符
-func FieldAid(value string) Field {
-	return String("aid", value)
-}
+func FieldAid(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // 模块
-func FieldMod(value string) Field {
-	value = strings.Replace(value, " ", ".", -1)
-	return String("mod", value)
-}
+func FieldMod(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // 依赖的实例名称。以mysql为例，"dsn = "root:juno@tcp(127.0.0.1:3306)/juno?charset=utf8"，addr为 "127.0.0.1:3306"
-func FieldAddr(value string) Field {
-	return String("addr", value)
-}
+func FieldAddr(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldAddrAny ...
 func FieldAddrAny(value interface{}) Field {
-	return Any("addr", value)
+	_ = "STUB: not implemented"
+	return *
+
+	// FieldName ...
+	new(Field)
 }
 
-// FieldName ...
-func FieldName(value string) Field {
-	return String("name", value)
-}
+func FieldName(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldType ...
-func FieldType(value string) Field {
-	return String("type", value)
-}
+func FieldType(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldCode ...
-func FieldCode(value int32) Field {
-	return Int32("code", value)
-}
+func FieldCode(value int32) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // 耗时时间
-func FieldCost(value time.Duration) Field {
-	return String("cost", fmt.Sprintf("%.3f", float64(value.Round(time.Microsecond))/float64(time.Millisecond)))
-}
+func FieldCost(value time.Duration) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldKey ...
-func FieldKey(value string) Field {
-	return String("key", value)
-}
+func FieldKey(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // 耗时时间
 func FieldKeyAny(value interface{}) Field {
-	return Any("key", value)
+	_ = "STUB: not implemented"
+	return *
+
+	// FieldValue ...
+	new(Field)
 }
 
-// FieldValue ...
-func FieldValue(value string) Field {
-	return String("value", value)
-}
+func FieldValue(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldValueAny ...
-func FieldValueAny(value interface{}) Field {
-	return Any("value", value)
-}
+func FieldValueAny(value interface{}) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldErrKind ...
-func FieldErrKind(value string) Field {
-	return String("errKind", value)
-}
+func FieldErrKind(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldErr ...
 func FieldErr(err error) Field {
-	return zap.Error(err)
+	_ = "STUB: not implemented"
+	return *
+
+	// FieldErr ...
+	new(Field)
 }
 
-// FieldErr ...
 func FieldStringErr(err string) Field {
-	return String("err", err)
+	_ = "STUB: not implemented"
+	return *
+
+	// FieldExtMessage ...
+	new(Field)
 }
 
-// FieldExtMessage ...
-func FieldExtMessage(vals ...interface{}) Field {
-	return zap.Any("ext", vals)
-}
+func FieldExtMessage(vals ...interface{}) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldStack ...
-func FieldStack(value []byte) Field {
-	return ByteString("stack", value)
-}
+func FieldStack(value []byte) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldMethod ...
-func FieldMethod(value string) Field {
-	return String("meth", value)
-}
+func FieldMethod(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldEvent ...
-func FieldEvent(value string) Field {
-	return String("event", value)
-}
+func FieldEvent(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldHost ...
-func FieldHost(value string) Field {
-	return String("host", value)
-}
+func FieldHost(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldReqAID ...
-func FieldReqAID(value string) Field {
-	return String("reqAid", value)
-}
+func FieldReqAID(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldIP ...
-func FieldIP(value string) Field {
-	return String("ip", value)
-}
+func FieldIP(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldReqHost ...
-func FieldReqHost(value string) Field {
-	return String("reqHost", value)
-}
+func FieldReqHost(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldColor ...
-func FieldColor(value string) Field {
-	return String("color", value)
-}
+func FieldColor(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldStdMethod ...
-func FieldStdMethod(value string) Field {
-	return String("stdMeth", value)
-}
+func FieldStdMethod(value string) Field { _ = "STUB: not implemented"; return *new(Field) }
 
 // FieldTID ...
-func FieldTID(value string) Field {
-	return String("tid", value)
-}
+func FieldTID(value string) Field { _ = "STUB: not implemented"; return *new(Field) }

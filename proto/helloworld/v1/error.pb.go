@@ -7,11 +7,11 @@
 package helloworldv1
 
 import (
+	sync "sync"
+
 	_ "github.com/douyu/jupiter/proto/error/v1"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
-	reflect "reflect"
-	sync "sync"
 )
 
 const (
@@ -43,32 +43,27 @@ var (
 	}
 )
 
-func (x Error) Enum() *Error {
-	p := new(Error)
-	*p = x
-	return p
-}
+func (x Error) Enum() *Error { _ = "STUB: not implemented"; return nil }
 
-func (x Error) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
+func (x Error) String() string { _ = "STUB: not implemented"; return "" }
 
 func (Error) Descriptor() protoreflect.EnumDescriptor {
-	return file_helloworld_v1_error_proto_enumTypes[0].Descriptor()
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumDescriptor)
 }
 
 func (Error) Type() protoreflect.EnumType {
-	return &file_helloworld_v1_error_proto_enumTypes[0]
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumType)
 }
 
 func (x Error) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumNumber)
 }
 
 // Deprecated: Use Error.Descriptor instead.
-func (Error) EnumDescriptor() ([]byte, []int) {
-	return file_helloworld_v1_error_proto_rawDescGZIP(), []int{0}
-}
+func (Error) EnumDescriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
 var File_helloworld_v1_error_proto protoreflect.FileDescriptor
 
@@ -97,12 +92,7 @@ var (
 	file_helloworld_v1_error_proto_rawDescData = file_helloworld_v1_error_proto_rawDesc
 )
 
-func file_helloworld_v1_error_proto_rawDescGZIP() []byte {
-	file_helloworld_v1_error_proto_rawDescOnce.Do(func() {
-		file_helloworld_v1_error_proto_rawDescData = protoimpl.X.CompressGZIP(file_helloworld_v1_error_proto_rawDescData)
-	})
-	return file_helloworld_v1_error_proto_rawDescData
-}
+func file_helloworld_v1_error_proto_rawDescGZIP() []byte { _ = "STUB: not implemented"; return nil }
 
 var file_helloworld_v1_error_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
 var file_helloworld_v1_error_proto_goTypes = []interface{}{
@@ -116,27 +106,5 @@ var file_helloworld_v1_error_proto_depIdxs = []int32{
 	0, // [0:0] is the sub-list for field type_name
 }
 
-func init() { file_helloworld_v1_error_proto_init() }
-func file_helloworld_v1_error_proto_init() {
-	if File_helloworld_v1_error_proto != nil {
-		return
-	}
-	type x struct{}
-	out := protoimpl.TypeBuilder{
-		File: protoimpl.DescBuilder{
-			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: file_helloworld_v1_error_proto_rawDesc,
-			NumEnums:      1,
-			NumMessages:   0,
-			NumExtensions: 0,
-			NumServices:   0,
-		},
-		GoTypes:           file_helloworld_v1_error_proto_goTypes,
-		DependencyIndexes: file_helloworld_v1_error_proto_depIdxs,
-		EnumInfos:         file_helloworld_v1_error_proto_enumTypes,
-	}.Build()
-	File_helloworld_v1_error_proto = out.File
-	file_helloworld_v1_error_proto_rawDesc = nil
-	file_helloworld_v1_error_proto_goTypes = nil
-	file_helloworld_v1_error_proto_depIdxs = nil
-}
+func init()                                { file_helloworld_v1_error_proto_init() }
+func file_helloworld_v1_error_proto_init() { _ = "STUB: not implemented"; return }

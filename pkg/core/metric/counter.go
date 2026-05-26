@@ -15,7 +15,6 @@
 package metric
 
 import (
-	"github.com/douyu/jupiter/pkg/core/constant"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -29,40 +28,17 @@ type CounterVecOpts struct {
 }
 
 // Build ...
-func (opts CounterVecOpts) Build() *counterVec {
-	vec := prometheus.NewCounterVec(
-		prometheus.CounterOpts{
-			Namespace: opts.Namespace,
-			Subsystem: opts.Subsystem,
-			Name:      opts.Name,
-			Help:      opts.Help,
-		}, opts.Labels)
-	prometheus.MustRegister(vec)
-	return &counterVec{
-		CounterVec: vec,
-	}
-}
+func (opts CounterVecOpts) Build() *counterVec { _ = "STUB: not implemented"; return nil }
 
 // NewCounterVec ...
-func NewCounterVec(name string, labels []string) *counterVec {
-	return CounterVecOpts{
-		Namespace: constant.DefaultNamespace,
-		Name:      name,
-		Help:      name,
-		Labels:    labels,
-	}.Build()
-}
+func NewCounterVec(name string, labels []string) *counterVec { _ = "STUB: not implemented"; return nil }
 
 type counterVec struct {
 	*prometheus.CounterVec
 }
 
 // Inc ...
-func (counter *counterVec) Inc(labels ...string) {
-	counter.WithLabelValues(labels...).Inc()
-}
+func (counter *counterVec) Inc(labels ...string) { _ = "STUB: not implemented"; return }
 
 // Add ...
-func (counter *counterVec) Add(v float64, labels ...string) {
-	counter.WithLabelValues(labels...).Add(v)
-}
+func (counter *counterVec) Add(v float64, labels ...string) { _ = "STUB: not implemented"; return }

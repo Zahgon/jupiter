@@ -15,11 +15,9 @@
 package xlog
 
 import (
-	"fmt"
 	"log"
 	"time"
 
-	"github.com/douyu/jupiter/pkg"
 	"github.com/douyu/jupiter/pkg/conf"
 	"github.com/douyu/jupiter/pkg/core/constant"
 	"go.uber.org/zap"
@@ -77,64 +75,23 @@ type Config struct {
 }
 
 // Filename ...
-func (config *Config) Filename() string {
-	return fmt.Sprintf("%s/%s", config.Dir, config.Name)
-}
+func (config *Config) Filename() string { _ = "STUB: not implemented"; return "" }
 
 // RawConfig ...
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
-	config, _ = conf.UnmarshalWithExpect(key, config).(*Config)
-	config.configKey = key
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // StdConfig Jupiter Standard logger config
-func StdConfig(prefix, name string) *Config {
-	return RawConfig(prefix + ".logger." + name)
-}
+func StdConfig(prefix, name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // DefaultConfig for application.
-func DefaultConfig() *Config {
-	return &Config{
-		Name:          "jupiter_default.json",
-		Dir:           pkg.LogDir(),
-		Level:         "info",
-		MaxSize:       500, // 500M
-		MaxAge:        1,   // 1 day
-		MaxBackup:     10,  // 10 backup
-		Interval:      24 * time.Hour,
-		CallerSkip:    0,
-		AddCaller:     true,
-		Async:         true,
-		Queue:         false,
-		QueueSleep:    100 * time.Millisecond,
-		EncoderConfig: DefaultZapConfig(),
-		Fields: []zap.Field{
-			String("aid", pkg.AppID()),
-			String("iid", pkg.AppInstance()),
-		},
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
+
+// 500M
+// 1 day
+// 10 backup
 
 // jupiterConfig for framework.
-func jupiterConfig(prefix string) *Config {
-	config := DefaultConfig()
-	config.Name = "jupiter_framework.sys"
-	config, _ = conf.UnmarshalWithExpect(prefix+".logger.jupiter", config).(*Config)
-
-	return config
-}
+func jupiterConfig(prefix string) *Config { _ = "STUB: not implemented"; return nil }
 
 // Build ...
-func (config Config) Build() *Logger {
-	if config.EncoderConfig == nil {
-		config.EncoderConfig = DefaultZapConfig()
-	}
-	if config.Debug {
-		config.EncoderConfig.EncodeLevel = DebugEncodeLevel
-	}
-	logger := newLogger(&config)
-
-	return logger
-}
+func (config Config) Build() *Logger { _ = "STUB: not implemented"; return nil }

@@ -15,51 +15,22 @@
 package cmd
 
 import (
-	"fmt"
-	"os"
-
-	"github.com/fatih/color"
 	"github.com/urfave/cli"
 )
 
 // Clean 清除所有的缓存
-func Clean(c *cli.Context) error {
-	path := c.String("remote")
+func Clean(c *cli.Context) error { _ = "STUB: not implemented"; return nil }
 
-	// 1. 清除已经存在的临时模板文件
-	if err := cleanTempLayout(path); err != nil {
-		return err
-	}
+// 1. 清除已经存在的临时模板文件
 
-	if err := cleanTempLayoutLock(path); err != nil {
-		return err
-	}
-
-	// 2. clean other ...
-
-	color.Green("clear complete ...")
-	return nil
-}
+// 2. clean other ...
 
 // 清除已经存在的临时模板文件
-func cleanTempLayout(path string) error {
-	fmt.Println("clear temp project layout ...")
+func cleanTempLayout(path string) error { _ = "STUB: not implemented"; return nil }
 
-	// 需要刷新，提前清理缓存的文件
-	if err := os.RemoveAll(getGlobalLayoutPath(path)); err != nil {
-		return err
-	}
-
-	return nil
-}
+// 需要刷新，提前清理缓存的文件
 
 // 清除已经存在的临时模板文件文件锁
-func cleanTempLayoutLock(path string) error {
-	fmt.Println("clear temp project-layout lock...")
-	// 需要刷新，提前清理缓存的文件
-	if err := os.RemoveAll(getGlobalLayoutLockPath(path)); err != nil {
-		return err
-	}
+func cleanTempLayoutLock(path string) error { _ = "STUB: not implemented"; return nil }
 
-	return nil
-}
+// 需要刷新，提前清理缓存的文件

@@ -15,14 +15,7 @@
 package xgrpc
 
 import (
-	"fmt"
-
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/ecode"
-	"github.com/douyu/jupiter/pkg/flag"
 	"github.com/douyu/jupiter/pkg/xlog"
-	"go.uber.org/zap"
 	"google.golang.org/grpc"
 )
 
@@ -67,95 +60,50 @@ type Config struct {
 // StdConfig represents Standard gRPC Server config
 // which will parse config by conf package,
 // panic if no config key found in conf
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("server." + name))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // RawConfig ...
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
-	if err := conf.UnmarshalKey(key, &config); err != nil {
-		config.logger.Panic("grpc server parse config panic",
-			xlog.FieldErrKind(ecode.ErrKindUnmarshalConfigErr),
-			xlog.FieldErr(err), xlog.FieldKey(key),
-			xlog.FieldValueAny(config),
-		)
-	}
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // DefaultConfig represents default config
 // User should construct config base on DefaultConfig
-func DefaultConfig() *Config {
-	return &Config{
-		Network:                   "tcp4",
-		Host:                      flag.String("host"),
-		Port:                      9092,
-		Deployment:                constant.DefaultDeployment,
-		EnableAccessLog:           true,
-		DisableMetric:             false,
-		DisableTrace:              false,
-		EnableTLS:                 false,
-		SlowQueryThresholdInMilli: 500,
-		logger:                    xlog.Jupiter().Named(ecode.ModGrpcServer),
-		serverOptions:             []grpc.ServerOption{},
-		streamInterceptors:        []grpc.StreamServerInterceptor{},
-		unaryInterceptors:         []grpc.UnaryServerInterceptor{},
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
 
 // WithServerOption inject server option to grpc server
 // User should not inject interceptor option, which is recommend by WithStreamInterceptor
 // and WithUnaryInterceptor
 func (config *Config) WithServerOption(options ...grpc.ServerOption) *Config {
-	if config.serverOptions == nil {
-		config.serverOptions = make([]grpc.ServerOption, 0)
-	}
-	config.serverOptions = append(config.serverOptions, options...)
-	return config
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // WithStreamInterceptor inject stream interceptors to server option
 func (config *Config) WithStreamInterceptor(intes ...grpc.StreamServerInterceptor) *Config {
-	if config.streamInterceptors == nil {
-		config.streamInterceptors = make([]grpc.StreamServerInterceptor, 0)
-	}
-
-	config.streamInterceptors = append(config.streamInterceptors, intes...)
-	return config
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // WithUnaryInterceptor inject unary interceptors to server option
 func (config *Config) WithUnaryInterceptor(intes ...grpc.UnaryServerInterceptor) *Config {
-	if config.unaryInterceptors == nil {
-		config.unaryInterceptors = make([]grpc.UnaryServerInterceptor, 0)
-	}
-
-	config.unaryInterceptors = append(config.unaryInterceptors, intes...)
-	return config
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (config *Config) MustBuild() *Server {
-	server, err := config.Build()
-	if err != nil {
-		xlog.Jupiter().Panic("build xgrpc server", zap.Error(err))
-	}
-	return server
-}
+func (config *Config) MustBuild() *Server { _ = "STUB: not implemented"; return nil }
 
 // Build ...
 func (config *Config) Build() (*Server, error) {
+	_ = "STUB: not implemented"
+	return nil,
 
-	return newServer(config)
+		// WithLogger ...
+		nil
 }
 
-// WithLogger ...
 func (config *Config) WithLogger(logger *xlog.Logger) *Config {
-	config.logger = logger
-	return config
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Address ...
-func (config Config) Address() string {
-	return fmt.Sprintf("%s:%d", config.Host, config.Port)
-}
+func (config Config) Address() string { _ = "STUB: not implemented"; return "" }

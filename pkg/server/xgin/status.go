@@ -15,31 +15,36 @@
 package xgin
 
 import (
-	"encoding/json"
-	"fmt"
-	"strconv"
-	"strings"
-
 	rstatus "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc/status"
-	"google.golang.org/protobuf/encoding/protojson"
 	"google.golang.org/protobuf/proto"
-	"google.golang.org/protobuf/types/known/anypb"
 )
 
 // EmptyMessage ...
 type EmptyMessage struct{}
 
 // Reset ...
-func (m *EmptyMessage) Reset() { *m = EmptyMessage{} }
+func (m *EmptyMessage) Reset() {
+	_ = "STUB: not implemented"
 
-// String ...
-func (m *EmptyMessage) String() string { return "{}" }
+	// String ...
+	return
+}
 
-// ProtoMessage ...
-func (*EmptyMessage) ProtoMessage() {}
+func (m *EmptyMessage) String() string {
+	_ = "STUB: not implemented"
 
-// GRPCProxyMessage ...
+	// ProtoMessage ...
+	return ""
+}
+
+func (*EmptyMessage) ProtoMessage() {
+	_ = "STUB: not implemented"
+
+	// GRPCProxyMessage ...
+	return
+}
+
 type GRPCProxyMessage struct {
 	Error   int           `protobuf:"varint,1,opt,name=error" json:"error"`
 	Message string        `protobuf:"bytes,2,opt,name=msg" json:"msg"`
@@ -47,32 +52,22 @@ type GRPCProxyMessage struct {
 }
 
 // Reset ...
-func (m *GRPCProxyMessage) Reset() { *m = GRPCProxyMessage{} }
+func (m *GRPCProxyMessage) Reset() { _ = "STUB: not implemented"; return }
 
 // String ...
-func (m *GRPCProxyMessage) String() string { return protojson.Format(m.Data) }
+func (m *GRPCProxyMessage) String() string { _ = "STUB: not implemented"; return "" }
 
 // ProtoMessage ...
-func (*GRPCProxyMessage) ProtoMessage() {}
+func (*GRPCProxyMessage) ProtoMessage() {
+	_ = "STUB: not implemented"
 
-// MarshalJSONPB ...
+	// MarshalJSONPB ...
+	return
+}
+
 func (m *GRPCProxyMessage) MarshalJSONPB() ([]byte, error) {
-	ss, err := protojson.Marshal(m.Data)
-	if err != nil {
-		return []byte{}, err
-	}
-
-	msg := struct {
-		Error   int             `json:"error"`
-		Message string          `json:"msg"`
-		Data    json.RawMessage `json:"data"`
-	}{
-		Error:   m.Error,
-		Message: m.Message,
-		Data:    json.RawMessage([]byte(ss)),
-	}
-
-	return json.Marshal(msg)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 type statusErr struct {
@@ -80,35 +75,13 @@ type statusErr struct {
 }
 
 // Proto ...
-func (e *statusErr) Proto() *rstatus.Status {
-	if e.s == nil {
-		return nil
-	}
-	return proto.Clone(e.s).(*rstatus.Status)
-}
+func (e *statusErr) Proto() *rstatus.Status { _ = "STUB: not implemented"; return nil }
+
 func init() {
 	s, _ := status.FromError(errMicroDefault)
 	de, _ := statusFromString(s.Message())
 	_ = de.Proto()
 }
-func statusFromString(s string) (*statusErr, bool) {
-	i := strings.Index(s, ":")
-	if i == -1 {
-		return nil, false
-	}
-	u64, err := strconv.ParseInt(s[:i], 10, 32)
-	if err != nil {
-		return nil, false
-	}
+func statusFromString(s string) (*statusErr, bool) { _ = "STUB: not implemented"; return nil, false }
 
-	return &statusErr{
-		&rstatus.Status{
-			Code:    int32(u64),
-			Message: s[i:],
-			Details: []*anypb.Any{},
-		},
-	}, true
-}
-func createStatusErr(code uint32, msg string) string {
-	return fmt.Sprintf("%d:%s", code, msg)
-}
+func createStatusErr(code uint32, msg string) string { _ = "STUB: not implemented"; return "" }

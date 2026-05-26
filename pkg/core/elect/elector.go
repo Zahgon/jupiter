@@ -15,8 +15,6 @@
 package elect
 
 import (
-	"sync"
-
 	"github.com/douyu/jupiter/pkg/core/component"
 )
 
@@ -27,88 +25,23 @@ type electorComponent struct {
 	leaderElector LeaderElector
 }
 
-func NewComponent() *electorComponent {
-	return &electorComponent{
-		components: make([]component.Component, 0),
-	}
-}
+func NewComponent() *electorComponent { _ = "STUB: not implemented"; return nil }
 
-func (e *electorComponent) Start(stop <-chan struct{}) error {
-	errCh := make(chan error)
-	e.startNonLeaderComponents(stop, errCh)
-	e.startLeaderComponents(stop, errCh)
-
-	select {
-	case <-stop:
-		return nil
-	case err := <-errCh:
-		return err
-	}
-}
+func (e *electorComponent) Start(stop <-chan struct{}) error { _ = "STUB: not implemented"; return nil }
 
 func (e *electorComponent) AddComponent(components ...component.Component) error {
-	e.components = append(e.components, components...)
+	_ = "STUB: not implemented"
 	return nil
 }
 
-func (e *electorComponent) ShouldBeLeader() bool {
-	return false
-}
+func (e *electorComponent) ShouldBeLeader() bool { _ = "STUB: not implemented"; return false }
 
 func (e *electorComponent) startNonLeaderComponents(stop <-chan struct{}, errCh chan error) {
-	for _, item := range e.components {
-		if !item.ShouldBeLeader() {
-			go func(c component.Component) {
-				if err := c.Start(stop); err != nil {
-					errCh <- err
-				}
-			}(item)
-		}
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 func (e *electorComponent) startLeaderComponents(stop <-chan struct{}, errCh chan error) {
-	var mutex sync.Mutex
-	stopCh := make(chan struct{})
-	closeCh := func() {
-		mutex.Lock()
-		defer mutex.Unlock()
-		select {
-		case <-stopCh:
-		default:
-			close(stopCh)
-		}
-	}
-
-	e.leaderElector.AddCallbacks(
-		func(phase CallbackPhase) {
-			if phase != CallbackPhasePostStarted {
-				return
-			}
-			mutex.Lock()
-			defer mutex.Unlock()
-			stopCh = make(chan struct{})
-			for _, item := range e.components {
-				if item.ShouldBeLeader() {
-					go func(c component.Component) {
-						if err := c.Start(stopCh); err != nil {
-							errCh <- err
-						}
-					}(item)
-				}
-			}
-		},
-		func(phase CallbackPhase) {
-			if phase != CallbackPhasePostStopped {
-				return
-			}
-			closeCh()
-		},
-	)
-
-	go e.leaderElector.Start(stop)
-	go func() {
-		<-stop
-		closeCh()
-	}()
+	_ = "STUB: not implemented"
+	return
 }

@@ -29,39 +29,16 @@ var defaultGetOptions = GetOptions{
 }
 
 // 设置Tag
-func TagName(tag string) GetOption {
-	return func(o *GetOptions) {
-		o.TagName = tag
-	}
-}
+func TagName(tag string) GetOption { _ = "STUB: not implemented"; return *new(GetOption) }
 
-func TagNameJSON() GetOption {
-	return TagName("json")
-}
+func TagNameJSON() GetOption { _ = "STUB: not implemented"; return *new(GetOption) }
 
-func TagNameTOML() GetOption {
-	return TagName("toml")
-}
+func TagNameTOML() GetOption { _ = "STUB: not implemented"; return *new(GetOption) }
 
-func TagNameYAML() GetOption {
-	return TagName("yaml")
-}
+func TagNameYAML() GetOption { _ = "STUB: not implemented"; return *new(GetOption) }
 
-func BuildinModule(module string) GetOption {
-	return func(o *GetOptions) {
-		o.Namespace = "jupiter"
-		o.Module = module
-	}
-}
+func BuildinModule(module string) GetOption { _ = "STUB: not implemented"; return *new(GetOption) }
 
-func Namespace(namespace string) GetOption {
-	return func(o *GetOptions) {
-		o.Namespace = namespace
-	}
-}
+func Namespace(namespace string) GetOption { _ = "STUB: not implemented"; return *new(GetOption) }
 
-func Module(module string) GetOption {
-	return func(o *GetOptions) {
-		o.Module = module
-	}
-}
+func Module(module string) GetOption { _ = "STUB: not implemented"; return *new(GetOption) }

@@ -22,19 +22,13 @@ type redisLeaderElector struct {
 	callbacks []elect.LeaderElectCallback
 }
 
-func New() *redisLeaderElector {
-	return &redisLeaderElector{
-		callbacks: make([]elect.LeaderElectCallback, 0),
-	}
-}
+func New() *redisLeaderElector { _ = "STUB: not implemented"; return nil }
 
-func (r *redisLeaderElector) IsLeader() bool {
-	return false
-}
+func (r *redisLeaderElector) IsLeader() bool { _ = "STUB: not implemented"; return false }
 
 func (r *redisLeaderElector) AddCallbacks(callbacks ...elect.LeaderElectCallback) {
-
+	_ = "STUB: not implemented"
+	return
 }
 
-func (r *redisLeaderElector) Start(stop <-chan struct{}) {
-}
+func (r *redisLeaderElector) Start(stop <-chan struct{}) { _ = "STUB: not implemented"; return }

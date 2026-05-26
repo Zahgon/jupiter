@@ -16,8 +16,6 @@ package sentinel
 
 import (
 	"github.com/alibaba/sentinel-golang/core/circuitbreaker"
-	"github.com/douyu/jupiter/pkg"
-	"github.com/douyu/jupiter/pkg/conf"
 )
 
 type CircuitBreakerRule struct {
@@ -53,46 +51,29 @@ type CircuitBreakerRule struct {
 }
 
 func convertCbRules(rules []*CircuitBreakerRule) []*circuitbreaker.Rule {
-	cb := make([]*circuitbreaker.Rule, 0, len(rules))
-
-	for _, rule := range rules {
-		if rule.Enable {
-			cb = append(cb, &circuitbreaker.Rule{
-				Resource:                     rule.Resource,
-				Strategy:                     rule.Strategy,
-				RetryTimeoutMs:               rule.RetryTimeoutMs,
-				MinRequestAmount:             rule.MinRequestAmount,
-				StatIntervalMs:               rule.StatIntervalMs,
-				StatSlidingWindowBucketCount: rule.StatSlidingWindowBucketCount,
-				MaxAllowedRtMs:               rule.MaxAllowedRtMs,
-				Threshold:                    rule.Threshold,
-			})
-		}
-	}
-
-	return cb
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func labels(resource string) []string {
-	return []string{resource, language, pkg.Name(), pkg.AppID(),
-		pkg.AppRegion(), pkg.AppZone(), pkg.AppInstance(), conf.GetString("app.mode"),
-	}
-}
+func labels(resource string) []string { _ = "STUB: not implemented"; return nil }
 
 type stateChangeTestListener struct{}
 
 // OnTransformToClosed ...
 func (s *stateChangeTestListener) OnTransformToClosed(prev circuitbreaker.State, rule circuitbreaker.Rule) {
-	sentinelState.WithLabelValues(labels(rule.ResourceName())...).Set(float64(circuitbreaker.Closed))
+	_ = "STUB: not implemented"
+	return
 }
 
 // OnTransformToOpen ...
 func (s *stateChangeTestListener) OnTransformToOpen(
 	prev circuitbreaker.State, rule circuitbreaker.Rule, snapshot interface{}) {
-	sentinelState.WithLabelValues(labels(rule.ResourceName())...).Set(float64(circuitbreaker.Open))
+	_ = "STUB: not implemented"
+	return
 }
 
 // OnTransformToHalfOpen ...
 func (s *stateChangeTestListener) OnTransformToHalfOpen(prev circuitbreaker.State, rule circuitbreaker.Rule) {
-	sentinelState.WithLabelValues(labels(rule.ResourceName())...).Set(float64(circuitbreaker.HalfOpen))
+	_ = "STUB: not implemented"
+	return
 }

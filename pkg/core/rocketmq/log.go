@@ -15,8 +15,6 @@
 package rocketmq
 
 import (
-	"github.com/apache/rocketmq-client-go/v2/rlog"
-	"github.com/douyu/jupiter/pkg/core/ecode"
 	"github.com/douyu/jupiter/pkg/core/hooks"
 	"github.com/douyu/jupiter/pkg/xlog"
 	"go.uber.org/zap"
@@ -36,89 +34,35 @@ func init() {
 	})
 }
 
-func SetLogger(logger *zap.Logger) {
-	rlog.SetLogLevel("debug")
-	rlog.SetLogger(&mqLogger{
-		logger: logger.Named(ecode.ModeClientRocketMQ).
-			WithOptions(zap.AddCallerSkip(defaultCallerSkip)),
-	})
-}
+func SetLogger(logger *zap.Logger) { _ = "STUB: not implemented"; return }
 
 func (l *mqLogger) Debug(msg string, fields map[string]interface{}) {
-	if msg == "" && len(fields) == 0 {
-		return
-	}
-
-	fs := make([]zap.Field, 0, len(fields))
-
-	for key, value := range fields {
-		fs = append(fs, zap.Any(key, value))
-	}
-
-	l.logger.Debug(msg, fs...)
+	_ = "STUB: not implemented"
+	return
 }
 
 func (l *mqLogger) Info(msg string, fields map[string]interface{}) {
-	if msg == "" && len(fields) == 0 {
-		return
-	}
-
-	fs := make([]zap.Field, 0, len(fields))
-
-	for key, value := range fields {
-		fs = append(fs, zap.Any(key, value))
-	}
-
-	// Here we reguard the info level as debug level
-	l.logger.Debug(msg, fs...)
+	_ = "STUB: not implemented"
+	return
 }
 
+// Here we reguard the info level as debug level
+
 func (l *mqLogger) Warning(msg string, fields map[string]interface{}) {
-	if msg == "" && len(fields) == 0 {
-		return
-	}
-
-	fs := make([]zap.Field, 0, len(fields))
-
-	for key, value := range fields {
-		fs = append(fs, zap.Any(key, value))
-	}
-
-	l.logger.Warn(msg, fs...)
+	_ = "STUB: not implemented"
+	return
 }
 
 func (l *mqLogger) Error(msg string, fields map[string]interface{}) {
-	if msg == "" && len(fields) == 0 {
-		return
-	}
-
-	fs := make([]zap.Field, 0, len(fields))
-
-	for key, value := range fields {
-		fs = append(fs, zap.Any(key, value))
-	}
-
-	l.logger.Error(msg, fs...)
+	_ = "STUB: not implemented"
+	return
 }
 
 func (l *mqLogger) Fatal(msg string, fields map[string]interface{}) {
-	if msg == "" && len(fields) == 0 {
-		return
-	}
-
-	fs := make([]zap.Field, 0, len(fields))
-
-	for key, value := range fields {
-		fs = append(fs, zap.Any(key, value))
-	}
-
-	l.logger.Fatal(msg, fs...)
+	_ = "STUB: not implemented"
+	return
 }
 
-func (l *mqLogger) Level(level string) {
+func (l *mqLogger) Level(level string) { _ = "STUB: not implemented"; return }
 
-}
-
-func (l *mqLogger) OutputPath(path string) (err error) {
-	return nil
-}
+func (l *mqLogger) OutputPath(path string) (err error) { _ = "STUB: not implemented"; return nil }

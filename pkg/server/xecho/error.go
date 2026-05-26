@@ -37,21 +37,16 @@ type HTTPError struct {
 }
 
 // NewHTTPError constructs a new HTTPError instance.
-func NewHTTPError(code int, msg ...string) *HTTPError {
-	he := &HTTPError{Code: code, Message: http.StatusText(code)}
-	if len(msg) > 0 {
-		he.Message = msg[0]
-	}
-
-	return he
-}
+func NewHTTPError(code int, msg ...string) *HTTPError { _ = "STUB: not implemented"; return nil }
 
 // Errord return error message.
 func (e HTTPError) Error() string {
-	return e.Message
+	_ = "STUB: not implemented"
+
+	// ErrNotFound defines StatusNotFound error.
+	return ""
 }
 
-// ErrNotFound defines StatusNotFound error.
 var ErrNotFound = HTTPError{
 	Code:    http.StatusNotFound,
 	Message: "not found",

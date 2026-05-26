@@ -15,7 +15,6 @@
 package main
 
 import (
-	"bytes"
 	"fmt"
 	"go/ast"
 	"go/parser"
@@ -29,7 +28,6 @@ import (
 
 	"github.com/douyu/jupiter/pkg/flag"
 	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/fatih/structtag"
 	"github.com/flosch/pongo2"
 
 	// "github.com/pelletier/go-toml"
@@ -324,14 +322,7 @@ type Node struct {
 }
 
 // String ...
-func (node *Node) String() string {
-	var buff bytes.Buffer
-	buff.WriteString(node.Module + ":")
-	buff.WriteString("\t" + node.Level)
-	buff.WriteString("\t" + node.Message)
-	buff.WriteString("\t" + strings.Join(node.Fields, ","))
-	return buff.String()
-}
+func (node *Node) String() string { _ = "STUB: not implemented"; return "" }
 
 var nodes = make(map[string][]*Node)
 
@@ -356,7 +347,9 @@ var configDescs = make([]ConfigDesc, 0)
 
 // 将节点数据解析到全局变量里
 func (pvv *MsgInfoVistor) Visit(node ast.Node) (w ast.Visitor) {
-	switch t := node.(type) {
+	_ = "STUB: not implemented"
+	return *
+
 	// 解析调用信息
 	/**
 	(*ast.CallExpr)(0xc000033340)({
@@ -381,193 +374,20 @@ func (pvv *MsgInfoVistor) Visit(node ast.Node) (w ast.Visitor) {
 	 Ellipsis: (token.Pos) 0,
 	 Rparen: (token.Pos) 583
 	})
-	*/
-	case *ast.CallExpr:
-		switch fun := t.Fun.(type) {
-		case *ast.SelectorExpr:
-			switch xType := fun.X.(type) {
-			// 日志都是使用结构体的.logger进行使用
-			case *ast.SelectorExpr:
-				recv := xType.Sel
-				// 如果为日志，记录到node里
-				if recv.Name == "logger" {
-					// 去除With方法
-					if fun.Sel.Name == "With" {
-						break
-					}
-					var node = &Node{
-						Module:   pvv.name,
-						Level:    fun.Sel.Name,
-						Fields:   make([]string, 0),
-						Position: pvv.fset.Position(fun.Pos()),
-					}
-					for _, arg := range t.Args {
-						if lit, ok := arg.(*ast.BasicLit); ok {
-							node.Message = strings.Trim(lit.Value, "\"")
-						}
-
-						if call, ok := arg.(*ast.CallExpr); ok {
-							if sel, ok := call.Fun.(*ast.SelectorExpr); ok {
-								node.Fields = append(node.Fields, sel.Sel.Name)
-							}
-						}
-					}
-
-					if nodes[pvv.name] == nil {
-						nodes[pvv.name] = make([]*Node, 0)
-					}
-					nodes[pvv.name] = append(nodes[pvv.name], node)
-					xlog.Default().Info("logger info", xlog.FieldMod(pvv.name), xlog.String("level", fun.Sel.Name), xlog.String("msg", node.Message), xlog.Any("pos", pvv.fset.Position(fun.Pos())))
-				}
-
-			}
-		}
-	case *ast.GenDecl:
-		for _, spec := range t.Specs {
-			// 解析配置结构
-			ts, ok := spec.(*ast.TypeSpec)
-			if ok {
-				if strings.HasSuffix(ts.Name.Name, "config") {
-					configDesc := ConfigDesc{
-						Package:  pvv.name,
-						Name:     ts.Name.String(),
-						Fields:   make(map[string]*FieldDesc),
-						Position: pvv.fset.Position(ts.Pos()),
-					}
-					if st, ok := ts.Type.(*ast.StructType); ok {
-						for _, field := range st.Fields.List {
-							if field.Tag == nil || field.Tag.Value == "" {
-								continue
-							}
-							var vv string
-							switch value := field.Type.(type) {
-							case *ast.Ident:
-								vv = value.Name
-							case *ast.SelectorExpr:
-								if fmt.Sprint(value.X) == "time" {
-									vv = fmt.Sprintf("%v.%v", value.X, value.Sel.Name)
-								}
-							}
-							value := strings.Trim(field.Tag.Value, "`")
-							tags, err := structtag.Parse(string(value))
-							if err != nil {
-								panic(err)
-							}
-							if tags == nil {
-								continue
-							}
-
-							tag, err := tags.Get("toml")
-							if err != nil {
-								// todo
-								//	panic(err)
-							} else {
-								configDesc.Fields[field.Names[0].Name] = &FieldDesc{
-									Name: field.Names[0].Name,
-									Tag:  tag.Value(),
-									Doc:  field.Doc.Text(),
-									Type: vv,
-								}
-							}
-
-						}
-					}
-
-					configDescs = append(configDescs, configDesc)
-				}
-			}
-		}
-	case *ast.FuncDecl:
-		// 解析默认配置
-		if strings.HasSuffix(t.Name.Name, "config") && strings.HasPrefix(t.Name.Name, "Default") {
-			for _, stmt := range t.Body.List {
-				if ret, ok := stmt.(*ast.ReturnStmt); ok {
-					for _, expr := range ret.Results {
-						if lit, ok := expr.(*ast.CompositeLit); ok {
-							for _, elt := range lit.Elts {
-								if kv, ok := elt.(*ast.KeyValueExpr); ok {
-									switch value := kv.Value.(type) {
-									case *ast.CallExpr:
-										if ss, ok := value.Fun.(*ast.SelectorExpr); ok {
-											recv, ok := ss.X.(*ast.Ident)
-											if ok {
-												if recv.Name == "xtime" {
-													if len(value.Args) > 0 {
-														// fmt.Printf("value.Args = %+v\n", value.Args[0])
-														vv := value.Args[0].(*ast.BasicLit).Value
-														for _, cfg := range configDescs {
-															if cfg.Package == pvv.name {
-																for _, field := range cfg.Fields {
-																	if key, ok := kv.Key.(*ast.Ident); ok {
-																		if field.Name == key.Name {
-																			field.Default = strings.Trim(vv, "\"")
-																		}
-																	}
-																}
-															}
-														}
-													}
-												}
-											}
-										}
-									case *ast.BinaryExpr:
-										var vv string
-										if ss, ok := value.X.(*ast.SelectorExpr); ok {
-											if fmt.Sprint(ss.X) == "time" {
-												vv = fmt.Sprintf("%v.%v * %v", ss.X, ss.Sel.Name, value.Y.(*ast.BasicLit).Value)
-											}
-										}
-
-										if ss, ok := value.Y.(*ast.SelectorExpr); ok {
-											if fmt.Sprint(ss.X) == "time" {
-												vv = fmt.Sprintf("%v.%v * %v", ss.X, ss.Sel.Name, value.X.(*ast.BasicLit).Value)
-											}
-										}
-
-										for _, cfg := range configDescs {
-											if cfg.Package == pvv.name {
-												for _, field := range cfg.Fields {
-													if key, ok := kv.Key.(*ast.Ident); ok {
-														if field.Name == key.Name {
-															field.Default = vv
-														}
-													}
-												}
-											}
-										}
-									case *ast.Ident:
-										for _, cfg := range configDescs {
-											if cfg.Package == pvv.name {
-												for _, field := range cfg.Fields {
-													if key, ok := kv.Key.(*ast.Ident); ok {
-														if field.Name == key.Name {
-															field.Default = value.Name
-														}
-													}
-												}
-											}
-										}
-									case *ast.BasicLit:
-										for _, cfg := range configDescs {
-											if cfg.Package == pvv.name {
-												for _, field := range cfg.Fields {
-													if key, ok := kv.Key.(*ast.Ident); ok {
-														if field.Name == key.Name {
-															field.Default = value.Value
-														}
-													}
-												}
-											}
-										}
-									}
-								}
-							}
-						}
-					}
-				}
-			}
-		}
-	default:
-	}
-	return pvv
+	*/new(ast.Visitor)
 }
+
+// 日志都是使用结构体的.logger进行使用
+
+// 如果为日志，记录到node里
+
+// 去除With方法
+
+// 解析配置结构
+
+// todo
+//	panic(err)
+
+// 解析默认配置
+
+// fmt.Printf("value.Args = %+v\n", value.Args[0])

@@ -17,10 +17,7 @@ package xgoframe
 import (
 	"context"
 
-	"github.com/douyu/jupiter/pkg/core/constant"
 	"github.com/douyu/jupiter/pkg/server"
-	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/gogf/gf/frame/g"
 	"github.com/gogf/gf/net/ghttp"
 )
 
@@ -30,55 +27,23 @@ type Server struct {
 	config *Config
 }
 
-func newServer(config *Config) *Server {
-	s := new(Server)
-	serve := g.Server()
-	serve.SetAddr(config.Address())
-
-	s.Server = serve
-	s.config = config
-
-	return s
-}
+func newServer(config *Config) *Server { _ = "STUB: not implemented"; return nil }
 
 // Serve ..
-func (s *Server) Serve() error {
-	routes := s.GetRouterArray()
-
-	for i := 0; i < len(routes); i++ {
-		s.config.logger.Info("add route ", xlog.FieldMethod(routes[i].Method), xlog.String("path", routes[i].Route))
-	}
-	s.Run()
-
-	return nil
-}
+func (s *Server) Serve() error { _ = "STUB: not implemented"; return nil }
 
 // Stop ..
-func (s *Server) Stop() error {
-	return s.Shutdown()
-}
+func (s *Server) Stop() error { _ = "STUB: not implemented"; return nil }
 
 // GracefulStop ..
 func (s *Server) GracefulStop(ctx context.Context) error {
-	return s.Stop()
+	_ = "STUB: not implemented"
+
+	// Info ..
+	return nil
 }
 
-// Info ..
-func (s *Server) Info() *server.ServiceInfo {
-	serviceAddr := s.config.Address()
-	if s.config.ServiceAddress != "" {
-		serviceAddr = s.config.ServiceAddress
-	}
-
-	info := server.ApplyOptions(
-		server.WithScheme("http"),
-		server.WithAddress(serviceAddr),
-		server.WithKind(constant.ServiceProvider),
-	)
-	return &info
-}
+func (s *Server) Info() *server.ServiceInfo { _ = "STUB: not implemented"; return nil }
 
 // Healthz
-func (s *Server) Healthz() bool {
-	return true
-}
+func (s *Server) Healthz() bool { _ = "STUB: not implemented"; return false }

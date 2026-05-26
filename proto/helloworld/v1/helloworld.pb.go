@@ -7,6 +7,8 @@
 package helloworldv1
 
 import (
+	sync "sync"
+
 	_ "github.com/douyu/jupiter/proto/fieldmask/v1"
 	_ "github.com/grpc-ecosystem/grpc-gateway/v2/protoc-gen-openapiv2/options"
 	_ "github.com/srikrsna/protoc-gen-gotag/tagger"
@@ -14,8 +16,6 @@ import (
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
-	reflect "reflect"
-	sync "sync"
 )
 
 const (
@@ -51,32 +51,27 @@ var (
 	}
 )
 
-func (x Type) Enum() *Type {
-	p := new(Type)
-	*p = x
-	return p
-}
+func (x Type) Enum() *Type { _ = "STUB: not implemented"; return nil }
 
-func (x Type) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
+func (x Type) String() string { _ = "STUB: not implemented"; return "" }
 
 func (Type) Descriptor() protoreflect.EnumDescriptor {
-	return file_helloworld_v1_helloworld_proto_enumTypes[0].Descriptor()
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumDescriptor)
 }
 
 func (Type) Type() protoreflect.EnumType {
-	return &file_helloworld_v1_helloworld_proto_enumTypes[0]
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumType)
 }
 
 func (x Type) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumNumber)
 }
 
 // Deprecated: Use Type.Descriptor instead.
-func (Type) EnumDescriptor() ([]byte, []int) {
-	return file_helloworld_v1_helloworld_proto_rawDescGZIP(), []int{0}
-}
+func (Type) EnumDescriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
 // Sex
 type Sex int32
@@ -104,32 +99,27 @@ var (
 	}
 )
 
-func (x Sex) Enum() *Sex {
-	p := new(Sex)
-	*p = x
-	return p
-}
+func (x Sex) Enum() *Sex { _ = "STUB: not implemented"; return nil }
 
-func (x Sex) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
+func (x Sex) String() string { _ = "STUB: not implemented"; return "" }
 
 func (Sex) Descriptor() protoreflect.EnumDescriptor {
-	return file_helloworld_v1_helloworld_proto_enumTypes[1].Descriptor()
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumDescriptor)
 }
 
 func (Sex) Type() protoreflect.EnumType {
-	return &file_helloworld_v1_helloworld_proto_enumTypes[1]
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumType)
 }
 
 func (x Sex) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.EnumNumber)
 }
 
 // Deprecated: Use Sex.Descriptor instead.
-func (Sex) EnumDescriptor() ([]byte, []int) {
-	return file_helloworld_v1_helloworld_proto_rawDescGZIP(), []int{1}
-}
+func (Sex) EnumDescriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
 // The request message containing the user's name.
 type SayHelloRequest struct {
@@ -145,56 +135,26 @@ type SayHelloRequest struct {
 	UpdateMask *fieldmaskpb.FieldMask `protobuf:"bytes,3,opt,name=update_mask,json=updateMask,proto3" json:"updateMask"`
 }
 
-func (x *SayHelloRequest) Reset() {
-	*x = SayHelloRequest{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_helloworld_v1_helloworld_proto_msgTypes[0]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *SayHelloRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *SayHelloRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *SayHelloRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*SayHelloRequest) ProtoMessage() {}
+func (*SayHelloRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *SayHelloRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_helloworld_v1_helloworld_proto_msgTypes[0]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use SayHelloRequest.ProtoReflect.Descriptor instead.
-func (*SayHelloRequest) Descriptor() ([]byte, []int) {
-	return file_helloworld_v1_helloworld_proto_rawDescGZIP(), []int{0}
-}
+func (*SayHelloRequest) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *SayHelloRequest) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
+func (x *SayHelloRequest) GetName() string { _ = "STUB: not implemented"; return "" }
 
-func (x *SayHelloRequest) GetType() Type {
-	if x != nil {
-		return x.Type
-	}
-	return Type_TYPE_UNSPECIFIED
-}
+func (x *SayHelloRequest) GetType() Type { _ = "STUB: not implemented"; return *new(Type) }
 
 func (x *SayHelloRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
-	if x != nil {
-		return x.UpdateMask
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -212,58 +172,25 @@ type SayHelloResponse struct {
 	Data *SayHelloResponse_Data `protobuf:"bytes,3,opt,name=data,proto3" json:"data"`
 }
 
-func (x *SayHelloResponse) Reset() {
-	*x = SayHelloResponse{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_helloworld_v1_helloworld_proto_msgTypes[1]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *SayHelloResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *SayHelloResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *SayHelloResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*SayHelloResponse) ProtoMessage() {}
+func (*SayHelloResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *SayHelloResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_helloworld_v1_helloworld_proto_msgTypes[1]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use SayHelloResponse.ProtoReflect.Descriptor instead.
-func (*SayHelloResponse) Descriptor() ([]byte, []int) {
-	return file_helloworld_v1_helloworld_proto_rawDescGZIP(), []int{1}
-}
+func (*SayHelloResponse) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *SayHelloResponse) GetError() uint32 {
-	if x != nil {
-		return x.Error
-	}
-	return 0
-}
+func (x *SayHelloResponse) GetError() uint32 { _ = "STUB: not implemented"; return 0 }
 
-func (x *SayHelloResponse) GetMsg() string {
-	if x != nil {
-		return x.Msg
-	}
-	return ""
-}
+func (x *SayHelloResponse) GetMsg() string { _ = "STUB: not implemented"; return "" }
 
-func (x *SayHelloResponse) GetData() *SayHelloResponse_Data {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
+func (x *SayHelloResponse) GetData() *SayHelloResponse_Data { _ = "STUB: not implemented"; return nil }
 
 // The request message containing the user's name.
 type SayHiRequest struct {
@@ -275,44 +202,21 @@ type SayHiRequest struct {
 	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name" form:"name"`
 }
 
-func (x *SayHiRequest) Reset() {
-	*x = SayHiRequest{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_helloworld_v1_helloworld_proto_msgTypes[2]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *SayHiRequest) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *SayHiRequest) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *SayHiRequest) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*SayHiRequest) ProtoMessage() {}
+func (*SayHiRequest) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *SayHiRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_helloworld_v1_helloworld_proto_msgTypes[2]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use SayHiRequest.ProtoReflect.Descriptor instead.
-func (*SayHiRequest) Descriptor() ([]byte, []int) {
-	return file_helloworld_v1_helloworld_proto_rawDescGZIP(), []int{2}
-}
+func (*SayHiRequest) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *SayHiRequest) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
+func (x *SayHiRequest) GetName() string { _ = "STUB: not implemented"; return "" }
 
 // The response message containing the greetings
 type SayHiResponse struct {
@@ -328,58 +232,25 @@ type SayHiResponse struct {
 	Data *SayHiResponse_Data `protobuf:"bytes,3,opt,name=data,proto3" json:"data"`
 }
 
-func (x *SayHiResponse) Reset() {
-	*x = SayHiResponse{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_helloworld_v1_helloworld_proto_msgTypes[3]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *SayHiResponse) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *SayHiResponse) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *SayHiResponse) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*SayHiResponse) ProtoMessage() {}
+func (*SayHiResponse) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *SayHiResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_helloworld_v1_helloworld_proto_msgTypes[3]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use SayHiResponse.ProtoReflect.Descriptor instead.
-func (*SayHiResponse) Descriptor() ([]byte, []int) {
-	return file_helloworld_v1_helloworld_proto_rawDescGZIP(), []int{3}
-}
+func (*SayHiResponse) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *SayHiResponse) GetError() uint32 {
-	if x != nil {
-		return x.Error
-	}
-	return 0
-}
+func (x *SayHiResponse) GetError() uint32 { _ = "STUB: not implemented"; return 0 }
 
-func (x *SayHiResponse) GetMsg() string {
-	if x != nil {
-		return x.Msg
-	}
-	return ""
-}
+func (x *SayHiResponse) GetMsg() string { _ = "STUB: not implemented"; return "" }
 
-func (x *SayHiResponse) GetData() *SayHiResponse_Data {
-	if x != nil {
-		return x.Data
-	}
-	return nil
-}
+func (x *SayHiResponse) GetData() *SayHiResponse_Data { _ = "STUB: not implemented"; return nil }
 
 // Data is the data to be sent.
 type SayHelloResponse_Data struct {
@@ -397,63 +268,31 @@ type SayHelloResponse_Data struct {
 	Metadata map[string]string `protobuf:"bytes,4,rep,name=metadata,proto3" json:"metadata" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 }
 
-func (x *SayHelloResponse_Data) Reset() {
-	*x = SayHelloResponse_Data{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_helloworld_v1_helloworld_proto_msgTypes[4]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *SayHelloResponse_Data) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *SayHelloResponse_Data) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *SayHelloResponse_Data) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*SayHelloResponse_Data) ProtoMessage() {}
+func (*SayHelloResponse_Data) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *SayHelloResponse_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_helloworld_v1_helloworld_proto_msgTypes[4]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use SayHelloResponse_Data.ProtoReflect.Descriptor instead.
 func (*SayHelloResponse_Data) Descriptor() ([]byte, []int) {
-	return file_helloworld_v1_helloworld_proto_rawDescGZIP(), []int{1, 0}
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
-func (x *SayHelloResponse_Data) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
+func (x *SayHelloResponse_Data) GetName() string { _ = "STUB: not implemented"; return "" }
 
-func (x *SayHelloResponse_Data) GetAgeNumber() uint64 {
-	if x != nil {
-		return x.AgeNumber
-	}
-	return 0
-}
+func (x *SayHelloResponse_Data) GetAgeNumber() uint64 { _ = "STUB: not implemented"; return 0 }
 
-func (x *SayHelloResponse_Data) GetSex() Sex {
-	if x != nil {
-		return x.Sex
-	}
-	return Sex_SEX_UNSPECIFIED
-}
+func (x *SayHelloResponse_Data) GetSex() Sex { _ = "STUB: not implemented"; return *new(Sex) }
 
 func (x *SayHelloResponse_Data) GetMetadata() map[string]string {
-	if x != nil {
-		return x.Metadata
-	}
+	_ = "STUB: not implemented"
 	return nil
 }
 
@@ -469,51 +308,23 @@ type SayHiResponse_Data struct {
 	AgeNumber uint64 `protobuf:"varint,2,opt,name=age_number,json=ageNumber,proto3" json:"ageNumber"`
 }
 
-func (x *SayHiResponse_Data) Reset() {
-	*x = SayHiResponse_Data{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_helloworld_v1_helloworld_proto_msgTypes[6]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
+func (x *SayHiResponse_Data) Reset() { _ = "STUB: not implemented"; return }
 
-func (x *SayHiResponse_Data) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
+func (x *SayHiResponse_Data) String() string { _ = "STUB: not implemented"; return "" }
 
-func (*SayHiResponse_Data) ProtoMessage() {}
+func (*SayHiResponse_Data) ProtoMessage() { _ = "STUB: not implemented"; return }
 
 func (x *SayHiResponse_Data) ProtoReflect() protoreflect.Message {
-	mi := &file_helloworld_v1_helloworld_proto_msgTypes[6]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
+	_ = "STUB: not implemented"
+	return *new(protoreflect.Message)
 }
 
 // Deprecated: Use SayHiResponse_Data.ProtoReflect.Descriptor instead.
-func (*SayHiResponse_Data) Descriptor() ([]byte, []int) {
-	return file_helloworld_v1_helloworld_proto_rawDescGZIP(), []int{3, 0}
-}
+func (*SayHiResponse_Data) Descriptor() ([]byte, []int) { _ = "STUB: not implemented"; return nil, nil }
 
-func (x *SayHiResponse_Data) GetName() string {
-	if x != nil {
-		return x.Name
-	}
-	return ""
-}
+func (x *SayHiResponse_Data) GetName() string { _ = "STUB: not implemented"; return "" }
 
-func (x *SayHiResponse_Data) GetAgeNumber() uint64 {
-	if x != nil {
-		return x.AgeNumber
-	}
-	return 0
-}
+func (x *SayHiResponse_Data) GetAgeNumber() uint64 { _ = "STUB: not implemented"; return 0 }
 
 var File_helloworld_v1_helloworld_proto protoreflect.FileDescriptor
 
@@ -636,10 +447,8 @@ var (
 )
 
 func file_helloworld_v1_helloworld_proto_rawDescGZIP() []byte {
-	file_helloworld_v1_helloworld_proto_rawDescOnce.Do(func() {
-		file_helloworld_v1_helloworld_proto_rawDescData = protoimpl.X.CompressGZIP(file_helloworld_v1_helloworld_proto_rawDescData)
-	})
-	return file_helloworld_v1_helloworld_proto_rawDescData
+	_ = "STUB: not implemented"
+	return nil
 }
 
 var file_helloworld_v1_helloworld_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
@@ -674,102 +483,5 @@ var file_helloworld_v1_helloworld_proto_depIdxs = []int32{
 	0, // [0:6] is the sub-list for field type_name
 }
 
-func init() { file_helloworld_v1_helloworld_proto_init() }
-func file_helloworld_v1_helloworld_proto_init() {
-	if File_helloworld_v1_helloworld_proto != nil {
-		return
-	}
-	if !protoimpl.UnsafeEnabled {
-		file_helloworld_v1_helloworld_proto_msgTypes[0].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SayHelloRequest); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-		file_helloworld_v1_helloworld_proto_msgTypes[1].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SayHelloResponse); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-		file_helloworld_v1_helloworld_proto_msgTypes[2].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SayHiRequest); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-		file_helloworld_v1_helloworld_proto_msgTypes[3].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SayHiResponse); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-		file_helloworld_v1_helloworld_proto_msgTypes[4].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SayHelloResponse_Data); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-		file_helloworld_v1_helloworld_proto_msgTypes[6].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*SayHiResponse_Data); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-	}
-	type x struct{}
-	out := protoimpl.TypeBuilder{
-		File: protoimpl.DescBuilder{
-			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
-			RawDescriptor: file_helloworld_v1_helloworld_proto_rawDesc,
-			NumEnums:      2,
-			NumMessages:   7,
-			NumExtensions: 0,
-			NumServices:   1,
-		},
-		GoTypes:           file_helloworld_v1_helloworld_proto_goTypes,
-		DependencyIndexes: file_helloworld_v1_helloworld_proto_depIdxs,
-		EnumInfos:         file_helloworld_v1_helloworld_proto_enumTypes,
-		MessageInfos:      file_helloworld_v1_helloworld_proto_msgTypes,
-	}.Build()
-	File_helloworld_v1_helloworld_proto = out.File
-	file_helloworld_v1_helloworld_proto_rawDesc = nil
-	file_helloworld_v1_helloworld_proto_goTypes = nil
-	file_helloworld_v1_helloworld_proto_depIdxs = nil
-}
+func init()                                     { file_helloworld_v1_helloworld_proto_init() }
+func file_helloworld_v1_helloworld_proto_init() { _ = "STUB: not implemented"; return }

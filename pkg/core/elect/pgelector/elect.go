@@ -15,14 +15,11 @@
 package pgelector
 
 import (
-	"context"
-	"sync/atomic"
 	"time"
 
 	"cirello.io/pglock"
 	"github.com/douyu/jupiter/pkg/core/elect"
 	"github.com/douyu/jupiter/pkg/xlog"
-	"go.uber.org/zap"
 )
 
 var _logger = xlog.Jupiter().With(xlog.FieldMod("pgelector"))
@@ -41,70 +38,23 @@ type postgresLeaderElector struct {
 var _ elect.LeaderElector = &postgresLeaderElector{}
 
 func New(lockClient *pglock.Client, lockName string, backoffTime time.Duration) elect.LeaderElector {
-	return &postgresLeaderElector{
-		lockClient:  lockClient,
-		lockName:    lockName,
-		backoffTime: backoffTime,
-	}
+	_ = "STUB: not implemented"
+	return *new(elect.LeaderElector)
 }
 
-func (p *postgresLeaderElector) Start(stop <-chan struct{}) {
-	_logger.Info("starting Leader Elector")
-	ctx, cancelFn := context.WithCancel(context.Background())
-	go func() {
-		<-stop
-		_logger.Info("stopping Leader Elector")
-		cancelFn()
-	}()
+func (p *postgresLeaderElector) Start(stop <-chan struct{}) { _ = "STUB: not implemented"; return }
 
-	for {
-		_logger.Info("waiting for lock")
-		if err := p.lockClient.Do(ctx, p.lockName, func(ctx context.Context, lock *pglock.Lock) error {
-			p.leaderAcquired()
-			<-ctx.Done()
-			p.leaderLost()
-			return nil
-		}); err != nil {
-			_logger.Error("error waiting for lock", zap.Error(err))
-		}
+// _logger.Info("Leader Elector stopped")
 
-		select {
-		case <-stop:
-			break
-		default:
-		}
+func (p *postgresLeaderElector) leaderAcquired() { _ = "STUB: not implemented"; return }
 
-		time.Sleep(p.backoffTime)
-	}
-	// _logger.Info("Leader Elector stopped")
-}
-
-func (p *postgresLeaderElector) leaderAcquired() {
-	p.setLeader(true)
-	for _, callback := range p.callbacks {
-		callback(elect.CallbackPhasePostStarted)
-	}
-}
-
-func (p *postgresLeaderElector) leaderLost() {
-	p.setLeader(false)
-	for _, callback := range p.callbacks {
-		callback(elect.CallbackPhasePostStopped)
-	}
-}
+func (p *postgresLeaderElector) leaderLost() { _ = "STUB: not implemented"; return }
 
 func (p *postgresLeaderElector) AddCallbacks(callbacks ...elect.LeaderElectCallback) {
-	p.callbacks = append(p.callbacks, callbacks...)
+	_ = "STUB: not implemented"
+	return
 }
 
-func (p *postgresLeaderElector) setLeader(leader bool) {
-	var value int32 = 0
-	if leader {
-		value = 1
-	}
-	atomic.StoreInt32(&p.leader, value)
-}
+func (p *postgresLeaderElector) setLeader(leader bool) { _ = "STUB: not implemented"; return }
 
-func (p *postgresLeaderElector) IsLeader() bool {
-	return atomic.LoadInt32(&(p.leader)) == 1
-}
+func (p *postgresLeaderElector) IsLeader() bool { _ = "STUB: not implemented"; return false }

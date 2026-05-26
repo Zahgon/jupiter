@@ -16,10 +16,6 @@ package flag
 
 import (
 	"flag"
-	"fmt"
-	"os"
-	"strconv"
-	"strings"
 )
 
 var (
@@ -54,180 +50,112 @@ type (
 )
 
 // Register ...
-func Register(fs ...Flag) {
-	flagset.Register(fs...)
-}
+func Register(fs ...Flag) { _ = "STUB: not implemented"; return }
 
 // Register ...
-func (fs *FlagSet) Register(flags ...Flag) {
-	fs.flags = append(fs.flags, flags...)
-}
+func (fs *FlagSet) Register(flags ...Flag) { _ = "STUB: not implemented"; return }
 
 // With adds flags to the flagset.
-func With(fs ...Flag) { flagset.With(fs...) }
+func With(fs ...Flag) {
+	_ = "STUB: not implemented"
 
-// With adds flags to provided flagset.
-func (fs *FlagSet) With(flags ...Flag) {
-	fs.flags = append(fs.flags, flags...)
+	// With adds flags to provided flagset.
+	return
 }
+
+func (fs *FlagSet) With(flags ...Flag) { _ = "STUB: not implemented"; return }
 
 // Parse parses the flagset.
-func Parse() error {
-	return flagset.Parse()
-}
+func Parse() error { _ = "STUB: not implemented"; return nil }
 
 // Lookup lookup flag value by name
 // priority: flag > default > env
-func (fs *FlagSet) Lookup(name string) *flag.Flag {
-	flag := fs.FlagSet.Lookup(name)
-	if flag != nil {
-		if flag.Value.String() == "" {
-			if env, ok := fs.environs[name]; ok {
-				_ = flag.Value.Set(env)
-			}
-		}
-		if flag.Value.String() == "" {
-			_ = flag.Value.Set(flag.DefValue)
-		}
-	}
-	return flag
-}
+func (fs *FlagSet) Lookup(name string) *flag.Flag { _ = "STUB: not implemented"; return nil }
 
 // Parse parses provided flagset.
-func (fs *FlagSet) Parse() error {
-	if fs.Parsed() {
-		return nil
-	}
-	for _, f := range fs.flags {
-		f.Apply(fs)
-	}
+func (fs *FlagSet) Parse() error { _ = "STUB: not implemented"; return nil }
 
-	if err := fs.FlagSet.Parse(os.Args[1:]); err != nil {
-		return err
-	}
-
-	fs.FlagSet.Visit(func(f *flag.Flag) {
-		// do action hook after parse flagset
-		if action, ok := fs.actions[f.Name]; ok && action != nil {
-			action(f.Name, fs)
-		}
-		if env, ok := fs.environs[f.Name]; ok {
-			fs.environs[f.Name] = env
-		}
-	})
-
-	return nil
-}
+// do action hook after parse flagset
 
 // BoolE parses bool flag of the flagset with error returned.
-func BoolE(name string) (bool, error) { return flagset.BoolE(name) }
+func BoolE(name string) (bool, error) {
+	_ = "STUB: not implemented"
+	return false,
 
-// BoolE parses bool flag of provided flagset with error returned.
-func (fs *FlagSet) BoolE(name string) (bool, error) {
-	flag := fs.Lookup(name)
-	if flag != nil {
-		return strconv.ParseBool(flag.Value.String())
-	}
-
-	return false, fmt.Errorf("undefined flag name: %s", name)
+		// BoolE parses bool flag of provided flagset with error returned.
+		nil
 }
+
+func (fs *FlagSet) BoolE(name string) (bool, error) { _ = "STUB: not implemented"; return false, nil }
 
 // Bool parses bool flag of the flagset.
-func Bool(name string) bool { return flagset.Bool(name) }
+func Bool(name string) bool { _ = "STUB: not implemented"; return false }
 
 // Bool parses bool flag of provided flagset.
-func (fs *FlagSet) Bool(name string) bool {
-	ret, _ := fs.BoolE(name)
-	return ret
-}
+func (fs *FlagSet) Bool(name string) bool { _ = "STUB: not implemented"; return false }
 
 // StringE parses string flag of the flagset with error returned.
-func StringE(name string) (string, error) { return flagset.StringE(name) }
+func StringE(name string) (string, error) {
+	_ = "STUB: not implemented"
+	return "",
 
-// StringE parses string flag of provided flagset with error returned.
-func (fs *FlagSet) StringE(name string) (string, error) {
-	flag := fs.Lookup(name)
-	if flag != nil {
-		return flag.Value.String(), nil
-	}
-
-	return "", fmt.Errorf("undefined flag name: %s", name)
+		// StringE parses string flag of provided flagset with error returned.
+		nil
 }
+
+func (fs *FlagSet) StringE(name string) (string, error) { _ = "STUB: not implemented"; return "", nil }
 
 // String parses string flag of the flagset.
-func String(name string) string { return flagset.String(name) }
+func String(name string) string { _ = "STUB: not implemented"; return "" }
 
 // String parses string flag of provided flagset.
-func (fs *FlagSet) String(name string) string {
-	ret, _ := fs.StringE(name)
-	return ret
-}
+func (fs *FlagSet) String(name string) string { _ = "STUB: not implemented"; return "" }
 
 // IntE parses int flag of the flagset with error returned.
-func IntE(name string) (int64, error) { return flagset.IntE(name) }
+func IntE(name string) (int64, error) {
+	_ = "STUB: not implemented"
+	return 0,
 
-// IntE parses int flag of provided flagset with error returned.
-func (fs *FlagSet) IntE(name string) (int64, error) {
-	flag := fs.Lookup(name)
-	if flag != nil {
-		return strconv.ParseInt(flag.Value.String(), 10, 64)
-	}
-
-	return 0, fmt.Errorf("undefined flag name: %s", name)
+		// IntE parses int flag of provided flagset with error returned.
+		nil
 }
+
+func (fs *FlagSet) IntE(name string) (int64, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // Int parses int flag of the flagset.
-func Int(name string) int64 { return flagset.Int(name) }
+func Int(name string) int64 { _ = "STUB: not implemented"; return 0 }
 
 // Int parses int flag of provided flagset.
-func (fs *FlagSet) Int(name string) int64 {
-	ret, _ := fs.IntE(name)
-	return ret
-}
+func (fs *FlagSet) Int(name string) int64 { _ = "STUB: not implemented"; return 0 }
 
 // UintE parses int flag of the flagset with error returned.
-func UintE(name string) (uint64, error) { return flagset.UintE(name) }
+func UintE(name string) (uint64, error) {
+	_ = "STUB: not implemented"
+	return 0,
 
-// UintE parses int flag of provided flagset with error returned.
-func (fs *FlagSet) UintE(name string) (uint64, error) {
-	flag := fs.Lookup(name)
-	if flag != nil {
-		return strconv.ParseUint(flag.Value.String(), 10, 64)
-	}
-
-	return 0, fmt.Errorf("undefined flag name: %s", name)
+		// UintE parses int flag of provided flagset with error returned.
+		nil
 }
+
+func (fs *FlagSet) UintE(name string) (uint64, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // Uint parses int flag of the flagset.
-func Uint(name string) uint64 { return flagset.Uint(name) }
+func Uint(name string) uint64 { _ = "STUB: not implemented"; return 0 }
 
 // Uint parses int flag of provided flagset.
-func (fs *FlagSet) Uint(name string) uint64 {
-	ret, _ := fs.UintE(name)
-	return ret
-}
+func (fs *FlagSet) Uint(name string) uint64 { _ = "STUB: not implemented"; return 0 }
 
 // Float64E parses int flag of the flagset with error returned.
-func Float64E(name string) (float64, error) { return flagset.Float64E(name) }
+func Float64E(name string) (float64, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // Float64E parses int flag of provided flagset with error returned.
-func (fs *FlagSet) Float64E(name string) (float64, error) {
-	flag := fs.Lookup(name)
-	if flag != nil {
-		return strconv.ParseFloat(flag.Value.String(), 64)
-	}
-
-	return 0.0, fmt.Errorf("undefined flag name: %s", name)
-}
+func (fs *FlagSet) Float64E(name string) (float64, error) { _ = "STUB: not implemented"; return 0, nil }
 
 // Float64 parses int flag of the flagset.
-func Float64(name string) float64 { return flagset.Float64(name) }
+func Float64(name string) float64 { _ = "STUB: not implemented"; return 0 }
 
 // Float64 parses int flag of provided flagset.
-func (fs *FlagSet) Float64(name string) float64 {
-	ret, _ := fs.Float64E(name)
-	return ret
-}
+func (fs *FlagSet) Float64(name string) float64 { _ = "STUB: not implemented"; return 0 }
 
 // BoolFlag is a bool flag implements of Flag interface.
 type BoolFlag struct {
@@ -240,19 +168,7 @@ type BoolFlag struct {
 }
 
 // Apply implements of Flag Apply function.
-func (f *BoolFlag) Apply(set *FlagSet) {
-	for _, field := range strings.Split(f.Name, ",") {
-		field = strings.TrimSpace(field)
-		if f.Variable != nil {
-			set.FlagSet.BoolVar(f.Variable, field, f.Default, f.Usage)
-		} else {
-			set.FlagSet.Bool(field, f.Default, f.Usage)
-		}
-
-		set.actions[field] = f.Action
-		set.environs[field] = os.Getenv(f.EnvVar)
-	}
-}
+func (f *BoolFlag) Apply(set *FlagSet) { _ = "STUB: not implemented"; return }
 
 // StringFlag is a string flag implements of Flag interface.
 type StringFlag struct {
@@ -266,18 +182,7 @@ type StringFlag struct {
 }
 
 // Apply implements of Flag Apply function.
-func (f *StringFlag) Apply(set *FlagSet) {
-	for _, field := range strings.Split(f.Name, ",") {
-		field = strings.TrimSpace(field)
-		if f.Variable != nil {
-			set.FlagSet.StringVar(f.Variable, field, f.Default, f.Usage)
-		} else {
-			set.FlagSet.String(field, f.Default, f.Usage)
-		}
-		set.actions[field] = f.Action
-		set.environs[field] = os.Getenv(f.EnvVar)
-	}
-}
+func (f *StringFlag) Apply(set *FlagSet) { _ = "STUB: not implemented"; return }
 
 // IntFlag is an int flag implements of Flag interface.
 type IntFlag struct {
@@ -289,17 +194,7 @@ type IntFlag struct {
 }
 
 // Apply implements of Flag Apply function.
-func (f *IntFlag) Apply(set *FlagSet) {
-	for _, field := range strings.Split(f.Name, ",") {
-		field = strings.TrimSpace(field)
-		if f.Variable != nil {
-			set.FlagSet.IntVar(f.Variable, field, f.Default, f.Usage)
-		} else {
-			set.FlagSet.Int(field, f.Default, f.Usage)
-		}
-		set.actions[field] = f.Action
-	}
-}
+func (f *IntFlag) Apply(set *FlagSet) { _ = "STUB: not implemented"; return }
 
 // UintFlag is an uint flag implements of Flag interface.
 type UintFlag struct {
@@ -311,17 +206,7 @@ type UintFlag struct {
 }
 
 // Apply implements of Flag Apply function.
-func (f *UintFlag) Apply(set *FlagSet) {
-	for _, field := range strings.Split(f.Name, ",") {
-		field = strings.TrimSpace(field)
-		if f.Variable != nil {
-			set.FlagSet.UintVar(f.Variable, field, f.Default, f.Usage)
-		} else {
-			set.FlagSet.Uint(field, f.Default, f.Usage)
-		}
-		set.actions[field] = f.Action
-	}
-}
+func (f *UintFlag) Apply(set *FlagSet) { _ = "STUB: not implemented"; return }
 
 // Float64Flag is a float flag implements of Flag interface.
 type Float64Flag struct {
@@ -333,14 +218,4 @@ type Float64Flag struct {
 }
 
 // Apply implements of Flag Apply function.
-func (f *Float64Flag) Apply(set *FlagSet) {
-	for _, field := range strings.Split(f.Name, ",") {
-		field = strings.TrimSpace(field)
-		if f.Variable != nil {
-			set.FlagSet.Float64Var(f.Variable, field, f.Default, f.Usage)
-		} else {
-			set.FlagSet.Float64(field, f.Default, f.Usage)
-		}
-		set.actions[field] = f.Action
-	}
-}
+func (f *Float64Flag) Apply(set *FlagSet) { _ = "STUB: not implemented"; return }

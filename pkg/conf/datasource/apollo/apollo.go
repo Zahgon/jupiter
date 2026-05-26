@@ -16,7 +16,6 @@ package apollo
 
 import (
 	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/xlog"
 	"github.com/philchia/agollo/v4"
 	"go.uber.org/zap"
 )
@@ -30,51 +29,35 @@ type apolloDataSource struct {
 
 // NewDataSource creates an apolloDataSource
 func NewDataSource(conf *agollo.Conf, namespace string, key string) conf.DataSource {
-	client := agollo.NewClient(conf, agollo.WithLogger(&agolloLogger{
-		sugar: xlog.Jupiter().Sugar(),
-	}))
-	ap := &apolloDataSource{
-		client:      client,
-		namespace:   namespace,
-		propertyKey: key,
-		changed:     make(chan struct{}, 1),
-	}
-	_ = ap.client.Start()
-	ap.client.OnUpdate(
-		func(event *agollo.ChangeEvent) {
-			ap.changed <- struct{}{}
-		})
-	return ap
+	_ = "STUB: not implemented"
+	return *new(conf.DataSource)
 }
 
 // ReadConfig reads config content from apollo
 func (ap *apolloDataSource) ReadConfig() ([]byte, error) {
-	value := ap.client.GetString(ap.propertyKey, agollo.WithNamespace(ap.namespace))
-	return []byte(value), nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // IsConfigChanged returns a chanel for notification when the config changed
 func (ap *apolloDataSource) IsConfigChanged() <-chan struct{} {
-	return ap.changed
-}
+	_ = "STUB: not implemented"
 
-// Close stops watching the config changed
-func (ap *apolloDataSource) Close() error {
-	_ = ap.client.Stop()
-	close(ap.changed)
+	// Close stops watching the config changed
 	return nil
 }
+
+func (ap *apolloDataSource) Close() error { _ = "STUB: not implemented"; return nil }
 
 type agolloLogger struct {
 	sugar *zap.SugaredLogger
 }
 
 // Infof ...
-func (l *agolloLogger) Infof(format string, args ...interface{}) {
-	l.sugar.Infof(format, args...)
-}
+func (l *agolloLogger) Infof(format string, args ...interface{}) { _ = "STUB: not implemented"; return }
 
 // Errorf ...
 func (l *agolloLogger) Errorf(format string, args ...interface{}) {
-	l.sugar.Errorf(format, args...)
+	_ = "STUB: not implemented"
+	return
 }

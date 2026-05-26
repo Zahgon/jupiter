@@ -1,10 +1,5 @@
 package imeta
 
-import (
-	"fmt"
-	"strings"
-)
-
 // MD is a mapping from metadata keys to values. Users should use the following
 // two convenience functions New and Pairs to generate MD.
 type MD map[string][]string
@@ -21,14 +16,7 @@ type MD map[string][]string
 //
 // Keys beginning with "grpc-" are reserved for grpc-internal use only and may
 // result in errors if set in metadata.
-func New(m map[string]string) MD {
-	md := MD{}
-	for k, val := range m {
-		key := strings.ToLower(k)
-		md[key] = append(md[key], val)
-	}
-	return md
-}
+func New(m map[string]string) MD { _ = "STUB: not implemented"; return *new(MD) }
 
 // Pairs returns an MD formed by the mapping of key, value ...
 // Pairs panics if len(kv) is odd.
@@ -43,77 +31,35 @@ func New(m map[string]string) MD {
 //
 // Keys beginning with "grpc-" are reserved for grpc-internal use only and may
 // result in errors if set in metadata.
-func Pairs(kv ...string) MD {
-	if len(kv)%2 == 1 {
-		panic(fmt.Sprintf("metadata: Pairs got the odd number of input pairs for metadata: %d", len(kv)))
-	}
-	md := MD{}
-	var key string
-	for i, s := range kv {
-		if i%2 == 0 {
-			key = strings.ToLower(s)
-			continue
-		}
-		md[key] = append(md[key], s)
-	}
-	return md
-}
+func Pairs(kv ...string) MD { _ = "STUB: not implemented"; return *new(MD) }
 
 // Len returns the number of items in md.
 func (md MD) Len() int {
-	return len(md)
+	_ = "STUB: not implemented"
+
+	// Copy returns a copy of md.
+	return 0
 }
 
-// Copy returns a copy of md.
 func (md MD) Copy() MD {
-	return Join(md)
+	_ = "STUB: not implemented"
+
+	// Get obtains the values for a given key.
+	return *new(MD)
 }
 
-// Get obtains the values for a given key.
-func (md MD) Get(k string) []string {
-	k = strings.ToLower(k)
-	return md[k]
-}
+func (md MD) Get(k string) []string { _ = "STUB: not implemented"; return nil }
 
 // Set sets the value of a given key with a slice of values.
-func (md MD) Set(k string, vals ...string) {
-	if len(vals) == 0 {
-		return
-	}
-	k = strings.ToLower(k)
-	md[k] = vals
-}
+func (md MD) Set(k string, vals ...string) { _ = "STUB: not implemented"; return }
 
 // Append adds the values to key k, not overwriting what was already stored at that key.
-func (md MD) Append(k string, vals ...string) {
-	if len(vals) == 0 {
-		return
-	}
-	k = strings.ToLower(k)
-	md[k] = append(md[k], vals...)
-}
+func (md MD) Append(k string, vals ...string) { _ = "STUB: not implemented"; return }
 
 // IsShadow MD中是否包含压测标记
-func (md MD) IsShadow() bool {
-	if values, ok := md["x-jupiter-shadow"]; ok {
-		for _, value := range values {
-			if value == "1" {
-				return true
-			}
-		}
-	}
-	return false
-}
+func (md MD) IsShadow() bool { _ = "STUB: not implemented"; return false }
 
 // Join joins any number of mds into a single MD.
 // The order of values for each key is determined by the order in which
 // the mds containing those values are presented to Join.
-func Join(mds ...MD) MD {
-	out := MD{}
-	for _, md := range mds {
-		for k, v := range md {
-			out[k] = append(out[k], v...)
-		}
-	}
-	return out
-}
+func Join(mds ...MD) MD { _ = "STUB: not implemented"; return *new(MD) }

@@ -48,11 +48,8 @@ type WebSocket struct {
 
 // Upgrade get upgrage request
 func (ws *WebSocket) Upgrade(w http.ResponseWriter, r *http.Request) {
-	conn, err := ws.Upgrader.Upgrade(w, r, ws.Header)
-	if err == nil {
-		defer conn.Close()
-	}
-	ws.Handler(conn, err)
+	_ = "STUB: not implemented"
+	return
 }
 
 // WebSocketOption ..
@@ -60,13 +57,6 @@ type WebSocketOption func(*WebSocket)
 
 // WebSocketOptions ..
 func WebSocketOptions(pattern string, handler WebSocketFunc, opts ...WebSocketOption) *WebSocket {
-	ws := &WebSocket{
-		Pattern:  pattern,
-		Handler:  handler,
-		Upgrader: &websocket.Upgrader{},
-	}
-	for _, opt := range opts {
-		opt(ws)
-	}
-	return ws
+	_ = "STUB: not implemented"
+	return nil
 }

@@ -17,28 +17,14 @@ package xtrace
 import (
 	"context"
 
-	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/opentracing/opentracing-go"
-	"go.opentelemetry.io/otel"
-	otelOpentracing "go.opentelemetry.io/otel/bridge/opentracing"
 	"go.opentelemetry.io/otel/propagation"
 	"go.opentelemetry.io/otel/trace"
 )
 
 // SetGlobalTracer ...
-func SetGlobalTracer(tp trace.TracerProvider) {
-	xlog.Jupiter().Info("set global tracer", xlog.FieldMod("trace"))
+func SetGlobalTracer(tp trace.TracerProvider) { _ = "STUB: not implemented"; return }
 
-	propagator := propagation.NewCompositeTextMapPropagator(propagation.TraceContext{}, Jaeger{})
-
-	// be compatible with opentracing
-	bridge, wrapperTracerProvider := otelOpentracing.NewTracerPair(tp.Tracer(""))
-	bridge.SetTextMapPropagator(propagator)
-	opentracing.SetGlobalTracer(bridge)
-
-	otel.SetTextMapPropagator(propagator)
-	otel.SetTracerProvider(wrapperTracerProvider)
-}
+// be compatible with opentracing
 
 // Tracer is otel span tracer
 type Tracer struct {
@@ -47,21 +33,10 @@ type Tracer struct {
 }
 
 // NewTracer create tracer instance
-func NewTracer(kind trace.SpanKind) *Tracer {
-	return &Tracer{tracer: otel.Tracer("jupiter"), kind: kind}
-}
+func NewTracer(kind trace.SpanKind) *Tracer { _ = "STUB: not implemented"; return nil }
 
 // Start start tracing span
 func (t *Tracer) Start(ctx context.Context, operation string, carrier propagation.TextMapCarrier, opts ...trace.SpanStartOption) (context.Context, trace.Span) {
-	if (t.kind == trace.SpanKindServer || t.kind == trace.SpanKindConsumer) && carrier != nil {
-		ctx = otel.GetTextMapPropagator().Extract(ctx, carrier)
-	}
-	opts = append(opts, trace.WithSpanKind(t.kind))
-
-	ctx, span := t.tracer.Start(ctx, operation, opts...)
-
-	if (t.kind == trace.SpanKindClient || t.kind == trace.SpanKindProducer) && carrier != nil {
-		otel.GetTextMapPropagator().Inject(ctx, carrier)
-	}
-	return ctx, span
+	_ = "STUB: not implemented"
+	return *new(context.Context), *new(trace.Span)
 }

@@ -1,7 +1,5 @@
 package constant
 
-import "strings"
-
 var (
 	// configPrefix 配置前缀
 	configPrefix = "jupiter"
@@ -9,18 +7,8 @@ var (
 	DefaultNamespace = ""
 )
 
-func ConfigKey(key ...string) string {
-	if configPrefix == "" {
-		return strings.Join(key, ".")
-	}
+func ConfigKey(key ...string) string { _ = "STUB: not implemented"; return "" }
 
-	return configPrefix + "." + strings.Join(key, ".")
-}
+func SetConfigPrefix(prefix string) { _ = "STUB: not implemented"; return }
 
-func SetConfigPrefix(prefix string) {
-	configPrefix = prefix
-}
-
-func GetConfigPrefix() string {
-	return configPrefix
-}
+func GetConfigPrefix() string { _ = "STUB: not implemented"; return "" }

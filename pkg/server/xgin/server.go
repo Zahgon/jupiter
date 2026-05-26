@@ -19,11 +19,7 @@ import (
 	"net"
 	"net/http"
 
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/ecode"
 	"github.com/douyu/jupiter/pkg/server"
-	"github.com/douyu/jupiter/pkg/util/xnet"
-	"github.com/douyu/jupiter/pkg/xlog"
 	"github.com/gin-gonic/gin"
 )
 
@@ -35,69 +31,32 @@ type Server struct {
 	listener net.Listener
 }
 
-func newServer(config *Config) *Server {
-	listener, err := net.Listen("tcp", config.Address())
-	if err != nil {
-		config.logger.Panic("new xgin server err", xlog.FieldErrKind(ecode.ErrKindListenErr), xlog.FieldErr(err))
-	}
-	config.Port = listener.Addr().(*net.TCPAddr).Port
-	gin.SetMode(config.Mode)
-	return &Server{
-		Engine:   gin.New(),
-		config:   config,
-		listener: listener,
-	}
-}
+func newServer(config *Config) *Server { _ = "STUB: not implemented"; return nil }
 
 // Upgrade protocol to WebSocket
 func (s *Server) Upgrade(ws *WebSocket) gin.IRoutes {
-	return s.GET(ws.Pattern, func(c *gin.Context) {
-		ws.Upgrade(c.Writer, c.Request)
-	})
+	_ = "STUB: not implemented"
+	return *new(gin.IRoutes)
 }
 
 // Serve implements server.Server interface.
 func (s *Server) Serve() error {
+	_ = "STUB: not implemented"
 	// s.Gin.StdLogger = xlog.Jupiter().StdLog()
-	for _, route := range s.Engine.Routes() {
-		s.config.logger.Info("add route", xlog.FieldMethod(route.Method), xlog.String("path", route.Path))
-	}
-	s.Server = &http.Server{
-		Addr:    s.config.Address(),
-		Handler: s,
-	}
-	err := s.Server.Serve(s.listener)
-	if err == http.ErrServerClosed {
-		s.config.logger.Info("close gin", xlog.FieldAddr(s.config.Address()))
-		return nil
-	}
-
-	return err
+	return nil
 }
 
 // Stop implements server.Server interface
 // it will terminate gin server immediately
-func (s *Server) Stop() error {
-	return s.Server.Close()
-}
+func (s *Server) Stop() error { _ = "STUB: not implemented"; return nil }
 
 // GracefulStop implements server.Server interface
 // it will stop gin server gracefully
-func (s *Server) GracefulStop(ctx context.Context) error {
-	return s.Server.Shutdown(ctx)
-}
+func (s *Server) GracefulStop(ctx context.Context) error { _ = "STUB: not implemented"; return nil }
 
 // Info returns server info, used by governor and consumer balancer
-func (s *Server) Info() *server.ServiceInfo {
-	info := server.ApplyOptions(
-		server.WithScheme("http"),
-		server.WithAddress(xnet.Address(s.listener)),
-		server.WithKind(constant.ServiceProvider),
-	)
-	// info.Name = info.Name + "." + ModName
-	return &info
-}
+func (s *Server) Info() *server.ServiceInfo { _ = "STUB: not implemented"; return nil }
 
-func (s *Server) Healthz() bool {
-	return true
-}
+// info.Name = info.Name + "." + ModName
+
+func (s *Server) Healthz() bool { _ = "STUB: not implemented"; return false }

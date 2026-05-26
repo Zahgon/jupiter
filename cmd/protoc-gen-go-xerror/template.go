@@ -1,10 +1,7 @@
 package main
 
 import (
-	"bytes"
 	_ "embed"
-	"html/template"
-	"strings"
 )
 
 //go:embed xerror.go.tpl
@@ -22,15 +19,4 @@ type errorInfos struct {
 	Errors []*errorInfo
 }
 
-func (s *errorInfos) execute() string {
-	buf := new(bytes.Buffer)
-	tmpl, err := template.New("xerror").Parse(strings.TrimSpace(tpl))
-	if err != nil {
-		panic(err)
-	}
-	if err := tmpl.Execute(buf, s); err != nil {
-		panic(err)
-	}
-
-	return buf.String()
-}
+func (s *errorInfos) execute() string { _ = "STUB: not implemented"; return "" }

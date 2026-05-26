@@ -16,9 +16,7 @@ package application
 
 import (
 	"context"
-	"fmt"
 	"sync"
-	"time"
 
 	//go-lint
 	_ "github.com/douyu/jupiter/pkg/conf/datasource/etcdv3"
@@ -29,24 +27,16 @@ import (
 	_ "github.com/douyu/jupiter/pkg/core/xgrpclog"
 	_ "github.com/douyu/jupiter/pkg/registry/etcdv3"
 
-	"github.com/BurntSushi/toml"
 	"github.com/douyu/jupiter/pkg/conf"
 	"github.com/douyu/jupiter/pkg/core/component"
-	"github.com/douyu/jupiter/pkg/core/ecode"
 	"github.com/douyu/jupiter/pkg/core/hooks"
-	"github.com/douyu/jupiter/pkg/core/signals"
 	"github.com/douyu/jupiter/pkg/executor"
-	"github.com/douyu/jupiter/pkg/flag"
 	"github.com/douyu/jupiter/pkg/registry"
 	"github.com/douyu/jupiter/pkg/server"
 	"github.com/douyu/jupiter/pkg/util/xcycle"
-	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/douyu/jupiter/pkg/util/xgo"
 	"github.com/douyu/jupiter/pkg/worker"
 	job "github.com/douyu/jupiter/pkg/worker/xjob"
 	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/fatih/color"
-	"golang.org/x/sync/errgroup"
 )
 
 // Application is the framework's instance, it contains the servers, workers, client and configuration settings.
@@ -70,51 +60,31 @@ type Application struct {
 }
 
 // New create a new Application instance
-func New(fns ...func() error) (*Application, error) {
-	app := &Application{}
-	if err := app.Startup(fns...); err != nil {
-		return nil, err
-	}
-	return app, nil
-}
+func New(fns ...func() error) (*Application, error) { _ = "STUB: not implemented"; return nil, nil }
 
-func DefaultApp() *Application {
-	app := &Application{}
-	app.initialize()
-	return app
-}
+func DefaultApp() *Application { _ = "STUB: not implemented"; return nil }
 
 // run hooks
 func (app *Application) runHooks(stage hooks.Stage) {
-	hooks.Do(stage)
+	_ = "STUB: not implemented"
+
+	// RegisterHooks register a stage Hook
+	return
 }
 
-// RegisterHooks register a stage Hook
 func (app *Application) RegisterHooks(stage hooks.Stage, fns ...func()) {
-	hooks.Register(stage, fns...)
+	_ = "STUB: not implemented"
+	return
 }
 
 // initialize application
-func (app *Application) initialize() {
-	app.initOnce.Do(func() {
-		//assign
-		app.cycle = xcycle.NewCycle()
-		app.smu = &sync.RWMutex{}
-		app.servers = make([]server.Server, 0)
-		app.workers = make([]worker.Worker, 0)
-		app.jobs = make(map[string]job.Runner)
-		app.logger = xlog.Jupiter()
-		app.configParser = toml.Unmarshal
-		app.disableMap = make(map[Disable]bool)
-		app.stopped = make(chan struct{})
-		app.components = make([]component.Component, 0)
-		//private method
+func (app *Application) initialize() { _ = "STUB: not implemented"; return }
 
-		_ = app.parseFlags()
-		_ = app.printBanner()
-		// app.initLogger()
-	})
-}
+//assign
+
+//private method
+
+// app.initLogger()
 
 // func (app *Application) initLogger() {
 // 	xgrpclog.SetLogger(xlog.Jupiter())
@@ -145,11 +115,12 @@ func (app *Application) initialize() {
 
 // Startup ..
 func (app *Application) Startup(fns ...func() error) error {
-	app.initialize()
-	// if err := app.startup(); err != nil {
-	// 	return err
-	// }
-	return xgo.SerialUntilError(fns...)()
+	_ = "STUB: not implemented"
+
+	//	if err := app.startup(); err != nil {
+	//		return err
+	//	}
+	return nil
 }
 
 // Defer ..
@@ -171,57 +142,23 @@ func (app *Application) Startup(fns ...func() error) error {
 // }
 
 // Serve start server
-func (app *Application) Serve(s ...server.Server) error {
-	app.smu.Lock()
-	defer app.smu.Unlock()
-	app.servers = append(app.servers, s...)
-	return nil
-}
+func (app *Application) Serve(s ...server.Server) error { _ = "STUB: not implemented"; return nil }
 
 // Schedule ..
-func (app *Application) Schedule(w worker.Worker) error {
-	app.workers = append(app.workers, w)
-	return nil
-}
+func (app *Application) Schedule(w worker.Worker) error { _ = "STUB: not implemented"; return nil }
 
 // Job ..
-func (app *Application) Job(runner job.Runner) error {
-	namedJob, ok := runner.(interface{ GetJobName() string })
-	// job runner must implement GetJobName
-	if !ok {
-		return nil
-	}
-	jobName := namedJob.GetJobName()
-	if flag.Bool("disable-job") {
-		app.logger.Info("jupiter disable job", xlog.FieldName(jobName))
-		return nil
-	}
+func (app *Application) Job(runner job.Runner) error { _ = "STUB: not implemented"; return nil }
 
-	// start job by name
-	jobFlag := flag.String("job")
-	if jobFlag == "" {
-		app.logger.Error("jupiter jobs flag name empty", xlog.FieldName(jobName))
-		return nil
-	}
+// job runner must implement GetJobName
 
-	if jobName != jobFlag {
-		app.logger.Info("jupiter disable jobs", xlog.FieldName(jobName))
-		return nil
-	}
-	app.logger.Info("jupiter register job", xlog.FieldName(jobName))
-	app.jobs[jobName] = runner
-	return nil
-}
+// start job by name
 
 // Executor ...
-func (app *Application) Executor(e executor.Executor) {
-	executor.Register(e.GetAddress(), e)
-}
+func (app *Application) Executor(e executor.Executor) { _ = "STUB: not implemented"; return }
 
 // SetRegistry set customize registry
-func (app *Application) SetRegistry(reg registry.Registry) {
-	registry.DefaultRegisterer = reg
-}
+func (app *Application) SetRegistry(reg registry.Registry) { _ = "STUB: not implemented"; return }
 
 // SetGovernor set governor addr (default 127.0.0.1:0)
 // Deprecated
@@ -230,226 +167,77 @@ func (app *Application) SetRegistry(reg registry.Registry) {
 //}
 
 // Run run application
-func (app *Application) Run(servers ...server.Server) error {
-	app.smu.Lock()
-	app.servers = append(app.servers, servers...)
-	app.smu.Unlock()
+func (app *Application) Run(servers ...server.Server) error { _ = "STUB: not implemented"; return nil }
 
-	hooks.Do(hooks.Stage_BeforeRun)
+//start signal listen task in goroutine
 
-	app.waitSignals() //start signal listen task in goroutine
-	defer app.clean()
+// todo jobs not graceful
 
-	// todo jobs not graceful
-	_ = app.startJobs()
+// start servers and govern server
 
-	// start servers and govern server
-	app.cycle.Run(app.startServers)
-	// start workers
-	app.cycle.Run(app.startWorkers)
-	// start executors
-	app.cycle.Run(app.startExecutors)
-	//blocking and wait quit
-	if err := <-app.cycle.Wait(); err != nil {
-		app.logger.Error("jupiter shutdown with error", xlog.FieldMod(ecode.ModApp), xlog.FieldErr(err))
-		return err
-	}
-	app.logger.Info("shutdown jupiter, bye!", xlog.FieldMod(ecode.ModApp))
-	return nil
-}
+// start workers
+
+// start executors
+
+//blocking and wait quit
 
 // clean after app quit
-func (app *Application) clean() {
-	_ = xlog.Default().Sync()
-	_ = xlog.Jupiter().Sync()
-}
+func (app *Application) clean() { _ = "STUB: not implemented"; return }
 
 // Stop application immediately after necessary cleanup
-func (app *Application) Stop() (err error) {
-	app.stopOnce.Do(func() {
-		app.stopped <- struct{}{}
-		app.runHooks(hooks.Stage_BeforeStop)
-		//stop servers
-		for _, s := range app.servers {
-			func(s server.Server) {
-				app.smu.RLock()
-				// unregister before stop
-				e := registry.DefaultRegisterer.UnregisterService(context.Background(), s.Info())
-				if e != nil {
-					app.logger.Error("exit server", xlog.FieldMod(ecode.ModApp), xlog.FieldEvent("stop"), xlog.FieldName(s.Info().Name), xlog.FieldAddr(s.Info().Label()), xlog.FieldErr(err))
-				}
-				app.logger.Info("exit server", xlog.FieldMod(ecode.ModApp), xlog.FieldEvent("stop"), xlog.FieldName(s.Info().Name), xlog.FieldAddr(s.Info().Label()))
+func (app *Application) Stop() (err error) { _ = "STUB: not implemented"; return nil }
 
-				app.cycle.Run(s.Stop)
-				app.smu.RUnlock()
-			}(s)
-		}
-		//stop workers
-		for _, w := range app.workers {
-			func(w worker.Worker) {
-				app.cycle.Run(w.Stop)
-			}(w)
-		}
-		app.cycle.Run(executor.Stop)
+//stop servers
 
-		<-app.cycle.Done()
-		// run hook
-		app.runHooks(hooks.Stage_AfterStop)
-		app.cycle.Close()
-	})
-	return
-}
+// unregister before stop
+
+//stop workers
+
+// run hook
 
 // GracefulStop application after necessary cleanup
 func (app *Application) GracefulStop(ctx context.Context) (err error) {
-	app.stopOnce.Do(func() {
-		app.stopped <- struct{}{}
-		app.runHooks(hooks.Stage_BeforeStop)
-		//stop servers
-		for _, s := range app.servers {
-			func(s server.Server) {
-				app.cycle.Run(func() error {
-					app.smu.RLock()
-					defer app.smu.RUnlock()
-					// unregister before graceful stop
-					e := registry.DefaultRegisterer.UnregisterService(ctx, s.Info())
-					if e != nil {
-						app.logger.Error("exit server", xlog.FieldMod(ecode.ModApp), xlog.FieldEvent("graceful stop"), xlog.FieldName(s.Info().Name), xlog.FieldAddr(s.Info().Label()), xlog.FieldErr(err))
-					}
-					app.logger.Info("exit server", xlog.FieldMod(ecode.ModApp), xlog.FieldEvent("graceful stop"), xlog.FieldName(s.Info().Name), xlog.FieldAddr(s.Info().Label()))
-
-					return s.GracefulStop(ctx)
-				})
-			}(s)
-		}
-		//stop workers
-		for _, w := range app.workers {
-			func(w worker.Worker) {
-				app.cycle.Run(w.Stop)
-			}(w)
-		}
-		// stop executor
-		app.cycle.Run(executor.GracefulStop)
-		<-app.cycle.Done()
-		// run hooks
-		app.runHooks(hooks.Stage_AfterStop)
-		app.cycle.Close()
-	})
-	return err
+	_ = "STUB: not implemented"
+	return nil
 }
+
+//stop servers
+
+// unregister before graceful stop
+
+//stop workers
+
+// stop executor
+
+// run hooks
 
 // waitSignals wait signal
-func (app *Application) waitSignals() {
-	app.logger.Info("init listen signal", xlog.FieldMod(ecode.ModApp), xlog.FieldEvent("init"))
-	signals.Shutdown(func(grace bool) { //when get shutdown signal
-		if grace {
-			ctx, cancel := context.WithTimeout(context.Background(), 3*time.Second)
-			defer cancel()
-			_ = app.GracefulStop(ctx)
-		} else {
-			_ = app.Stop()
-		}
-	})
-}
+func (app *Application) waitSignals() { _ = "STUB: not implemented"; return }
 
-func (app *Application) startServers() error {
-	var eg errgroup.Group
-	var ctx, cancel = context.WithTimeout(context.Background(), 3*time.Second)
-	go func() {
-		<-app.stopped
-		cancel()
-	}()
-	// start multi servers
-	app.smu.Lock()
-	for _, s := range app.servers {
-		s := s
-		eg.Go(func() (err error) {
-			time.AfterFunc(time.Second, func() {
-				_ = registry.DefaultRegisterer.RegisterService(ctx, s.Info())
-				app.logger.Info("start server", xlog.FieldMod(ecode.ModApp), xlog.FieldEvent("init"), xlog.FieldName(s.Info().Name), xlog.FieldAddr(s.Info().Label()), xlog.Any("scheme", s.Info().Scheme))
-			})
-			err = s.Serve()
-			return
-		})
-	}
+//when get shutdown signal
 
-	app.smu.Unlock()
-	return eg.Wait()
-}
+func (app *Application) startServers() error { _ = "STUB: not implemented"; return nil }
 
-func (app *Application) startWorkers() error {
-	var eg errgroup.Group
-	// start multi workers
-	for _, w := range app.workers {
-		w := w
-		eg.Go(func() error {
-			return w.Run()
-		})
-	}
-	return eg.Wait()
-}
+// start multi servers
+
+func (app *Application) startWorkers() error { _ = "STUB: not implemented"; return nil }
+
+// start multi workers
 
 // todo handle error
-func (app *Application) startJobs() error {
-	if len(app.jobs) == 0 {
-		return nil
-	}
-	var jobs = make([]func(), 0)
-	//warp jobs
-	for name, runner := range app.jobs {
-		jobs = append(jobs, func() {
-			app.logger.Info("job run begin", xlog.FieldName(name))
-			defer app.logger.Info("job run end", xlog.FieldName(name))
-			// runner.Run panic 错误在更上层抛出
-			runner.Run()
-		})
-	}
-	xgo.Parallel(jobs...)()
-	return nil
-}
+func (app *Application) startJobs() error { _ = "STUB: not implemented"; return nil }
+
+//warp jobs
+
+// runner.Run panic 错误在更上层抛出
 
 // start executor
-func (app *Application) startExecutors() error {
-	return executor.Run()
-}
+func (app *Application) startExecutors() error { _ = "STUB: not implemented"; return nil }
 
 // parseFlags init
-func (app *Application) parseFlags() error {
-	if app.isDisable(DisableParserFlag) {
-		app.logger.Info("parseFlags disable", xlog.FieldMod(ecode.ModApp))
-		return nil
-	}
+func (app *Application) parseFlags() error { _ = "STUB: not implemented"; return nil }
 
-	return flag.Parse()
-}
-
-func (app *Application) isDisable(d Disable) bool {
-	b, ok := app.disableMap[d]
-	if !ok {
-		return false
-	}
-	return b
-}
+func (app *Application) isDisable(d Disable) bool { _ = "STUB: not implemented"; return false }
 
 // printBanner init
-func (app *Application) printBanner() error {
-	if app.HideBanner {
-		return nil
-	}
-
-	if xdebug.IsTestingMode() {
-		return nil
-	}
-
-	const banner = `
-   (_)_   _ _ __ (_) |_ ___ _ __
-   | | | | | '_ \| | __/ _ \ '__|
-   | | |_| | |_) | | ||  __/ |
-  _/ |\__,_| .__/|_|\__\___|_|
- |__/      |_|
-
- Welcome to jupiter, starting application ...
-`
-	fmt.Println(color.GreenString(banner))
-	return nil
-}
+func (app *Application) printBanner() error { _ = "STUB: not implemented"; return nil }

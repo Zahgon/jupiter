@@ -7,9 +7,10 @@ package helloworldv1
 
 import (
 	context "context"
+	http "net/http"
+
 	gin "github.com/gin-gonic/gin"
 	metadata "google.golang.org/grpc/metadata"
-	http "net/http"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -29,11 +30,8 @@ type GreeterServiceGinServer interface {
 }
 
 func RegisterGreeterServiceGinServer(r *gin.Engine, srv GreeterServiceGinServer) {
-	s := _gin_GreeterService{
-		server: srv,
-		router: r,
-	}
-	s.registerService()
+	_ = "STUB: not implemented"
+	return
 }
 
 type _gin_GreeterService struct {
@@ -43,88 +41,29 @@ type _gin_GreeterService struct {
 
 // Sends a hello greeting
 func (s *_gin_GreeterService) _gin_handler_SayHello_0(ctx *gin.Context) {
-	var in SayHelloRequest
-	if err := ctx.ShouldBindUri(&in); err != nil {
-		ctx.Error(err)
-		return
-	}
-	if err := ctx.ShouldBind(&in); err != nil {
-		ctx.Error(err)
-		return
-	}
-	md := metadata.New(nil)
-	for k, v := range ctx.Request.Header {
-		md.Set(k, v...)
-	}
-	newCtx := metadata.NewIncomingContext(ctx.Request.Context(), md)
-	out, err := s.server.(GreeterServiceGinServer).SayHello(newCtx, &in)
-	if err != nil {
-		ctx.Error(err)
-		return
-	}
-
-	ctx.JSON(http.StatusOK, out)
+	_ = "STUB: not implemented"
+	return
 }
 
 // Sends a hello greeting
 func (s *_gin_GreeterService) _gin_handler_SayHello_1(ctx *gin.Context) {
-	var in SayHelloRequest
-	if err := ctx.ShouldBindUri(&in); err != nil {
-		ctx.Error(err)
-		return
-	}
-	if err := ctx.ShouldBind(&in); err != nil {
-		ctx.Error(err)
-		return
-	}
-	md := metadata.New(nil)
-	for k, v := range ctx.Request.Header {
-		md.Set(k, v...)
-	}
-	newCtx := metadata.NewIncomingContext(ctx.Request.Context(), md)
-	out, err := s.server.(GreeterServiceGinServer).SayHello(newCtx, &in)
-	if err != nil {
-		ctx.Error(err)
-		return
-	}
-
-	ctx.JSON(http.StatusOK, out)
+	_ = "STUB: not implemented"
+	return
 }
 
 // Sends a hi greeting
 func (s *_gin_GreeterService) _gin_handler_SayHi_0(ctx *gin.Context) {
-	var in SayHiRequest
-	if err := ctx.ShouldBindUri(&in); err != nil {
-		ctx.Error(err)
-		return
-	}
-	if err := ctx.ShouldBind(&in); err != nil {
-		ctx.Error(err)
-		return
-	}
-	md := metadata.New(nil)
-	for k, v := range ctx.Request.Header {
-		md.Set(k, v...)
-	}
-	newCtx := metadata.NewIncomingContext(ctx.Request.Context(), md)
-	out, err := s.server.(GreeterServiceGinServer).SayHi(newCtx, &in)
-	if err != nil {
-		ctx.Error(err)
-		return
-	}
-
-	ctx.JSON(http.StatusOK, out)
+	_ = "STUB: not implemented"
+	return
 }
 
 func (s *_gin_GreeterService) registerService() {
+	_ = "STUB: not implemented"
 
 	// Sends a hello greeting
-	s.router.Handle("GET", "/v1/helloworld.Greeter/SayHello/:name", s._gin_handler_SayHello_0)
-
-	// Sends a hello greeting
-	s.router.Handle("POST", "/v1/helloworld.Greeter/SayHello", s._gin_handler_SayHello_1)
-
-	// Sends a hi greeting
-	s.router.Handle("POST", "/helloworld.v1.GreeterService/SayHi", s._gin_handler_SayHi_0)
-
+	return
 }
+
+// Sends a hello greeting
+
+// Sends a hi greeting

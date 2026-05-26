@@ -48,32 +48,10 @@ const (
 )
 
 // String ...
-func (kind Kind) String() string {
-	switch kind {
-	case KindProvider:
-		return "providers"
-	case KindConfigurator:
-		return "configurators"
-	case KindConsumer:
-		return "consumers"
-	default:
-		return "unknown"
-	}
-}
+func (kind Kind) String() string { _ = "STUB: not implemented"; return "" }
 
 // ToKind ...
-func ToKind(kindStr string) Kind {
-	switch kindStr {
-	case "providers":
-		return KindProvider
-	case "configurators":
-		return KindConfigurator
-	case "consumers":
-		return KindConsumer
-	default:
-		return KindUnknown
-	}
-}
+func ToKind(kindStr string) Kind { _ = "STUB: not implemented"; return *new(Kind) }
 
 // ServerInstance ...
 type ServerInstance struct {

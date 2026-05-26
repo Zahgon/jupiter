@@ -14,40 +14,17 @@
 
 package http
 
-import (
-	"fmt"
-	"io/ioutil"
-	"os"
-
-	"github.com/douyu/jupiter/pkg/util/xfile"
-	"github.com/douyu/jupiter/pkg/xlog"
-	"go.uber.org/zap"
-)
-
 // GetFileName ...
-func GetFileName(cacheKey string, cacheDir string) string {
-	return cacheDir + string(os.PathSeparator) + cacheKey
-}
+func GetFileName(cacheKey string, cacheDir string) string { _ = "STUB: not implemented"; return "" }
 
 // WriteConfigToFile ...
 func WriteConfigToFile(cacheKey string, cacheDir string, content string) {
-	if err := xfile.MkdirIfNecessary(cacheDir); err != nil {
-		xlog.Jupiter().Error("[ERROR]:faild to MkdirIfNecessary config\n", zap.String("content", content), zap.Error(err))
-		return
-	}
-	fileName := GetFileName(cacheKey, cacheDir)
-	err := ioutil.WriteFile(fileName, []byte(content), 0666)
-	if err != nil {
-		xlog.Jupiter().Error("[ERROR]:faild to write\n", zap.String("config", fileName), zap.String("content", content), zap.Error(err))
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 // ReadConfigFromFile ...
 func ReadConfigFromFile(cacheKey string, cacheDir string) (string, error) {
-	fileName := GetFileName(cacheKey, cacheDir)
-	b, err := ioutil.ReadFile(fileName)
-	if err != nil {
-		return "", fmt.Errorf("failed to read config cache file:%s,err:%s! ", fileName, err.Error())
-	}
-	return string(b), nil
+	_ = "STUB: not implemented"
+	return "", nil
 }

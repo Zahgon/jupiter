@@ -3,7 +3,6 @@ package conf
 import (
 	"errors"
 	"io"
-	"net/url"
 )
 
 var (
@@ -26,9 +25,7 @@ type DataSource interface {
 }
 
 // Register registers a dataSource creator function to the registry
-func Register(scheme string, creator DataSourceCreatorFunc) {
-	datasourceBuilders[scheme] = creator
-}
+func Register(scheme string, creator DataSourceCreatorFunc) { _ = "STUB: not implemented"; return }
 
 // CreateDataSource creates a dataSource witch has been registered
 // func CreateDataSource(scheme string) (conf.DataSource, error) {
@@ -41,22 +38,6 @@ func Register(scheme string, creator DataSourceCreatorFunc) {
 
 // NewDataSource ..
 func NewDataSource(configAddr string) (DataSource, error) {
-	if configAddr == "" {
-		return nil, ErrConfigAddr
-	}
-	urlObj, err := url.Parse(configAddr)
-	if err != nil {
-		return nil, err
-	}
-
-	var scheme = urlObj.Scheme
-	if scheme == "" {
-		scheme = "file"
-	}
-
-	creatorFunc, exist := datasourceBuilders[scheme]
-	if !exist {
-		return nil, ErrInvalidDataSource
-	}
-	return creatorFunc(), nil
+	_ = "STUB: not implemented"
+	return *new(DataSource), nil
 }

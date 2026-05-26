@@ -15,11 +15,8 @@
 package xcron
 
 import (
-	"sync/atomic"
 	"time"
 
-	"github.com/douyu/jupiter/pkg/util/xstring"
-	"github.com/douyu/jupiter/pkg/xlog"
 	"github.com/robfig/cron/v3"
 )
 
@@ -64,10 +61,14 @@ type (
 type FuncJob func() error
 
 // Run ...
-func (f FuncJob) Run() error { return f() }
+func (f FuncJob) Run() error {
+	_ = "STUB: not implemented"
 
-// Name ...
-func (f FuncJob) Name() string { return xstring.FunctionName(f) }
+	// Name ...
+	return nil
+}
+
+func (f FuncJob) Name() string { _ = "STUB: not implemented"; return "" }
 
 // Cron ...
 type Cron struct {
@@ -76,76 +77,44 @@ type Cron struct {
 	entries map[string]EntryID
 }
 
-func newCron(config *Config) *Cron {
-	if config.logger == nil {
-		config.logger = xlog.Jupiter()
-	}
-	config.logger = config.logger.With(xlog.FieldMod("worker.cron"))
-	cron := &Cron{
-		Config: config,
-		Cron: cron.New(
-			cron.WithParser(config.parser),
-			cron.WithChain(config.wrappers...),
-			cron.WithLogger(&wrappedLogger{config.logger.Sugar()}),
-		),
-	}
-	return cron
-}
+func newCron(config *Config) *Cron { _ = "STUB: not implemented"; return nil }
 
 // Schedule ...
 func (c *Cron) Schedule(schedule Schedule, job NamedJob) EntryID {
-	if c.ImmediatelyRun {
-		schedule = &immediatelyScheduler{
-			Schedule: schedule,
-		}
-	}
-	innnerJob := &wrappedJob{
-		NamedJob: job,
-		logger:   c.logger,
-
-		distributedTask: c.DistributedTask,
-		waitLockTime:    c.WaitLockTime,
-		leaseTTL:        c.Config.TTL,
-		client:          c.client,
-	}
-	// xdebug.PrintKVWithPrefix("worker", "add job", job.Name())
-	c.logger.Info("add job", xlog.String("name", job.Name()))
-	return c.Cron.Schedule(schedule, innnerJob)
+	_ = "STUB: not implemented"
+	return *new(EntryID)
 }
+
+// xdebug.PrintKVWithPrefix("worker", "add job", job.Name())
 
 // GetEntryByName ...
 func (c *Cron) GetEntryByName(name string) cron.Entry {
+	_ = "STUB: not implemented"
 	// todo(gorexlv): data race
-	return c.Entry(c.entries[name])
+	return *new(cron.Entry)
 }
 
 // AddJob ...
 func (c *Cron) AddJob(spec string, cmd NamedJob) (EntryID, error) {
-	schedule, err := c.parser.Parse(spec)
-	if err != nil {
-		return 0, err
-	}
-	return c.Schedule(schedule, cmd), nil
+	_ = "STUB: not implemented"
+	return *new(EntryID), nil
 }
 
 // AddFunc ...
 func (c *Cron) AddFunc(spec string, cmd func() error) (EntryID, error) {
-	return c.AddJob(spec, FuncJob(cmd))
+	_ = "STUB: not implemented"
+	return *new(EntryID), nil
 }
 
 // Run ...
 func (c *Cron) Run() error {
+	_ = "STUB: not implemented"
 	// xdebug.PrintKVWithPrefix("worker", "run worker", fmt.Sprintf("%d job scheduled", len(c.Cron.Entries())))
-	c.logger.Info("run worker", xlog.Int("number of scheduled jobs", len(c.Cron.Entries())))
-	c.Cron.Run()
 	return nil
 }
 
 // Stop ...
-func (c *Cron) Stop() error {
-	_ = c.Cron.Stop()
-	return nil
-}
+func (c *Cron) Stop() error { _ = "STUB: not implemented"; return nil }
 
 type immediatelyScheduler struct {
 	Schedule
@@ -154,9 +123,6 @@ type immediatelyScheduler struct {
 
 // Next ...
 func (is *immediatelyScheduler) Next(curr time.Time) (next time.Time) {
-	if atomic.CompareAndSwapUint32(&is.initOnce, 0, 1) {
-		return curr
-	}
-
-	return is.Schedule.Next(curr)
+	_ = "STUB: not implemented"
+	return *new(time.Time)
 }

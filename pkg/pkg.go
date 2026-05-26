@@ -15,15 +15,12 @@
 package pkg
 
 import (
-	"fmt"
 	"os"
 	"path/filepath"
 	"runtime"
-	"strings"
 	"time"
 
 	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/fatih/color"
 )
 
 const jupiterVersion = "v0.11.13"
@@ -74,38 +71,40 @@ func init() {
 
 // Name gets application name.
 func Name() string {
-	return appName
+	_ = "STUB: not implemented"
+
+	// SetName set app anme
+	return ""
 }
 
-// SetName set app anme
 func SetName(s string) {
-	appName = s
+	_ = "STUB: not implemented"
+
+	// AppID get appID
+	return
 }
 
-// AppID get appID
 func AppID() string {
-	return appID
+	_ = "STUB: not implemented"
+
+	// SetAppID set appID
+	return ""
 }
 
-// SetAppID set appID
 func SetAppID(s string) {
-	appID = s
+	_ = "STUB: not implemented"
+
+	// AppVersion get buildAppVersion
+	return
 }
 
-// AppVersion get buildAppVersion
-func AppVersion() string {
-	return buildAppVersion
-}
+func AppVersion() string { _ = "STUB: not implemented"; return "" }
 
 // SetAppVersion set appVersion
-func SetAppVersion(s string) {
-	buildAppVersion = s
-}
+func SetAppVersion(s string) { _ = "STUB: not implemented"; return }
 
 // JupiterVersion get jupiterVersion
-func JupiterVersion() string {
-	return jupiterVersion
-}
+func JupiterVersion() string { _ = "STUB: not implemented"; return "" }
 
 // todo: jupiterVersion is const not be set
 // func SetJupiterVersion(s string) {
@@ -114,62 +113,52 @@ func JupiterVersion() string {
 
 // BuildTime get buildTime
 func BuildTime() string {
-	return buildTime
+	_ = "STUB: not implemented"
+
+	// BuildUser get buildUser
+	return ""
 }
 
-// BuildUser get buildUser
 func BuildUser() string {
-	return buildUser
+	_ = "STUB: not implemented"
+
+	// BuildHost get buildHost
+	return ""
 }
 
-// BuildHost get buildHost
 func BuildHost() string {
-	return buildHost
+	_ = "STUB: not implemented"
+
+	// SetBuildTime set buildTime
+	return ""
 }
 
-// SetBuildTime set buildTime
-func SetBuildTime(param string) {
-	buildTime = strings.Replace(param, "--", " ", 1)
-}
+func SetBuildTime(param string) { _ = "STUB: not implemented"; return }
 
 // HostName get host name
 func HostName() string {
-	return hostName
+	_ = "STUB: not implemented"
+
+	// StartTime get start time
+	return ""
 }
 
-// StartTime get start time
 func StartTime() string {
-	return startTime
+	_ = "STUB: not implemented"
+
+	// GoVersion get go version
+	return ""
 }
 
-// GoVersion get go version
-func GoVersion() string {
-	return goVersion
-}
+func GoVersion() string { _ = "STUB: not implemented"; return "" }
 
 func LogDir() string {
+	_ = "STUB: not implemented"
 	// LogDir gets application log directory.
-	logDir := AppLogDir()
-	if logDir == "" {
-		if appPodIP != "" && appPodName != "" {
-			// k8s 环境
-			return fmt.Sprintf("/home/www/logs/applogs/%s/%s/", Name(), appPodName)
-		}
-		return fmt.Sprintf("/home/www/logs/applogs/%s/%s/", Name(), appInstance)
-	}
-	return fmt.Sprintf("%s/%s/%s/", logDir, Name(), appInstance)
+	return ""
 }
 
+// k8s 环境
+
 // PrintVersion print formated version info
-func PrintVersion() {
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("name"), color.BlueString(appName))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("appID"), color.BlueString(appID))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("region"), color.BlueString(AppRegion()))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("zone"), color.BlueString(AppZone()))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("appVersion"), color.BlueString(buildAppVersion))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("jupiterVersion"), color.BlueString(jupiterVersion))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("buildUser"), color.BlueString(buildUser))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("buildHost"), color.BlueString(buildHost))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("buildTime"), color.BlueString(BuildTime()))
-	fmt.Printf("%-8s]> %-30s => %s\n", "jupiter", color.RedString("buildStatus"), color.BlueString(buildStatus))
-}
+func PrintVersion() { _ = "STUB: not implemented"; return }

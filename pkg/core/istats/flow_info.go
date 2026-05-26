@@ -1,10 +1,5 @@
 package istats
 
-import (
-	"sync/atomic"
-	"time"
-)
-
 // flowInfo 请求流量信息
 type FlowInfoBase struct {
 	Ctime               int64  `json:"ctime"`               // 创建时间
@@ -18,26 +13,12 @@ type FlowInfoBase struct {
 }
 
 // UpdateFlow 流量状态更新
-func (f *FlowInfoBase) UpdateFlow() {
-	now := time.Now().Unix()
-	if atomic.CompareAndSwapInt64(&f.FirstFlowTime, 0, now) {
-		f.HasFlow = true
-	}
-	atomic.StoreInt64(&f.LastFlowTime, now)
-}
+func (f *FlowInfoBase) UpdateFlow() { _ = "STUB: not implemented"; return }
 
 // UpdateFlow 压测流量状态更新
-func (f *FlowInfoBase) UpdateShadowFlow() {
-	now := time.Now().Unix()
-	if atomic.CompareAndSwapInt64(&f.FirstShadowFlowTime, 0, now) {
-		f.HasShadowFlow = true
-	}
-	atomic.StoreInt64(&f.LastShadowFlowTime, now)
-}
+func (f *FlowInfoBase) UpdateShadowFlow() { _ = "STUB: not implemented"; return }
 
 func NewFlowInfoBase(shadowSwitch string) FlowInfoBase {
-	return FlowInfoBase{
-		Ctime:        time.Now().Unix(),
-		ShadowSwitch: shadowSwitch,
-	}
+	_ = "STUB: not implemented"
+	return *new(FlowInfoBase)
 }

@@ -17,35 +17,14 @@ package gorm
 import (
 	"time"
 
-	cfg "github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/singleton"
-	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/spf13/cast"
 	"gorm.io/gorm"
 )
 
 // StdConfig 标准配置，规范配置文件头
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("mysql." + name))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // RawConfig 传入mapstructure格式的配置
-func RawConfig(key string) *Config {
-	config := DefaultConfig()
-	config.Name = key
-
-	if err := cfg.UnmarshalKey(key, &config, cfg.TagName("toml")); err != nil {
-		xlog.Jupiter().Panic("unmarshal config", xlog.FieldErr(err), xlog.FieldName(key))
-	}
-
-	if xdebug.IsDevelopmentMode() {
-		xdebug.PrettyJsonPrint(key, config)
-	}
-
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // Config options
 type Config struct {
@@ -82,40 +61,13 @@ type Config struct {
 }
 
 // DefaultConfig 返回默认配置
-func DefaultConfig() *Config {
-	return &Config{
-		DSN:             "",
-		Debug:           false,
-		MaxIdleConns:    10,
-		MaxOpenConns:    100,
-		ConnMaxLifetime: cast.ToDuration("300s"),
-		OnDialError:     "panic",
-		SlowThreshold:   cast.ToDuration("500ms"),
-		DialTimeout:     cast.ToDuration("3s"),
-		AutoShadowTable: false,
-		raw:             nil,
-		Retry:           2,
-		RetryWaitTime:   cast.ToDuration("200ms"),
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
 
 func (config *Config) WithGormConfig(gormConfig gorm.Config) *Config {
-	config.gormConfig = gormConfig
-
-	return config
+	_ = "STUB: not implemented"
+	return nil
 }
 
-func (config *Config) MustBuild() *gorm.DB {
-	return dial(config.Name, config)
-}
+func (config *Config) MustBuild() *gorm.DB { _ = "STUB: not implemented"; return nil }
 
-func (config *Config) MustSingleton() *gorm.DB {
-	if val, ok := singleton.Load(constant.ModuleStoreGorm, config.Name); ok && val != nil {
-		return val.(*gorm.DB)
-	}
-
-	db := dial(config.Name, config)
-
-	singleton.Store(constant.ModuleStoreGorm, config.Name, db)
-	return db
-}
+func (config *Config) MustSingleton() *gorm.DB { _ = "STUB: not implemented"; return nil }

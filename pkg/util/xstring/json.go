@@ -16,7 +16,6 @@ package xstring
 
 import (
 	"reflect"
-	"strings"
 
 	jsoniter "github.com/json-iterator/go"
 
@@ -59,28 +58,16 @@ func init() {
 }
 
 // Json ...
-func Json(obj interface{}) string {
-	aa, _ := _jsonAPI.Marshal(obj)
-	return string(aa)
-}
+func Json(obj interface{}) string { _ = "STUB: not implemented"; return "" }
 
 // JsonBytes ...
-func JsonBytes(obj interface{}) []byte {
-	aa, _ := _jsonAPI.Marshal(obj)
-	return aa
-}
+func JsonBytes(obj interface{}) []byte { _ = "STUB: not implemented"; return nil }
 
 // PrettyJson ...
-func PrettyJson(obj interface{}) string {
-	aa, _ := _jsonPrettyAPI.MarshalIndent(obj, "", "    ")
-	return string(aa)
-}
+func PrettyJson(obj interface{}) string { _ = "STUB: not implemented"; return "" }
 
 // PrettyJSONBytes ...
-func PrettyJSONBytes(obj interface{}) []byte {
-	aa, _ := _jsonPrettyAPI.MarshalIndent(obj, "", "    ")
-	return aa
-}
+func PrettyJSONBytes(obj interface{}) []byte { _ = "STUB: not implemented"; return nil }
 
 type emitDefaultExtension struct {
 	jsoniter.DummyExtension
@@ -88,25 +75,14 @@ type emitDefaultExtension struct {
 
 // UpdateStructDescriptor ...
 func (ed emitDefaultExtension) UpdateStructDescriptor(structDescriptor *jsoniter.StructDescriptor) {
-	for _, field := range structDescriptor.Fields {
-		var hasOmitEmpty bool
-		tagParts := strings.Split(field.Field.Tag().Get("json"), ",")
-		for _, tagPart := range tagParts[1:] {
-			if tagPart == "omitempty" {
-				hasOmitEmpty = true
-				break
-			}
-		}
-		if hasOmitEmpty {
-			oldField := field.Field
-			field.Field = &myfield{oldField}
-		}
-	}
+	_ = "STUB: not implemented"
+	return
 }
 
 type myfield struct{ reflect2.StructField }
 
 // Tag 不得不用这么骚的操作
 func (mf *myfield) Tag() reflect.StructTag {
-	return reflect.StructTag(strings.Replace(string(mf.StructField.Tag()), ",omitempty", "", -1))
+	_ = "STUB: not implemented"
+	return *new(reflect.StructTag)
 }

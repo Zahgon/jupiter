@@ -15,8 +15,6 @@
 package registry
 
 import (
-	"log"
-
 	"github.com/douyu/jupiter/pkg/conf"
 	"github.com/douyu/jupiter/pkg/core/constant"
 	"github.com/douyu/jupiter/pkg/xlog"
@@ -70,9 +68,4 @@ type Builder func(string) Registry
 
 type BuildFunc func(string) (Registry, error)
 
-func RegisterBuilder(kind string, build Builder) {
-	if _, ok := registryBuilder[kind]; ok {
-		log.Panicf("duplicate register registry builder: %s", kind)
-	}
-	registryBuilder[kind] = build
-}
+func RegisterBuilder(kind string, build Builder) { _ = "STUB: not implemented"; return }

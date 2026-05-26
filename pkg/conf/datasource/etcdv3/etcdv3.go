@@ -16,14 +16,9 @@ package etcdv3
 
 import (
 	"context"
-	"encoding/json"
-	"time"
 
 	"github.com/douyu/jupiter/pkg/client/etcdv3"
 	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/util/xgo"
-	"github.com/pkg/errors"
-	"go.etcd.io/etcd/api/v3/mvccpb"
 	clientv3 "go.etcd.io/etcd/client/v3"
 )
 
@@ -44,17 +39,8 @@ type etcdv3DataSource struct {
 // NewDataSource new a etcdv3DataSource instance.
 // client is the etcdv3 client, it must be useful and should be release by User.
 func NewDataSource(client *etcdv3.Client, key string, watch bool) conf.DataSource {
-	ds := &etcdv3DataSource{
-		client:      client,
-		propertyKey: key,
-	}
-
-	if watch {
-		ds.changed = make(chan struct{}, 1)
-		xgo.Go(ds.watch)
-	}
-
-	return ds
+	_ = "STUB: not implemented"
+	return *new(conf.DataSource)
 }
 
 type config struct {
@@ -68,76 +54,14 @@ type config struct {
 }
 
 // ReadConfig ...
-func (s *etcdv3DataSource) ReadConfig() ([]byte, error) {
-	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
-	defer cancel()
-	resp, err := s.client.Get(ctx, s.propertyKey)
-	if err != nil {
-		return nil, err
-	}
-	if resp.Count == 0 {
-		return nil, errors.New("empty response")
-	}
-	s.lastUpdatedRevision = resp.Header.GetRevision()
-
-	var v config
-	err = json.Unmarshal(resp.Kvs[0].Value, &v)
-	if err != nil {
-		return nil, err
-	}
-
-	return []byte(v.Content), nil
-}
+func (s *etcdv3DataSource) ReadConfig() ([]byte, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // IsConfigChanged ...
-func (s *etcdv3DataSource) IsConfigChanged() <-chan struct{} {
-	return s.changed
-}
+func (s *etcdv3DataSource) IsConfigChanged() <-chan struct{} { _ = "STUB: not implemented"; return nil }
 
-func (s *etcdv3DataSource) handle(resp *clientv3.WatchResponse) {
-	if resp.CompactRevision > s.lastUpdatedRevision {
-		s.lastUpdatedRevision = resp.CompactRevision
-	}
-	if resp.Header.GetRevision() > s.lastUpdatedRevision {
-		s.lastUpdatedRevision = resp.Header.GetRevision()
-	}
+func (s *etcdv3DataSource) handle(resp *clientv3.WatchResponse) { _ = "STUB: not implemented"; return }
 
-	if err := resp.Err(); err != nil {
-		return
-	}
-
-	for _, ev := range resp.Events {
-		if ev.Type == mvccpb.PUT || ev.Type == mvccpb.DELETE {
-			select {
-			case s.changed <- struct{}{}:
-			default:
-			}
-		}
-	}
-}
-
-func (s *etcdv3DataSource) watch() {
-	ctx, cancel := context.WithCancel(context.Background())
-	s.cancel = cancel
-	rch := s.client.Watch(ctx, s.propertyKey, clientv3.WithCreatedNotify(), clientv3.WithRev(s.lastUpdatedRevision))
-	for {
-		for resp := range rch {
-			s.handle(&resp)
-		}
-		time.Sleep(time.Second)
-
-		ctx, cancel = context.WithCancel(context.Background())
-		if s.lastUpdatedRevision > 0 {
-			rch = s.client.Watch(ctx, s.propertyKey, clientv3.WithCreatedNotify(), clientv3.WithRev(s.lastUpdatedRevision))
-		} else {
-			rch = s.client.Watch(ctx, s.propertyKey, clientv3.WithCreatedNotify())
-		}
-		s.cancel = cancel
-	}
-}
+func (s *etcdv3DataSource) watch() { _ = "STUB: not implemented"; return }
 
 // Close ...
-func (s *etcdv3DataSource) Close() error {
-	s.cancel()
-	return nil
-}
+func (s *etcdv3DataSource) Close() error { _ = "STUB: not implemented"; return nil }

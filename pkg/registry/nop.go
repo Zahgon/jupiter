@@ -18,7 +18,6 @@ import (
 	"context"
 
 	"github.com/douyu/jupiter/pkg/server"
-	"github.com/douyu/jupiter/pkg/xlog"
 )
 
 // Nop registry, used for local development/debugging
@@ -26,28 +25,38 @@ type Local struct{}
 
 // ListServices ...
 func (n Local) ListServices(ctx context.Context, s string) ([]*server.ServiceInfo, error) {
-	panic("implement me")
+	_ = "STUB: not implemented"
+	return nil,
+
+		// WatchServices ...
+		nil
 }
 
-// WatchServices ...
 func (n Local) WatchServices(ctx context.Context, s string) (chan Endpoints, error) {
-	panic("implement me")
+	_ = "STUB: not implemented"
+	return nil,
+
+		// RegisterService ...
+		nil
 }
 
-// RegisterService ...
 func (n Local) RegisterService(ctx context.Context, si *server.ServiceInfo) error {
-	xlog.Jupiter().Info("register service locally", xlog.FieldMod("registry"), xlog.FieldName(si.Name), xlog.FieldAddr(si.Label()))
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // UnregisterService ...
 func (n Local) UnregisterService(ctx context.Context, si *server.ServiceInfo) error {
-	xlog.Jupiter().Info("unregister service locally", xlog.FieldMod("registry"), xlog.FieldName(si.Name), xlog.FieldAddr(si.Label()))
+	_ = "STUB: not implemented"
 	return nil
 }
 
 // Close ...
-func (n Local) Close() error { return nil }
+func (n Local) Close() error {
+	_ = "STUB: not implemented"
 
-// Close ...
-func (n Local) Kind() string { return "local" }
+	// Close ...
+	return nil
+}
+
+func (n Local) Kind() string { _ = "STUB: not implemented"; return "" }

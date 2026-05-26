@@ -40,46 +40,19 @@ type Unbounded struct {
 }
 
 // NewUnbounded returns a new instance of Unbounded.
-func NewUnbounded() *Unbounded {
-	return &Unbounded{c: make(chan interface{}, 1)}
-}
+func NewUnbounded() *Unbounded { _ = "STUB: not implemented"; return nil }
 
 // Put adds t to the unbounded buffer.
-func (b *Unbounded) Put(t interface{}) {
-	b.mu.Lock()
-	if len(b.backlog) == 0 {
-		select {
-		case b.c <- t:
-			b.mu.Unlock()
-			return
-		default:
-		}
-	}
-	b.backlog = append(b.backlog, t)
-	b.mu.Unlock()
-}
+func (b *Unbounded) Put(t interface{}) { _ = "STUB: not implemented"; return }
 
 // Load sends the earliest buffered data, if any, onto the read channel
 // returned by Get(). Users are expected to call this every time they read a
 // value from the read channel.
-func (b *Unbounded) Load() {
-	b.mu.Lock()
-	if len(b.backlog) > 0 {
-		select {
-		case b.c <- b.backlog[0]:
-			b.backlog[0] = nil
-			b.backlog = b.backlog[1:]
-		default:
-		}
-	}
-	b.mu.Unlock()
-}
+func (b *Unbounded) Load() { _ = "STUB: not implemented"; return }
 
 // Get returns a read channel on which values added to the buffer, via Put(),
 // are sent on.
 //
 // Upon reading a value from this channel, users are expected to call Load() to
 // send the next buffered value onto the channel if there is any.
-func (b *Unbounded) Get() <-chan interface{} {
-	return b.c
-}
+func (b *Unbounded) Get() <-chan interface{} { _ = "STUB: not implemented"; return nil }

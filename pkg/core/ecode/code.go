@@ -17,11 +17,7 @@ package ecode
 import (
 	"sync"
 
-	"github.com/douyu/jupiter/pkg/xlog"
-	spb "google.golang.org/genproto/googleapis/rpc/status"
 	"google.golang.org/grpc/codes"
-	"google.golang.org/grpc/status"
-	"google.golang.org/protobuf/types/known/anypb"
 )
 
 // EcodeNum 低于10000均为系统错误码，业务错误码请使用10000以上
@@ -36,39 +32,12 @@ var (
 )
 
 // Add ...
-func Add(code int, message string) *spbStatus {
-	if code > maxCustomizeCode {
-		xlog.Jupiter().Panic("customize code must less than 9999", xlog.Any("code", code))
-	}
+func Add(code int, message string) *spbStatus { _ = "STUB: not implemented"; return nil }
 
-	return add(aid*10000+code, message)
-}
-
-func add(code int, message string) *spbStatus {
-	status := &spbStatus{
-		&spb.Status{
-			Code:    int32(code),
-			Message: message,
-			Details: make([]*anypb.Any, 0),
-		},
-	}
-	_codes.Store(code, status)
-	return status
-}
+func add(code int, message string) *spbStatus { _ = "STUB: not implemented"; return nil }
 
 // ExtractCodes cause from error to ecode.
-func ExtractCodes(e error) *spbStatus {
-	if e == nil {
-		return OK
-	}
-	// todo 不想做code类型转换，所以全部用grpc标准码处理
-	// 如果存在标准的grpc的错误，直接返回自定义的ecode编码
-	gst, _ := status.FromError(e)
-	return &spbStatus{
-		&spb.Status{
-			Code:    int32(gst.Code()),
-			Message: gst.Message(),
-			Details: make([]*anypb.Any, 0),
-		},
-	}
-}
+func ExtractCodes(e error) *spbStatus { _ = "STUB: not implemented"; return nil }
+
+// todo 不想做code类型转换，所以全部用grpc标准码处理
+// 如果存在标准的grpc的错误，直接返回自定义的ecode编码

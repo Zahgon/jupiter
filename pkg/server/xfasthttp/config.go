@@ -15,15 +15,7 @@
 package xfasthttp
 
 import (
-	"fmt"
-
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/ecode"
-	"github.com/douyu/jupiter/pkg/flag"
 	"github.com/douyu/jupiter/pkg/xlog"
-	"github.com/pkg/errors"
-	"go.uber.org/zap"
 )
 
 // ModName named a mod
@@ -54,77 +46,34 @@ type Config struct {
 }
 
 // DefaultConfig ...
-func DefaultConfig() *Config {
-	return &Config{
-		Host:                      flag.String("host"),
-		Port:                      9091,
-		Debug:                     false,
-		Deployment:                constant.DefaultDeployment,
-		SlowQueryThresholdInMilli: 500,  // 500ms
-		ReadBufferSize:            1024, // 1KB
-		WriteBufferSize:           1024, // 1KB
-		ReduceMemoryUsage:         true,
-		logger:                    xlog.Jupiter().With(xlog.FieldMod(ModName)),
-		DisablePrintStack:         false,
-		EnableTLS:                 false,
-		CertFile:                  "cert.pem",
-		PrivateFile:               "private.pem",
-		Concurrency:               1000 * 1000,
-	}
-}
+func DefaultConfig() *Config { _ = "STUB: not implemented"; return nil }
+
+// 500ms
+// 1KB
+// 1KB
 
 // StdConfig Jupiter Standard HTTP Server config
-func StdConfig(name string) *Config {
-	return RawConfig(constant.ConfigKey("server." + name))
-}
+func StdConfig(name string) *Config { _ = "STUB: not implemented"; return nil }
 
 // RawConfig ...
-func RawConfig(key string) *Config {
-	var config = DefaultConfig()
-	if err := conf.UnmarshalKey(key, &config); err != nil &&
-		errors.Cause(err) != conf.ErrInvalidKey {
-		config.logger.Panic("http server parse config panic", xlog.FieldErrKind(ecode.ErrKindUnmarshalConfigErr), xlog.FieldErr(err), xlog.FieldKey(key), xlog.FieldValueAny(config))
-	}
-	return config
-}
+func RawConfig(key string) *Config { _ = "STUB: not implemented"; return nil }
 
 // WithLogger ...
 func (config *Config) WithLogger(logger *xlog.Logger) *Config {
-	config.logger = logger
-	return config
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // WithHost ...
-func (config *Config) WithHost(host string) *Config {
-	config.Host = host
-	return config
-}
+func (config *Config) WithHost(host string) *Config { _ = "STUB: not implemented"; return nil }
 
 // WithPort ...
-func (config *Config) WithPort(port int) *Config {
-	config.Port = port
-	return config
-}
+func (config *Config) WithPort(port int) *Config { _ = "STUB: not implemented"; return nil }
 
-func (config *Config) MustBuild() *Server {
-	server, err := config.Build()
-	if err != nil {
-		xlog.Jupiter().Panic("build echo server failed", zap.Error(err))
-	}
-	return server
-}
+func (config *Config) MustBuild() *Server { _ = "STUB: not implemented"; return nil }
 
 // Build create server instance, then initialize it with necessary interceptor
-func (config *Config) Build() (*Server, error) {
-	server, err := newServer(config)
-	if err != nil {
-		return nil, err
-	}
-
-	return server, nil
-}
+func (config *Config) Build() (*Server, error) { _ = "STUB: not implemented"; return nil, nil }
 
 // Address ...
-func (config *Config) Address() string {
-	return fmt.Sprintf("%s:%d", config.Host, config.Port)
-}
+func (config *Config) Address() string { _ = "STUB: not implemented"; return "" }

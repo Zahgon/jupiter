@@ -8,9 +8,8 @@ package helloworldv1
 
 import (
 	context "context"
+
 	grpc "google.golang.org/grpc"
-	codes "google.golang.org/grpc/codes"
-	status "google.golang.org/grpc/status"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -33,25 +32,18 @@ type greeterServiceClient struct {
 }
 
 func NewGreeterServiceClient(cc grpc.ClientConnInterface) GreeterServiceClient {
-	return &greeterServiceClient{cc}
+	_ = "STUB: not implemented"
+	return *new(GreeterServiceClient)
 }
 
 func (c *greeterServiceClient) SayHello(ctx context.Context, in *SayHelloRequest, opts ...grpc.CallOption) (*SayHelloResponse, error) {
-	out := new(SayHelloResponse)
-	err := c.cc.Invoke(ctx, "/helloworld.v1.GreeterService/SayHello", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func (c *greeterServiceClient) SayHi(ctx context.Context, in *SayHiRequest, opts ...grpc.CallOption) (*SayHiResponse, error) {
-	out := new(SayHiResponse)
-	err := c.cc.Invoke(ctx, "/helloworld.v1.GreeterService/SayHi", in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // GreeterServiceServer is the server API for GreeterService service.
@@ -69,10 +61,13 @@ type UnimplementedGreeterServiceServer struct {
 }
 
 func (UnimplementedGreeterServiceServer) SayHello(context.Context, *SayHelloRequest) (*SayHelloResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SayHello not implemented")
+	_ = "STUB: not implemented"
+	return nil, nil
 }
+
 func (UnimplementedGreeterServiceServer) SayHi(context.Context, *SayHiRequest) (*SayHiResponse, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method SayHi not implemented")
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // UnsafeGreeterServiceServer may be embedded to opt out of forward compatibility for this service.
@@ -83,43 +78,18 @@ type UnsafeGreeterServiceServer interface {
 }
 
 func RegisterGreeterServiceServer(s grpc.ServiceRegistrar, srv GreeterServiceServer) {
-	s.RegisterService(&GreeterService_ServiceDesc, srv)
+	_ = "STUB: not implemented"
+	return
 }
 
 func _GreeterService_SayHello_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SayHelloRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GreeterServiceServer).SayHello(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/helloworld.v1.GreeterService/SayHello",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GreeterServiceServer).SayHello(ctx, req.(*SayHelloRequest))
-	}
-	return interceptor(ctx, in, info, handler)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 func _GreeterService_SayHi_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SayHiRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(GreeterServiceServer).SayHi(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: "/helloworld.v1.GreeterService/SayHi",
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(GreeterServiceServer).SayHi(ctx, req.(*SayHiRequest))
-	}
-	return interceptor(ctx, in, info, handler)
+	_ = "STUB: not implemented"
+	return nil, nil
 }
 
 // GreeterService_ServiceDesc is the grpc.ServiceDesc for GreeterService service.

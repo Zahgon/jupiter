@@ -15,50 +15,24 @@
 package xcron
 
 import (
-	"fmt"
-	"runtime"
 	"time"
 
 	"github.com/douyu/jupiter/pkg/client/etcdv3"
-	"github.com/douyu/jupiter/pkg/conf"
-	"github.com/douyu/jupiter/pkg/core/constant"
-	"github.com/douyu/jupiter/pkg/core/ecode"
-	"github.com/douyu/jupiter/pkg/core/metric"
 	"github.com/douyu/jupiter/pkg/xlog"
 	"github.com/robfig/cron/v3"
-	"go.etcd.io/etcd/client/v3/concurrency"
 	"go.uber.org/zap"
 )
 
 // StdConfig ...
-func StdConfig(name string) Config {
-	return RawConfig(constant.ConfigKey("cron." + name))
-}
+func StdConfig(name string) Config { _ = "STUB: not implemented"; return *new(Config) }
 
 // RawConfig ...
-func RawConfig(key string) Config {
-	var config = DefaultConfig()
-	if err := conf.UnmarshalKey(key, &config); err != nil {
-		xlog.Jupiter().Panic("unmarshal", xlog.String("key", key))
-	}
-
-	if config.DistributedTask {
-		config.Config = etcdv3.RawConfig(key)
-	}
-
-	return config
-}
+func RawConfig(key string) Config { _ = "STUB: not implemented"; return *new(Config) }
 
 // DefaultConfig ...
-func DefaultConfig() Config {
-	return Config{
-		logger:          xlog.Jupiter(),
-		wrappers:        []JobWrapper{},
-		WithSeconds:     false,
-		ImmediatelyRun:  false,
-		ConcurrentDelay: -1, // skip
-	}
-}
+func DefaultConfig() Config { _ = "STUB: not implemented"; return *new(Config) }
+
+// skip
 
 // Config ...
 type Config struct {
@@ -80,61 +54,36 @@ type Config struct {
 
 // WithChain ...
 func (config *Config) WithChain(wrappers ...JobWrapper) Config {
-	if config.wrappers == nil {
-		config.wrappers = []JobWrapper{}
-	}
-	config.wrappers = append(config.wrappers, wrappers...)
-	return *config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 // WithLogger ...
 func (config *Config) WithLogger(logger *xlog.Logger) Config {
-	config.logger = logger
-	return *config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 // WithParser ...
 func (config *Config) WithParser(parser Parser) Config {
-	config.parser = parser
-	return *config
+	_ = "STUB: not implemented"
+	return *new(Config)
 }
 
 // Build ...
-func (config Config) Build() *Cron {
-	if config.WithSeconds {
-		config.parser = cron.NewParser(cron.Second | cron.Minute | cron.Hour | cron.Dom | cron.Month | cron.Dow | cron.Descriptor)
-	} else {
-		// default parser
-		config.parser = cron.NewParser(cron.Minute | cron.Hour | cron.Dom | cron.Month | cron.Dow | cron.Descriptor)
-	}
+func (config Config) Build() *Cron { _ = "STUB: not implemented"; return nil }
 
-	if config.ConcurrentDelay > 0 { // 延迟
-		config.wrappers = append(config.wrappers, delayIfStillRunning(config.logger))
-	} else if config.ConcurrentDelay < 0 { // 跳过
-		config.wrappers = append(config.wrappers, skipIfStillRunning(config.logger))
-	}
-	// 默认不延迟也不跳过
+// default parser
 
-	if config.DistributedTask {
-		// 创建 Etcd Lock
-		newETCDXcron(&config)
-	} else {
-		config.Config = &etcdv3.Config{}
-	}
+// 延迟
 
-	return newCron(&config)
-}
+// 跳过
 
-func newETCDXcron(config *Config) {
-	if config.logger == nil {
-		config.logger = xlog.Jupiter()
-	}
-	config.logger = config.logger.With(xlog.FieldMod(ecode.ModXcronETCD), xlog.FieldAddrAny(config.Config.Endpoints))
-	config.client = config.Config.MustBuild()
-	if config.TTL == 0 {
-		config.TTL = DefaultTTL
-	}
-}
+// 默认不延迟也不跳过
+
+// 创建 Etcd Lock
+
+func newETCDXcron(config *Config) { _ = "STUB: not implemented"; return }
 
 type wrappedLogger struct {
 	*zap.SugaredLogger
@@ -142,12 +91,14 @@ type wrappedLogger struct {
 
 // Info logs routine messages about cron's operation.
 func (wl *wrappedLogger) Info(msg string, keysAndValues ...interface{}) {
-	wl.SugaredLogger.Infow("cron "+msg, keysAndValues...)
+	_ = "STUB: not implemented"
+	return
 }
 
 // Error logs an error condition.
 func (wl *wrappedLogger) Error(err error, msg string, keysAndValues ...interface{}) {
-	wl.SugaredLogger.Errorw("cron "+msg, keysAndValues...)
+	_ = "STUB: not implemented"
+	return
 }
 
 type wrappedJob struct {
@@ -168,53 +119,10 @@ const (
 )
 
 // Run ...
-func (wj wrappedJob) Run() {
-	if wj.distributedTask {
-		mutex, err := wj.client.NewMutex(WorkerLockDir+wj.Name(), concurrency.WithTTL(wj.leaseTTL))
-		if err != nil {
-			wj.logger.Error("mutex", xlog.String("err", err.Error()))
-			return
-		}
-		if wj.waitLockTime == 0 {
-			err = mutex.TryLock(DefaultWaitLockTime * time.Millisecond)
-		} else { // 阻塞等待直到waitLockTime timeout
-			err = mutex.Lock(wj.waitLockTime)
-		}
-		if err != nil {
-			wj.logger.Info("mutex lock", xlog.String("err", err.Error()))
-			return
-		}
-		//nolint: errcheck
-		defer mutex.Unlock()
-	}
-	_ = wj.run()
-}
+func (wj wrappedJob) Run() { _ = "STUB: not implemented"; return }
 
-func (wj wrappedJob) run() (err error) {
-	metric.JobHandleCounter.Inc("cron", wj.Name(), "begin")
-	var fields = []xlog.Field{zap.String("name", wj.Name())}
-	var beg = time.Now()
-	defer func() {
-		if rec := recover(); rec != nil {
-			switch rec := rec.(type) {
-			case error:
-				err = rec
-			default:
-				err = fmt.Errorf("%v", rec)
-			}
+// 阻塞等待直到waitLockTime timeout
 
-			stack := make([]byte, 4096)
-			length := runtime.Stack(stack, true)
-			fields = append(fields, zap.ByteString("stack", stack[:length]))
-		}
-		if err != nil {
-			fields = append(fields, xlog.String("err", err.Error()), xlog.Duration("cost", time.Since(beg)))
-			wj.logger.Error("run", fields...)
-		} else {
-			wj.logger.Info("run", fields...)
-		}
-		metric.JobHandleHistogram.Observe(time.Since(beg).Seconds(), "cron", wj.Name())
-	}()
+//nolint: errcheck
 
-	return wj.NamedJob.Run()
-}
+func (wj wrappedJob) run() (err error) { _ = "STUB: not implemented"; return nil }

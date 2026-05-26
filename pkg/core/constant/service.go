@@ -23,9 +23,4 @@ func init() {
 	serviceKinds[ServiceConsumer] = "consumers"
 }
 
-func (sk ServiceKind) String() string {
-	if s, ok := serviceKinds[sk]; ok {
-		return s
-	}
-	return "unknown"
-}
+func (sk ServiceKind) String() string { _ = "STUB: not implemented"; return "" }

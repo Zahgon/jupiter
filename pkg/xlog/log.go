@@ -15,12 +15,8 @@
 package xlog
 
 import (
-	"os"
 	"time"
 
-	"github.com/douyu/jupiter/pkg/core/hooks"
-	"github.com/douyu/jupiter/pkg/util/xdebug"
-	"github.com/fatih/color"
 	"go.uber.org/zap"
 	"go.uber.org/zap/zapcore"
 )
@@ -87,100 +83,20 @@ func init() {
 	}.Build())
 }
 
-func newLogger(config *Config) *zap.Logger {
-	zapOptions := make([]zap.Option, 0)
-	zapOptions = append(zapOptions, zap.AddStacktrace(zap.DPanicLevel))
-	if config.AddCaller {
-		zapOptions = append(zapOptions, zap.AddCaller(), zap.AddCallerSkip(config.CallerSkip))
-	}
-	if len(config.Fields) > 0 {
-		zapOptions = append(zapOptions, zap.Fields(config.Fields...))
-	}
+func newLogger(config *Config) *zap.Logger { _ = "STUB: not implemented"; return nil }
 
-	zapOptions = append(zapOptions, zap.Hooks(hook))
-
-	var ws zapcore.WriteSyncer
-	if config.Debug || xdebug.IsDevelopmentMode() {
-		ws = os.Stdout
-	} else {
-		ws = zapcore.AddSync(newRotate(config))
-	}
-
-	if config.Async {
-		ws = &zapcore.BufferedWriteSyncer{
-			WS:            zapcore.AddSync(ws),
-			FlushInterval: defaultFlushInterval,
-			Size:          defaultBufferSize,
-		}
-		hooks.Register(hooks.Stage_AfterStop, func() { _ = ws.Sync() })
-	}
-
-	lv := zap.NewAtomicLevelAt(zapcore.InfoLevel)
-	if err := lv.UnmarshalText([]byte(config.Level)); err != nil {
-		panic(err)
-	}
-
-	// encoderConfig := defaultZapConfig()
-	// if config.Debug {
-	// 	encoderConfig = defaultDebugConfig()
-	// }
-	encoderConfig := *config.EncoderConfig
-	core := config.Core
-	if core == nil {
-		core = zapcore.NewCore(
-			func() zapcore.Encoder {
-				if config.Debug || xdebug.IsDevelopmentMode() {
-					return zapcore.NewConsoleEncoder(encoderConfig)
-				}
-				return zapcore.NewJSONEncoder(encoderConfig)
-			}(),
-			ws,
-			lv,
-		)
-	}
-
-	zapLogger := zap.New(
-		core,
-		zapOptions...,
-	)
-
-	return zapLogger.Named(config.Name)
-}
+// encoderConfig := defaultZapConfig()
+// if config.Debug {
+// 	encoderConfig = defaultDebugConfig()
+// }
 
 // DefaultZapConfig ...
-func DefaultZapConfig() *zapcore.EncoderConfig {
-	return &zapcore.EncoderConfig{
-		TimeKey:        "ts",
-		LevelKey:       "lv",
-		NameKey:        "logger",
-		CallerKey:      "caller",
-		MessageKey:     "msg",
-		StacktraceKey:  "stack",
-		LineEnding:     zapcore.DefaultLineEnding,
-		EncodeLevel:    zapcore.LowercaseLevelEncoder,
-		EncodeTime:     timeEncoder,
-		EncodeDuration: zapcore.SecondsDurationEncoder,
-		EncodeCaller:   zapcore.ShortCallerEncoder,
-	}
-}
+func DefaultZapConfig() *zapcore.EncoderConfig { _ = "STUB: not implemented"; return nil }
 
 // DebugEncodeLevel ...
 func DebugEncodeLevel(lv zapcore.Level, enc zapcore.PrimitiveArrayEncoder) {
-	var colorize = color.RedString
-	switch lv {
-	case zapcore.DebugLevel:
-		colorize = color.BlueString
-	case zapcore.InfoLevel:
-		colorize = color.GreenString
-	case zapcore.WarnLevel:
-		colorize = color.YellowString
-	case zapcore.ErrorLevel, zap.PanicLevel, zap.DPanicLevel, zap.FatalLevel:
-		colorize = color.RedString
-	default:
-	}
-	enc.AppendString(colorize(lv.CapitalString()))
+	_ = "STUB: not implemented"
+	return
 }
 
-func timeEncoder(t time.Time, enc zapcore.PrimitiveArrayEncoder) {
-	enc.AppendInt64(t.Unix())
-}
+func timeEncoder(t time.Time, enc zapcore.PrimitiveArrayEncoder) { _ = "STUB: not implemented"; return }

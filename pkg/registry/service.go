@@ -21,10 +21,8 @@ type service struct {
 }
 
 func Service(srv server.Server) server.Server {
-	return &service{Server: srv}
+	_ = "STUB: not implemented"
+	return *new(server.Server)
 }
 
-func (s *service) Serve() error {
-
-	return s.Server.Serve()
-}
+func (s *service) Serve() error { _ = "STUB: not implemented"; return nil }

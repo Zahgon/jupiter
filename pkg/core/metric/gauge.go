@@ -15,7 +15,6 @@
 package metric
 
 import (
-	"github.com/douyu/jupiter/pkg/core/constant"
 	"github.com/prometheus/client_golang/prometheus"
 )
 
@@ -33,41 +32,16 @@ type gaugeVec struct {
 }
 
 // Build ...
-func (opts GaugeVecOpts) Build() *gaugeVec {
-	vec := prometheus.NewGaugeVec(
-		prometheus.GaugeOpts{
-			Namespace: opts.Namespace,
-			Subsystem: opts.Subsystem,
-			Name:      opts.Name,
-			Help:      opts.Help,
-		}, opts.Labels)
-	prometheus.MustRegister(vec)
-	return &gaugeVec{
-		GaugeVec: vec,
-	}
-}
+func (opts GaugeVecOpts) Build() *gaugeVec { _ = "STUB: not implemented"; return nil }
 
 // NewGaugeVec ...
-func NewGaugeVec(name string, labels []string) *gaugeVec {
-	return GaugeVecOpts{
-		Namespace: constant.DefaultNamespace,
-		Name:      name,
-		Help:      name,
-		Labels:    labels,
-	}.Build()
-}
+func NewGaugeVec(name string, labels []string) *gaugeVec { _ = "STUB: not implemented"; return nil }
 
 // Inc ...
-func (gv *gaugeVec) Inc(labels ...string) {
-	gv.WithLabelValues(labels...).Inc()
-}
+func (gv *gaugeVec) Inc(labels ...string) { _ = "STUB: not implemented"; return }
 
 // Add ...
-func (gv *gaugeVec) Add(v float64, labels ...string) {
-	gv.WithLabelValues(labels...).Add(v)
-}
+func (gv *gaugeVec) Add(v float64, labels ...string) { _ = "STUB: not implemented"; return }
 
 // Set ...
-func (gv *gaugeVec) Set(v float64, labels ...string) {
-	gv.WithLabelValues(labels...).Set(v)
-}
+func (gv *gaugeVec) Set(v float64, labels ...string) { _ = "STUB: not implemented"; return }

@@ -2,9 +2,6 @@ package application
 
 import (
 	"os"
-	"time"
-
-	"github.com/douyu/jupiter/pkg/flag"
 )
 
 var (
@@ -29,28 +26,14 @@ type RuntimeStats struct {
 	Err      string `json:"err"`
 }
 
-func NewRuntimeStats() RuntimeStats {
-	return RuntimeStats{
-		IP:       EnvServerHost(),
-		Hostname: Hostname(),
-		Time:     time.Now().Format("2006-01-02 15:04:05"),
-	}
-}
+func NewRuntimeStats() RuntimeStats { _ = "STUB: not implemented"; return *new(RuntimeStats) }
 
 // Hostname gets hostname.
 func Hostname() string {
-	return hostname
+	_ = "STUB: not implemented"
+
+	// EnvServerHost gets JUPITER_APP_HOST.
+	return ""
 }
 
-// EnvServerHost gets JUPITER_APP_HOST.
-func EnvServerHost() string {
-	host := flag.String("host")
-	if host != "" {
-		return host
-	}
-
-	if appHost == "" {
-		return "127.0.0.1"
-	}
-	return appHost
-}
+func EnvServerHost() string { _ = "STUB: not implemented"; return "" }

@@ -7,9 +7,10 @@ package helloworldv1
 
 import (
 	context "context"
+	http "net/http"
+
 	v4 "github.com/labstack/echo/v4"
 	metadata "google.golang.org/grpc/metadata"
-	http "net/http"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -29,11 +30,8 @@ type GreeterServiceEchoServer interface {
 }
 
 func RegisterGreeterServiceEchoServer(r *v4.Echo, srv GreeterServiceEchoServer) {
-	s := _echo_GreeterService{
-		server: srv,
-		router: r,
-	}
-	s.registerService()
+	_ = "STUB: not implemented"
+	return
 }
 
 type _echo_GreeterService struct {
@@ -43,76 +41,29 @@ type _echo_GreeterService struct {
 
 // Sends a hello greeting
 func (s *_echo_GreeterService) _handler_SayHello_0(ctx v4.Context) error {
-	var in SayHelloRequest
-	if err := ctx.Bind(&in); err != nil {
-		ctx.Error(err)
-		return nil
-	}
-	md := metadata.New(nil)
-	for k, v := range ctx.Request().Header {
-		md.Set(k, v...)
-	}
-	newCtx := metadata.NewIncomingContext(ctx.Request().Context(), md)
-	out, err := s.server.(GreeterServiceEchoServer).SayHello(newCtx, &in)
-	if err != nil {
-		ctx.Error(err)
-		return nil
-	}
-
-	return ctx.JSON(http.StatusOK, out)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Sends a hello greeting
 func (s *_echo_GreeterService) _handler_SayHello_1(ctx v4.Context) error {
-	var in SayHelloRequest
-	if err := ctx.Bind(&in); err != nil {
-		ctx.Error(err)
-		return nil
-	}
-	md := metadata.New(nil)
-	for k, v := range ctx.Request().Header {
-		md.Set(k, v...)
-	}
-	newCtx := metadata.NewIncomingContext(ctx.Request().Context(), md)
-	out, err := s.server.(GreeterServiceEchoServer).SayHello(newCtx, &in)
-	if err != nil {
-		ctx.Error(err)
-		return nil
-	}
-
-	return ctx.JSON(http.StatusOK, out)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 // Sends a hi greeting
 func (s *_echo_GreeterService) _handler_SayHi_0(ctx v4.Context) error {
-	var in SayHiRequest
-	if err := ctx.Bind(&in); err != nil {
-		ctx.Error(err)
-		return nil
-	}
-	md := metadata.New(nil)
-	for k, v := range ctx.Request().Header {
-		md.Set(k, v...)
-	}
-	newCtx := metadata.NewIncomingContext(ctx.Request().Context(), md)
-	out, err := s.server.(GreeterServiceEchoServer).SayHi(newCtx, &in)
-	if err != nil {
-		ctx.Error(err)
-		return nil
-	}
-
-	return ctx.JSON(http.StatusOK, out)
+	_ = "STUB: not implemented"
+	return nil
 }
 
 func (s *_echo_GreeterService) registerService() {
+	_ = "STUB: not implemented"
 
 	// Sends a hello greeting
-	s.router.Add("GET", "/v1/helloworld.Greeter/SayHello/:name", s._handler_SayHello_0)
-
-	// Sends a hello greeting
-	s.router.Add("POST", "/v1/helloworld.Greeter/SayHello", s._handler_SayHello_1)
-
-	// Sends a hi greeting
-	s.router.Add("POST", "/helloworld.v1.GreeterService/SayHi", s._handler_SayHi_0)
-
+	return
 }
+
+// Sends a hello greeting
+
+// Sends a hi greeting
